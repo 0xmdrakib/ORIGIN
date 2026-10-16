@@ -1,0 +1,32 @@
+import "std:list" as list;
+record Row { items: List<Int> }
+fn plus(value: Int) -> Int { return value + 1; }
+fn positive(value: Int) -> Bool { return value > 1; }
+fn add(sum: Int, value: Int) -> Int { return sum + value; }
+let reference = fn plus;
+let offset = 3;
+let closure = fn [offset] (value: Int) -> Int { return value + offset; };
+var row = Row(items: [1, 2]);
+row.items[0] = reference(4);
+print(row.items);
+print(closure(4));
+print(list.map([1, 2], reference));
+print(list.filter([1, 2, 3], fn positive));
+print(list.fold([1, 2, 3], 0, fn add));
+var index = 0;
+var total = 0;
+while index < 4 {
+    index = index + 1;
+    if index == 2 { continue; }
+    if index == 4 { break; }
+    total = total + index;
+}
+for value in [1, 2] { total = total + value; }
+{ let ignored = -1; assert(!false); }
+plus(0);
+print(total);
+print(row.items[1]);
+print(9007199254740993 + 2);
+print(9223372036854775807);
+print(-9223372036854775807 - 1);
+print("<img src=x onerror=alert(1)><script>alert(2)</script>");

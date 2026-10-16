@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:edit-recovery-result:0.1",
+  "title": "ORIGIN provisional edit-recovery-result 0.1",
+  "description": "Recovery command result. Null means journal-free control residue was removed while source bytes were preserved.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "result"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.edit-recovery-result/0.1"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "urn:origin:project-apply-result:0.1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:format:0.4",
+  "title": "ORIGIN experimental format preview 0.3",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "base_source",
+    "formatted_source",
+    "changed",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.format/0.4"
+    },
+    "base_source": {
+      "type": "string"
+    },
+    "formatted_source": {
+      "type": "string"
+    },
+    "changed": {
+      "type": "boolean"
+    },
+    "validation": {
+      "const": "reparsed, normalized_tokens_and_comments_preserved"
+    }
+  }
+}

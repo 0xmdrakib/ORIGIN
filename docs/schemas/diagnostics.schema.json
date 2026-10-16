@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:diagnostics:0.17",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "diagnostics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.diagnostics/0.17"
+    },
+    "path": {
+      "type": "string"
+    },
+    "diagnostics": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "code",
+          "message",
+          "span",
+          "line",
+          "column",
+          "help"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "severity": {
+            "const": "error"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^E[0-9]{4}$"
+          },
+          "message": {
+            "type": "string"
+          },
+          "help": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "span": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "io": {
+      "$ref": "urn:origin:execution:0.17#/$defs/io_report"
+    },
+    "metrics": {
+      "$ref": "urn:origin:execution:0.17#/$defs/metrics"
+    },
+    "vm": {
+      "$ref": "urn:origin:execution:0.17#/$defs/vm_stats"
+    },
+    "native": {
+      "$ref": "urn:origin:execution:0.17#/$defs/native_stats"
+    },
+    "virtual_io": {
+      "$ref": "urn:origin:virtual-io-result:0.1"
+    }
+  },
+  "title": "ORIGIN experimental diagnostics 0.17"
+}

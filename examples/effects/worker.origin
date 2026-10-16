@@ -1,0 +1,10 @@
+import "std:io" as io;
+fn square(value: Int) -> Int {
+    return value * value;
+}
+fn load() -> io.ReadResult {
+    return io.read_text("numbers.txt");
+}
+fn save(text: Text) -> io.WriteResult {
+    return io.write_text_new("report.txt", text);
+}

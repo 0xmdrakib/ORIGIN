@@ -1,0 +1,29 @@
+// Iteration evaluates an owned snapshot, with immutable per-iteration bindings.
+fn first_or<T>(values: List<T>, fallback: T) -> T {
+    for value in values {
+        return value;
+    }
+    return fallback;
+}
+
+var values = [1, 2, 3, 4];
+var total = 0;
+for value in values {
+    values = [99];
+    if value == 2 {
+        continue;
+    }
+    if value == 4 {
+        break;
+    }
+    total = total + value;
+}
+assert(total == 4);
+assert(values == [99]);
+assert(first_or([8, 9], 0) == 8);
+let empty: List<Text> = [];
+assert(first_or(empty, "fallback") == "fallback");
+for scalar in "Aবাংলা🧪" {
+    print(scalar);
+}
+print(total);

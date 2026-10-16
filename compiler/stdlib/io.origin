@@ -1,0 +1,39 @@
+// Experimental host IO. Authority is supplied by the embedding host.
+// Handles never escape these calls. Existing files are never overwritten.
+enum Error {
+    AuthorityDenied,
+    InvalidPath,
+    NotFound,
+    AlreadyExists,
+    PermissionDenied,
+    InvalidUtf8,
+    TooLarge,
+    LimitReached,
+    System {
+        code: Int
+    },
+}
+enum ReadResult {
+    Ok {
+        text: Text
+    },
+    Err {
+        error: Error
+    },
+}
+enum WriteResult {
+    Ok {
+        bytes: Int
+    },
+    Err {
+        error: Error,
+        created: Bool,
+        bytes: Int
+    },
+}
+fn read_text(path: Text) -> ReadResult {
+    return _origin_io_read(path);
+}
+fn write_text_new(path: Text, text: Text) -> WriteResult {
+    return _origin_io_write_new(path, text);
+}

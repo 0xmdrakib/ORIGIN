@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:edit-journal:0.1",
+  "title": "ORIGIN provisional edit-journal 0.1",
+  "description": "Private write-ahead journal. Prepared/committed/restored record progress; source and authority are rechecked during inspection/recovery. File sync alone is not a power-loss or multi-file atomicity guarantee.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "state",
+    "request"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.edit-journal/0.1"
+    },
+    "state": {
+      "enum": [
+        "prepared",
+        "committed",
+        "restored"
+      ]
+    },
+    "request": {
+      "$ref": "urn:origin:project-apply:0.1"
+    }
+  }
+}

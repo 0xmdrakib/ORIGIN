@@ -1,0 +1,6 @@
+enum Payload { Full { a: Text, b: Text, c: Text, d: Text, e: Text, f: Text, g: Text, h: Text }, Empty }
+var chunk = "x";
+var index = 0;
+while index < 19 { chunk = chunk + chunk; index = index + 1; }
+let payload = Payload::Full(a: chunk, b: chunk, c: chunk, d: chunk, e: chunk, f: chunk, g: chunk, h: chunk);
+print(payload);

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORIGIN · Compiled Wasm observations</title>
+  <link rel="stylesheet" href="assets/browser.css">
+  <script type="module" src="assets/browser-main.mjs"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">ORIGIN / engineering workbench</p>
+    <h1>Compiled Wasm observations</h1>
+    <p>Run retained, checked programs in disposable browser Workers. Each attempt owns a fresh memory volume. A terminated Worker has no final guest observation.</p>
+    <div class="controls">
+      <button id="run" type="button" disabled>Run all cases</button>
+      <button id="cancel" type="button" disabled>Cancel current case</button>
+      <output id="status" role="status" aria-live="polite">Loading retained cases…</output>
+    </div>
+    <p id="environment"></p>
+    <table>
+      <caption>Actual browser attempts</caption>
+      <thead><tr><th scope="col">Case</th><th scope="col">Profile</th><th scope="col">Outcome</th></tr></thead>
+      <tbody id="cases"></tbody>
+    </table>
+    <section aria-labelledby="preview-title">
+      <h2 id="preview-title">Response preview</h2>
+      <p id="preview-note">Full raw response bytes are retained separately; this preview is bounded.</p>
+      <pre id="preview" tabindex="0"></pre>
+    </section>
+  </main>
+</body>
+</html>

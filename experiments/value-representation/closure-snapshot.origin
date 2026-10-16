@@ -1,0 +1,13 @@
+record Row { items: List<Int> }
+var data = Row(items: [1, 2]);
+let update = fn [data](value: Int) -> Row {
+    var local = data;
+    local.items[0] = value;
+    return local;
+};
+data.items[1] = 9;
+let first = update(4);
+let second = update(5);
+print(first.items);
+print(second.items);
+print(data.items);

@@ -1,0 +1,31 @@
+// Ordered, eager helpers. Callbacks are typed source function values.
+fn map<T, U>(values: List<T>, transform: Fn(T) -> U) -> List<U> {
+    var result: List<U> = [];
+    var index = 0;
+    while index < len(values) {
+        result = push(result, transform(values[index]));
+        index = index + 1;
+    }
+    return result;
+}
+
+fn filter<T>(values: List<T>, keep: Fn(T) -> Bool) -> List<T> {
+    var result: List<T> = [];
+    var index = 0;
+    while index < len(values) {
+        let value = values[index];
+        if keep(value) { result = push(result, value); }
+        index = index + 1;
+    }
+    return result;
+}
+
+fn fold<T, A>(values: List<T>, initial: A, combine: Fn(A, T) -> A) -> A {
+    var result = initial;
+    var index = 0;
+    while index < len(values) {
+        result = combine(result, values[index]);
+        index = index + 1;
+    }
+    return result;
+}

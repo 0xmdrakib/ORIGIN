@@ -1,0 +1,91 @@
+{
+  "schema_version": "origin.effects/0.8",
+  "context": "standalone",
+  "analysis": "conservative_syntactic_calls_and_callable_values",
+  "effect_universe": [
+    "buffered_output",
+    "file_read",
+    "file_create",
+    "authority_read",
+    "authority_create",
+    "authority_narrow",
+    "resource_close",
+    "resource_finish"
+  ],
+  "sources": {
+    "<source>": "fn echo(value: Int) -> Int { print(value); return value; } print(echo(3));"
+  },
+  "entry_module": "<source>",
+  "entry_node": "script",
+  "potential_grants": [],
+  "nodes": [
+    {
+      "id": "script",
+      "path": "<source>",
+      "name": "<script>",
+      "kind": "script",
+      "declaration": null,
+      "entry_reachable": true,
+      "direct": [
+        "buffered_output"
+      ],
+      "transitive": [
+        "buffered_output"
+      ],
+      "calls": [
+        {
+          "target": "s3",
+          "span": {
+            "start": 65,
+            "end": 69
+          }
+        }
+      ],
+      "sites": [
+        {
+          "target": "builtin:print",
+          "span": {
+            "start": 59,
+            "end": 64
+          },
+          "effect": "buffered_output",
+          "authority": "none",
+          "authority_argument": null
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "id": "s3",
+      "path": "<source>",
+      "name": "echo",
+      "kind": "function",
+      "declaration": {
+        "start": 3,
+        "end": 7
+      },
+      "entry_reachable": true,
+      "direct": [
+        "buffered_output"
+      ],
+      "transitive": [
+        "buffered_output"
+      ],
+      "calls": [],
+      "sites": [
+        {
+          "target": "builtin:print",
+          "span": {
+            "start": 29,
+            "end": 34
+          },
+          "effect": "buffered_output",
+          "authority": "none",
+          "authority_argument": null
+        }
+      ],
+      "indirect_calls": []
+    }
+  ],
+  "function_value_targets": []
+}

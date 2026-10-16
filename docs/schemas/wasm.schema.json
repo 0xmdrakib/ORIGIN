@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:wasm:0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "runtime_abi",
+    "host_abi",
+    "target",
+    "test_hooks",
+    "rust_source",
+    "limits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.wasm/0.1"
+    },
+    "runtime_abi": {
+      "const": "origin.native-runtime/2"
+    },
+    "host_abi": {
+      "const": "origin.wasm-host/1"
+    },
+    "target": {
+      "const": "wasm32-unknown-unknown"
+    },
+    "test_hooks": {
+      "type": "boolean"
+    },
+    "rust_source": {
+      "type": "string",
+      "maxLength": 33554432
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "source_bytes",
+        "request_bytes",
+        "response_bytes",
+        "stack_bytes",
+        "max_memory_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_bytes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds."
+        },
+        "request_bytes": {
+          "const": "18874368"
+        },
+        "response_bytes": {
+          "const": "67108864"
+        },
+        "stack_bytes": {
+          "const": "16777216"
+        },
+        "max_memory_bytes": {
+          "const": "536870912"
+        }
+      }
+    }
+  }
+}

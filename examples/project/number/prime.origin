@@ -1,0 +1,11 @@
+import "../math.origin" as math;
+
+fn is_prime(n: Int) -> Bool {
+    if n < 2 { return false; }
+    var divisor = 2;
+    while divisor <= n / divisor {
+        if math.gcd(n, divisor) != 1 { return false; }
+        divisor = divisor + 1;
+    }
+    return true;
+}

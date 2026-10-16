@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:virtual-io-result:0.1",
+  "title": "ORIGIN actual in-memory IO snapshot",
+  "description": "Sorted current raw bytes after a normal execution result or language diagnostic. Includes acknowledged abort prefixes; provides no disk or browser persistence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "origin.virtual-io-result/0.1"
+    },
+    "boundary": {
+      "const": "virtual_directories"
+    },
+    "durability": {
+      "const": "memory_only"
+    },
+    "directories": {
+      "type": "array",
+      "maxItems": 1024,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 4096,
+        "description": "Portable path validated against UTF-8 byte/component rules by the host; empty string denotes the root only in grants."
+      }
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Portable path validated against UTF-8 byte/component rules by the host; empty string denotes the root only in grants."
+          },
+          "bytes_hex": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])",
+            "maxLength": 16777216
+          }
+        },
+        "required": [
+          "path",
+          "bytes_hex"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "boundary",
+    "durability",
+    "directories",
+    "files"
+  ],
+  "additionalProperties": false
+}

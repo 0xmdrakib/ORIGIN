@@ -1,0 +1,11 @@
+import "../math.origin" as math;
+import "std:list" as list;
+let double:Fn(Int)->Int=fn math.twice;
+let sum=fn [](a:Int,b:Int)->Int{return a+b;};
+assert(list.fold(list.map([1,2,3],double),0,sum)==12);
+var total=0;
+for value in [1,2,3] {
+    total=total+value;
+}
+assert(total==6);
+print("collections passed");

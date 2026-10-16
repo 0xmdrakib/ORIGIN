@@ -1,0 +1,39 @@
+# Directory-handle filesystem boundary in ORIGIN 0.14
+
+Status: implemented, reversible `std:fs` host backend. Source APIs, opaque types, entry-only bootstrap and explicit/compatible launch policy retain the [0.13 authority rules](AUTHORITY.md). This step replaces path tokens with shared open directory handles for scoped operations. It does not add a general ownership language or a process sandbox.
+
+## Acquisition and resolution
+
+Trusted `IoHost` construction validates configured roots and opens each once through exact pinned `cap-std = 4.0.3`. This is the sole ambient acquisition for scoped FS access. Tokens contain an `Arc<Dir>` together with the private issuer/generation/kind seal. Root acquisition delegates a configured handle; `read_scope`/`create_scope` open a directory relative to the passed handle and retain that directory object. Reads and exclusive new-file writes resolve through the passed `Dir`; they do not canonicalize an absolute data path and then call ambient `File::open`.
+
+The dependency's directory API implements relative operations and documents special Windows handle requirements. ORIGIN uses its safe acquisition APIs rather than constructing handles through unsafe/raw conversions. [cap-std Dir API, version 4.0.3](https://docs.rs/cap-std/4.0.3/cap_std/fs/struct.Dir.html). The broader containment model and limits of capability APIs are described in its [project README](https://github.com/sunfishcode/cap-std/blob/main/README.md).
+
+A directory capability identifies an acquired object. On Windows the library's open directory handles prevent namespace renaming/replacement while retained. On Unix the directory may be renamed, while operations remain relative to that acquired object rather than a replacement at its former name. The Unix-specific tests express this behavior but were not executed on this Windows host. Host configuration captures whichever root it successfully opens; this is trusted acquisition, not an atomic snapshot of a previously inspected path.
+
+The existing portable relative-path checks still reject empty, absolute, parent traversal, device, invalid-character and excessive-depth paths before data lookup. The dependency then resolves relative paths within its directory boundary. Native containment errors can report PermissionDenied; explicit missing/wrong/revoked authority still reports AuthorityDenied. Exact platform IO errors remain ordinary recoverable values. Relative contained symlinks are covered by Unix tests; link and reparse-point details require platform-specific execution. Windows junction creation is unavailable in the current regular sandbox, so junction/race coverage is not claimed.
+
+## Policy and compatibility
+
+`--explicit-io` denies legacy ambient `std:io`, including when roots exist. Without that flag, compatibility operations still use their canonical-path implementation and retain its concurrent-replacement limitations. A passed child token cannot isolate a helper that can also call ambient APIs. The `policy` report distinguishes these modes, and the existing independent client demonstrates the bypass in compatibility mode and its denial in explicit mode.
+
+Native handles strengthen scoped data lookup. They do not isolate the Rust host process, trusted configuration, source loader, arbitrary native code, mounts/hard-link provenance or external mutation of file contents. They do not provide a consistent content snapshot, rollback, durable atomic publication or IO deadlines. Reads check regular-file metadata before and after open and retain existing byte bounds, but blocking/special-file replacement behavior on other platforms remains a separate denial-of-service boundary. No universal race, production-security or fastest-runtime claim follows from library adoption.
+
+## Lifetimes, budgets and cleanup
+
+Clones delegate the same directory handle through Arc and do not duplicate the OS handle or reset budgets. At most two configured roots plus 256 successful authority operations can retain directory objects per host; actual acquisitions often share the roots. File attempts and authority attempts remain separately bounded. Ordinary per-call file handles close on success and failure. The opened file is checked for regular-file type and existing size/byte limits; the common counted reader and writer preserve prior accounting and UTF-8 behavior.
+
+Revocation invalidates token use immediately by changing the generation. It does **not** force-close a handle still retained by a token copy. Windows tests prove that a revoked copy can keep its directory pinned until its last copy is dropped. Root handles remain in the host until it is dropped. Tokens held only in the interpreter are released when execution exits, including a propagated error or primitive trap. Tests verify directory rename becomes possible after execution and host release. This is a concrete host/runtime release guarantee, not a source-level affine/lifetime analysis or a guarantee of lexical early destruction.
+
+Successful writes request file synchronization; creation/acknowledged-byte fields and retained events survive later runtime failure. All native operations continue to share prior byte/file limits. A later error cannot pretend the created file disappeared. General streamed file resources, explicit/automatic source cleanup, cancellation and close-failure obligations remain the next resource package.
+
+## Machine contract and evidence
+
+Package is 0.14.0. Diagnostic/execution families advance from 0.9 to **0.10**, because every project IO report now requires `scoped_boundary: "directory_handles"`. This field describes the scoped FS backend; it does not imply ambient compatibility calls use that backend. Other schema families retain their 0.13 revisions. Missing/unknown boundary values are rejected by the contract audit, and the independent authority CLI client verifies the field in actual execution/diagnostic results.
+
+Eight Windows-focused Rust regressions exercise configured/root/child/copy pins, revocation versus release, successful/failed file-close behavior, source normal/error/trap exit, physical-write evidence and report redaction. Two additional Unix-only tests cover namespace replacement and contained/external symlinks, but are unexecuted here. Existing authority/file, CLI/LSP, real-file oracle and host-ledger checks continue on this backend. The complete gate and exact manifest-bound counts are recorded in `artifacts/verification/latest.json`; [PROGRESS.md](PROGRESS.md) separates current and historical evidence.
+
+The new dependency expands the locked transitive graph. An offline build needs these packages cached; `cargo fetch --locked` prepares them. Pinning and a passing local corpus do not replace dependency advisory review, remote CI, platform tests or independent security review. No vulnerability scan is claimed.
+
+Package 0.15 adds a concrete scoped read-resource protocol: using ownership, direct non-generic borrows, escape rejection, streaming UTF-8 lines and native close on every supported exit, with current schema revisions and evidence in [RESOURCES.md](RESOURCES.md). Earlier package-specific transport/lifetime statements above describe their introduction stages. General owned transfer, destructor/dirty-close obligations, generic borrow/capture rules and cancellation remain open; the full requirements are retained.
+
+Package 0.16 extends this baseline with owned writers, borrowed chunk writes, owner-only typed finalization, explicit successful-exit obligations and primary-error-preserving abort. Read/write resources share 32 owned slots under IoLimits.resources; current protocol/compatibility details and evidence are in [WRITERS.md](WRITERS.md). Earlier package-specific statements above describe their introduction stages. General transfer, custom close/destructor protocols, cancellation and all wider goals remain open.

@@ -1,0 +1,25 @@
+{
+  "fixture_version": "origin.inventory-fixtures/1",
+  "source": "inventory.origin",
+  "props": "props.json",
+  "transitions": [
+    {"name":"adjust-large-id","event":{"variant":"Adjust","fields":{"id":"9007199254740993","delta":"1"}}},
+    {"name":"filter-bengali","event":{"variant":"Filter","fields":{"query":"বাংলা"}}},
+    {"name":"clear-filter","event":{"variant":"Filter","fields":{"query":""}}},
+    {"name":"low-stock","event":{"variant":"LowOnly","fields":{"enabled":true}}},
+    {"name":"all-stock","event":{"variant":"LowOnly","fields":{"enabled":false}}},
+    {"name":"sort-stock","event":{"variant":"SortBy","fields":{"order":{"variant":"Stock","fields":{}}}}},
+    {"name":"sort-value","event":{"variant":"SortBy","fields":{"order":{"variant":"Value","fields":{}}}}},
+    {"name":"select-large-id","event":{"variant":"Select","fields":{"id":"9007199254740993"}}},
+    {"name":"dark-theme","event":{"variant":"SetTheme","fields":{"theme":{"variant":"Dark","fields":{}}}}},
+    {"name":"light-theme","event":{"variant":"SetTheme","fields":{"theme":{"variant":"Light","fields":{}}}}},
+    {"name":"system-theme","event":{"variant":"SetTheme","fields":{"theme":{"variant":"System","fields":{}}}}},
+    {"name":"empty-filter-result","event":{"variant":"Filter","fields":{"query":"not-in-this-catalog"}}},
+    {"name":"reset","event":{"variant":"Reset","fields":{}}},
+    {"name":"reject-unknown-item","event":{"variant":"Adjust","fields":{"id":"9223372036854775807","delta":"1"}}},
+    {"name":"reject-step-size","event":{"variant":"Adjust","fields":{"id":"102","delta":"2"}}},
+    {"name":"reject-negative-stock","event":{"variant":"Adjust","fields":{"id":"109","delta":"-1"}}},
+    {"name":"reject-long-filter","event":{"variant":"Filter","fields":{"query":"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklm"}}}
+  ],
+  "additional_cases": ["invalid-props", "invalid-state", "revision-exhausted", "stock-maximum", "large-value", "hostile-text", "unicode-filter"]
+}

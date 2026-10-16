@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:component-manifest:0.1",
+  "title": "ORIGIN provisional component-manifest 0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "host_abi",
+    "runtime_abi",
+    "context",
+    "entry",
+    "sources",
+    "models",
+    "types",
+    "exports",
+    "limits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.component-manifest/0.1"
+    },
+    "host_abi": {
+      "const": "origin.component-host/1"
+    },
+    "runtime_abi": {
+      "const": "origin.native-runtime/2"
+    },
+    "context": {
+      "const": "project"
+    },
+    "entry": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "text",
+          "read_only"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "read_only": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "models": {
+      "type": "object",
+      "required": [
+        "props",
+        "state",
+        "event",
+        "view",
+        "error"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "props": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "state": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "event": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "view": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "error": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "kind": {
+                "const": "int"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "kind": {
+                "const": "bool"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "kind": {
+                "const": "text"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "kind": {
+                "const": "unit"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "element"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "kind": {
+                "const": "list"
+              },
+              "element": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "declaration",
+              "arguments",
+              "runtime_name",
+              "kind",
+              "fields"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "declaration": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "arguments": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                  "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+                },
+                "minItems": 0
+              },
+              "runtime_name": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "record"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "type_id"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type_id": {
+                      "type": "string",
+                      "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                      "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+                    }
+                  }
+                },
+                "minItems": 0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "declaration",
+              "arguments",
+              "runtime_name",
+              "kind",
+              "variants"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "declaration": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "arguments": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                  "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+                },
+                "minItems": 0
+              },
+              "runtime_name": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "enum"
+              },
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "fields"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "type_id"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "type_id": {
+                            "type": "string",
+                            "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                            "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+                          }
+                        }
+                      },
+                      "minItems": 0
+                    }
+                  }
+                },
+                "minItems": 0
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "exports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "function",
+          "symbol",
+          "path",
+          "span",
+          "parameters",
+          "result",
+          "transitive_effects"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "init",
+              "update",
+              "view"
+            ]
+          },
+          "function": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+            "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "span": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              },
+              "end": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+                "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+              }
+            }
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "result": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+            "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+          },
+          "transitive_effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "descriptor_nodes",
+        "descriptor_work",
+        "source_bytes",
+        "request_bytes",
+        "response_bytes",
+        "stack_bytes",
+        "max_memory_bytes",
+        "value_depth",
+        "value_nodes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "descriptor_nodes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "descriptor_work": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "source_bytes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "request_bytes": {
+          "const": "18874368"
+        },
+        "response_bytes": {
+          "const": "67108864"
+        },
+        "stack_bytes": {
+          "const": "16777216"
+        },
+        "max_memory_bytes": {
+          "const": "536870912"
+        },
+        "value_depth": {
+          "const": "64"
+        },
+        "value_nodes": {
+          "const": "262144"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+// Reusable data and functions; bodies are checked for every possible T and E.
+record Box<T> {
+    value: T,
+}
+enum Option<T> {
+    Some {
+        value: T
+    },
+    None,
+}
+enum Result<T, E> {
+    Ok {
+        value: T
+    },
+    Err {
+        error: E
+    },
+}
+fn first<T>(items: List<T>) -> Option<T> {
+    if len(items) == 0 {
+        return Option::None();
+    }
+    return Option::Some(value: items[0]);
+}
+fn unwrap_or<T, E>(result: Result<T, E>, fallback: T) -> T {
+    match result {
+        Result::Ok {
+            value: item
+        } => {
+            return item;
+        }
+        Result::Err {
+            error: _
+        } => {
+            return fallback;
+        }
+    }
+}
+fn divide(numerator: Int, denominator: Int) -> Result<Int, Text> {
+    if denominator == 0 {
+        return Result::Err(error: "division by zero");
+    }
+    return Result::Ok(value: numerator / denominator);
+}
+fn wrap<T>(value: T) -> Box<T> {
+    return Box(value: value);
+}

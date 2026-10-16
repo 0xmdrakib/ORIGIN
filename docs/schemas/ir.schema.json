@@ -1,0 +1,1632 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:ir:0.2",
+  "title": "ORIGIN provisional structured typed execution IR query",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "context",
+    "entry",
+    "script",
+    "sources",
+    "analysis_budget",
+    "limits",
+    "stats",
+    "types",
+    "parameters",
+    "declarations",
+    "fields",
+    "variants",
+    "functions",
+    "nodes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.ir/0.2"
+    },
+    "context": {
+      "enum": [
+        "standalone",
+        "project"
+      ]
+    },
+    "entry": {
+      "$ref": "#/$defs/source_id"
+    },
+    "script": {
+      "$ref": "#/$defs/function_id"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "analysis_budget": {
+      "$ref": "urn:origin:inspection:0.19#/$defs/analysis_budget"
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "types"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "types": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "types",
+        "type_intern_hits",
+        "functions",
+        "slots",
+        "metadata_units"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "types": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "type_intern_hits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "functions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "slots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "metadata_units": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/type"
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      }
+    },
+    "declarations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/declaration"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variant"
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/function"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    }
+  },
+  "$defs": {
+    "source_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "type_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "function_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "slot_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "node_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "declaration_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "field_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "variant_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "parameter_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "source",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source_id"
+        },
+        "span": {
+          "$ref": "urn:origin:inspection:0.19#/$defs/span"
+        }
+      }
+    },
+    "type": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "int"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "bool"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "unit"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "element"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "list"
+            },
+            "element": {
+              "$ref": "#/$defs/type_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "parameters",
+            "result"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "function"
+            },
+            "parameters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/type_id"
+              }
+            },
+            "result": {
+              "$ref": "#/$defs/type_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "declaration",
+            "arguments"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "nominal"
+            },
+            "declaration": {
+              "$ref": "#/$defs/declaration_id"
+            },
+            "arguments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/type_id"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "parameter"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "parameter"
+            },
+            "parameter": {
+              "$ref": "#/$defs/parameter_id"
+            }
+          }
+        }
+      ]
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "int"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -9223372036854775808,
+              "maximum": 9223372036854775807
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "bool"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "slot",
+            "site"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "load"
+            },
+            "slot": {
+              "$ref": "#/$defs/slot_id"
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "function",
+            "type_arguments",
+            "site"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "function_reference"
+            },
+            "function": {
+              "$ref": "#/$defs/function_id"
+            },
+            "type_arguments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/type_id"
+              }
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "function",
+            "captures"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "closure"
+            },
+            "function": {
+              "$ref": "#/$defs/function_id"
+            },
+            "captures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "source",
+                  "target",
+                  "site"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "$ref": "#/$defs/slot_id"
+                  },
+                  "target": {
+                    "$ref": "#/$defs/slot_id"
+                  },
+                  "site": {
+                    "$ref": "#/$defs/location"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "elements"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "list"
+            },
+            "elements": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node_id"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "collection",
+            "index"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "index"
+            },
+            "collection": {
+              "$ref": "#/$defs/node_id"
+            },
+            "index": {
+              "$ref": "#/$defs/node_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "record",
+            "field",
+            "site"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "field"
+            },
+            "record": {
+              "$ref": "#/$defs/node_id"
+            },
+            "field": {
+              "$ref": "#/$defs/field_id"
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "declaration",
+            "fields",
+            "site",
+            "call_syntax"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "construct"
+            },
+            "declaration": {
+              "$ref": "#/$defs/declaration_id"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "value",
+                  "site"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "$ref": "#/$defs/field_id"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/node_id"
+                  },
+                  "site": {
+                    "$ref": "#/$defs/location"
+                  }
+                }
+              }
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            },
+            "call_syntax": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "variant",
+            "fields",
+            "site",
+            "type_site"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "variant"
+            },
+            "variant": {
+              "$ref": "#/$defs/variant_id"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "value",
+                  "site"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "$ref": "#/$defs/field_id"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/node_id"
+                  },
+                  "site": {
+                    "$ref": "#/$defs/location"
+                  }
+                }
+              }
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            },
+            "type_site": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "operand",
+            "operator",
+            "return_type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "propagate"
+            },
+            "operand": {
+              "$ref": "#/$defs/node_id"
+            },
+            "operator": {
+              "$ref": "#/$defs/location"
+            },
+            "return_type": {
+              "$ref": "#/$defs/type_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "op",
+            "operand"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "unary"
+            },
+            "op": {
+              "enum": [
+                "negate",
+                "not"
+              ]
+            },
+            "operand": {
+              "$ref": "#/$defs/node_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "op",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "binary"
+            },
+            "op": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "divide",
+                "remainder",
+                "and",
+                "or",
+                "equal",
+                "not_equal",
+                "less",
+                "less_equal",
+                "greater",
+                "greater_equal"
+              ]
+            },
+            "left": {
+              "$ref": "#/$defs/node_id"
+            },
+            "right": {
+              "$ref": "#/$defs/node_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "target",
+            "arguments",
+            "site"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "call"
+            },
+            "target": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "function",
+                    "type_arguments"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "function"
+                    },
+                    "function": {
+                      "$ref": "#/$defs/function_id"
+                    },
+                    "type_arguments": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/type_id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "intrinsic"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "intrinsic"
+                    },
+                    "intrinsic": {
+                      "enum": [
+                        "print",
+                        "len",
+                        "push",
+                        "slice",
+                        "range",
+                        "split",
+                        "join",
+                        "trim",
+                        "parse_int",
+                        "to_text",
+                        "assert",
+                        "io_read",
+                        "io_write_new",
+                        "fs_read_root",
+                        "fs_create_root",
+                        "fs_read_scope",
+                        "fs_create_scope",
+                        "fs_read_text",
+                        "fs_write_text_new",
+                        "fs_open_read",
+                        "fs_read_line",
+                        "fs_open_write",
+                        "fs_write_text",
+                        "fs_finish_write",
+                        "list_map",
+                        "list_filter",
+                        "list_fold"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "slot"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "slot"
+                    },
+                    "slot": {
+                      "$ref": "#/$defs/slot_id"
+                    }
+                  }
+                }
+              ]
+            },
+            "arguments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node_id"
+              }
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "slot",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "bind"
+            },
+            "slot": {
+              "$ref": "#/$defs/slot_id"
+            },
+            "value": {
+              "$ref": "#/$defs/node_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "slot",
+            "path",
+            "value",
+            "site"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "assign"
+            },
+            "slot": {
+              "$ref": "#/$defs/slot_id"
+            },
+            "path": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "index"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "index"
+                      },
+                      "index": {
+                        "$ref": "#/$defs/node_id"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "field",
+                      "site"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "field"
+                      },
+                      "field": {
+                        "$ref": "#/$defs/field_id"
+                      },
+                      "site": {
+                        "$ref": "#/$defs/location"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "value": {
+              "$ref": "#/$defs/node_id"
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "statements",
+            "locals"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "block"
+            },
+            "statements": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node_id"
+              }
+            },
+            "locals": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/slot_id"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "body"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "scope"
+            },
+            "body": {
+              "$ref": "#/$defs/node_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "condition",
+            "then_branch",
+            "else_branch"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "if"
+            },
+            "condition": {
+              "$ref": "#/$defs/node_id"
+            },
+            "then_branch": {
+              "$ref": "#/$defs/node_id"
+            },
+            "else_branch": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/node_id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "condition",
+            "body"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "while"
+            },
+            "condition": {
+              "$ref": "#/$defs/node_id"
+            },
+            "body": {
+              "$ref": "#/$defs/node_id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "slot",
+            "collection",
+            "body",
+            "site"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "for"
+            },
+            "slot": {
+              "$ref": "#/$defs/slot_id"
+            },
+            "collection": {
+              "$ref": "#/$defs/node_id"
+            },
+            "body": {
+              "$ref": "#/$defs/node_id"
+            },
+            "site": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value",
+            "arms"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "match"
+            },
+            "value": {
+              "$ref": "#/$defs/node_id"
+            },
+            "arms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "variant",
+                  "bindings",
+                  "body",
+                  "location",
+                  "type_site",
+                  "variant_site"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "variant": {
+                    "$ref": "#/$defs/variant_id"
+                  },
+                  "bindings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "field",
+                        "slot",
+                        "site",
+                        "field_site"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "field": {
+                          "$ref": "#/$defs/field_id"
+                        },
+                        "slot": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/slot_id"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "site": {
+                          "$ref": "#/$defs/location"
+                        },
+                        "field_site": {
+                          "$ref": "#/$defs/location"
+                        }
+                      }
+                    }
+                  },
+                  "body": {
+                    "$ref": "#/$defs/node_id"
+                  },
+                  "location": {
+                    "$ref": "#/$defs/location"
+                  },
+                  "type_site": {
+                    "$ref": "#/$defs/location"
+                  },
+                  "variant_site": {
+                    "$ref": "#/$defs/location"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "slot",
+            "value",
+            "body",
+            "error",
+            "error_site",
+            "else_body",
+            "protocol"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "using"
+            },
+            "slot": {
+              "$ref": "#/$defs/slot_id"
+            },
+            "value": {
+              "$ref": "#/$defs/node_id"
+            },
+            "body": {
+              "$ref": "#/$defs/node_id"
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/slot_id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "error_site": {
+              "$ref": "#/$defs/location"
+            },
+            "else_body": {
+              "$ref": "#/$defs/node_id"
+            },
+            "protocol": {
+              "enum": [
+                "read",
+                "write"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "break"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "continue"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "return"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/node_id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "discard"
+            },
+            "value": {
+              "$ref": "#/$defs/node_id"
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "text",
+        "read_only"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "read_only": {
+          "type": "boolean"
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "owner",
+        "index",
+        "name",
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      }
+    },
+    "declaration": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "name",
+        "runtime_name",
+        "kind",
+        "location",
+        "parameters",
+        "fields",
+        "variants"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "runtime_name": {
+          "type": "string",
+          "maxLength": 1281
+        },
+        "kind": {
+          "enum": [
+            "record",
+            "enum",
+            "opaque",
+            "resource"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter_id"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field_id"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variant_id"
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "name",
+        "owner",
+        "ty",
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "owner": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "record"
+                },
+                "id": {
+                  "$ref": "#/$defs/declaration_id"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "variant"
+                },
+                "id": {
+                  "$ref": "#/$defs/variant_id"
+                }
+              }
+            }
+          ]
+        },
+        "ty": {
+          "$ref": "#/$defs/type_id"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "name",
+        "declaration",
+        "fields",
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "declaration": {
+          "$ref": "#/$defs/declaration_id"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field_id"
+          }
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "name",
+        "ty",
+        "mutable",
+        "kind",
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "ty": {
+          "$ref": "#/$defs/type_id"
+        },
+        "mutable": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "parameter",
+            "local",
+            "pattern",
+            "resource",
+            "capture",
+            "iteration"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      }
+    },
+    "function": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "name",
+        "runtime_name",
+        "kind",
+        "location",
+        "creator",
+        "generic_parameters",
+        "signature",
+        "parameters",
+        "captures",
+        "slots",
+        "body",
+        "nodes",
+        "entry_only",
+        "resource_finalizer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "runtime_name": {
+          "type": "string",
+          "maxLength": 1281
+        },
+        "kind": {
+          "enum": [
+            "script",
+            "named",
+            "closure"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/function_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generic_parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter_id"
+          }
+        },
+        "signature": {
+          "$ref": "#/$defs/type_id"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          }
+        },
+        "captures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot_id"
+          }
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        },
+        "body": {
+          "$ref": "#/$defs/node_id"
+        },
+        "nodes": {
+          "type": "object",
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          }
+        },
+        "entry_only": {
+          "type": "boolean"
+        },
+        "resource_finalizer": {
+          "type": "boolean"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "owner",
+        "location",
+        "ty",
+        "operation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/function_id"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "ty": {
+          "$ref": "#/$defs/type_id"
+        },
+        "operation": {
+          "$ref": "#/$defs/operation"
+        }
+      }
+    }
+  }
+}

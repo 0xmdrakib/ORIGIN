@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:project-apply-result:0.1",
+  "title": "ORIGIN provisional project-apply-result 0.1",
+  "description": "Checked apply or recovery result. pending_cleanup means control files remain and source readers must continue to reject the pending transaction.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entry",
+    "action",
+    "changed_files",
+    "sources",
+    "pending_cleanup",
+    "coordination",
+    "durability"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.project-apply-result/0.1"
+    },
+    "entry": {
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^(?=.{1,1024}$)(?=.*\\.origin$)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-]){0,63}(?![\\s\\S])",
+      "description": "Normalized portable .origin path: at most 64 ASCII components, each at most 255 bytes, no trailing dot or Windows reserved device stem."
+    },
+    "action": {
+      "enum": [
+        "apply",
+        "rollback",
+        "complete"
+      ]
+    },
+    "changed_files": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 1024,
+        "pattern": "^(?=.{1,1024}$)(?=.*\\.origin$)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-]){0,63}(?![\\s\\S])",
+        "description": "Normalized portable .origin path: at most 64 ASCII components, each at most 255 bytes, no trailing dot or Windows reserved device stem."
+      }
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "^(?=.{1,1024}$)(?=.*\\.origin$)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-]){0,63}(?![\\s\\S])",
+            "description": "Normalized portable .origin path: at most 64 ASCII components, each at most 255 bytes, no trailing dot or Windows reserved device stem."
+          },
+          {
+            "enum": [
+              "std:io",
+              "std:result",
+              "std:fs",
+              "std:list"
+            ]
+          }
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1048576
+      },
+      "description": "Compiler also enforces at most 1 MiB UTF-8 per value and 4 MiB combined UTF-8 values; maxLength counts Unicode code points, not bytes."
+    },
+    "pending_cleanup": {
+      "type": "boolean"
+    },
+    "coordination": {
+      "const": "project_lease_and_file_locks"
+    },
+    "durability": {
+      "const": "file_sync_only"
+    }
+  }
+}

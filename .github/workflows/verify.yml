@@ -1,0 +1,66 @@
+name: ORIGIN engineering gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    env:
+      RUSTUP_TOOLCHAIN: 1.94.1
+      CARGO_INCREMENTAL: '0'
+      PYTHONUTF8: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reclaim unused Linux runner SDK storage
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          df -h "$GITHUB_WORKSPACE"
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$GITHUB_WORKSPACE"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - name: Check workspace disk budget before builds
+        run: python -X utf8 -c "import shutil,sys; free=shutil.disk_usage('.').free; required=20*1024**3; print(f'Workspace free disk is {free//1024**3} GiB; requires at least 20 GiB'); sys.exit(0 if free >= required else 'Insufficient disk space for the complete engineering gate')"
+      # Official v6.5.0 release: github.com/actions/setup-node/releases/tag/v6.5.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.14.1'
+          package-manager-cache: false
+      - name: Install the verified Rust toolchain
+        run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+      - name: Prepare pinned component comparison dependencies before verification
+        run: python -X utf8 tools/component/prepare-dependencies.py
+      - name: Run the same local engineering gate
+        run: python -X utf8 tools/verify.py --fetch
+      - name: Retain logs and generated evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verification-${{ matrix.os }}
+          path: |
+            artifacts/verification/
+            artifacts/component-dependencies/package.json
+            artifacts/component-dependencies/package-lock.json
+            artifacts/component-dependencies/preparation*.json
+            artifacts/component-dependencies/*.log
+            artifacts/component-dependencies/preparation-attempts/
+            artifacts/component-dependencies/node_modules/
+          retention-days: 14
+          if-no-files-found: warn

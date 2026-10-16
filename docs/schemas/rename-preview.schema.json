@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:rename-preview:0.18",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "symbol_id",
+    "base_source",
+    "new_source",
+    "edits",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.rename-preview/0.18"
+    },
+    "symbol_id": {
+      "type": "string"
+    },
+    "base_source": {
+      "type": "string"
+    },
+    "new_source": {
+      "type": "string"
+    },
+    "validation": {
+      "const": "reparsed, type_checked, reference_bindings_preserved"
+    },
+    "edits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "span",
+          "replacement"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "span": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "replacement": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "title": "ORIGIN experimental rename-preview 0.11"
+}

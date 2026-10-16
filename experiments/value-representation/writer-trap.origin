@@ -1,0 +1,14 @@
+import "std:fs" as fs;
+import "std:result" as result;
+match fs.create_root() {
+    result.Result::Ok { value: root } => {
+        using writer = fs.open_write_new(root, "out.txt") {
+            match fs.write_text(writer, "prefix") {
+                result.Result::Ok { value: _ } => {}
+                result.Result::Err { error: _ } => { assert(false); }
+            }
+            assert(false);
+        } else failure { assert(false); }
+    }
+    result.Result::Err { error: _ } => { assert(false); }
+}

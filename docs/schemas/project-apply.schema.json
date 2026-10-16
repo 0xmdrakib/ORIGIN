@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:project-apply:0.1",
+  "title": "ORIGIN provisional project-apply 0.1",
+  "description": "Exact reviewed checked-rename request. Admission rechecks the compiler version, compiles expected_sources, recomputes rename, and requires exact reviewed_sources before any source write.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "compiler_version",
+    "entry",
+    "expected_sources",
+    "symbol_id",
+    "new_name",
+    "reviewed_sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.project-apply/0.1"
+    },
+    "compiler_version": {
+      "const": "0.32.0"
+    },
+    "entry": {
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^(?=.{1,1024}$)(?=.*\\.origin$)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-]){0,63}(?![\\s\\S])",
+      "description": "Normalized portable .origin path: at most 64 ASCII components, each at most 255 bytes, no trailing dot or Windows reserved device stem."
+    },
+    "expected_sources": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "^(?=.{1,1024}$)(?=.*\\.origin$)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-]){0,63}(?![\\s\\S])",
+            "description": "Normalized portable .origin path: at most 64 ASCII components, each at most 255 bytes, no trailing dot or Windows reserved device stem."
+          },
+          {
+            "enum": [
+              "std:io",
+              "std:result",
+              "std:fs",
+              "std:list"
+            ]
+          }
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1048576
+      },
+      "description": "Compiler also enforces at most 1 MiB UTF-8 per value and 4 MiB combined UTF-8 values; maxLength counts Unicode code points, not bytes."
+    },
+    "symbol_id": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "new_name": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])",
+      "not": {
+        "enum": [
+          "fn",
+          "record",
+          "enum",
+          "opaque",
+          "resource",
+          "using",
+          "match",
+          "import",
+          "as",
+          "let",
+          "var",
+          "if",
+          "else",
+          "while",
+          "for",
+          "in",
+          "break",
+          "continue",
+          "return",
+          "true",
+          "false"
+        ]
+      }
+    },
+    "reviewed_sources": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "^(?=.{1,1024}$)(?=.*\\.origin$)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-]){0,63}(?![\\s\\S])",
+            "description": "Normalized portable .origin path: at most 64 ASCII components, each at most 255 bytes, no trailing dot or Windows reserved device stem."
+          },
+          {
+            "enum": [
+              "std:io",
+              "std:result",
+              "std:fs",
+              "std:list"
+            ]
+          }
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1048576
+      },
+      "description": "Compiler also enforces at most 1 MiB UTF-8 per value and 4 MiB combined UTF-8 values; maxLength counts Unicode code points, not bytes."
+    }
+  }
+}

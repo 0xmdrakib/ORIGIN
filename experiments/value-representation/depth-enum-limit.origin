@@ -1,0 +1,8 @@
+enum Chain { End, Next { values: List<Chain> } }
+var chain = Chain::End();
+var index = 0;
+while index < 40 {
+    chain = Chain::Next(values: [chain]);
+    index = index + 1;
+}
+print(index);

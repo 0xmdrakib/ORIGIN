@@ -1,0 +1,10 @@
+record Pair { left: Int, right: Int }
+var index = 0;
+var total = 0;
+while index < 128 {
+    let pair = Pair(left: index, right: index + 1);
+    let copied = pair;
+    total = total + copied.left + copied.right;
+    index = index + 1;
+}
+print(total);

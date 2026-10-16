@@ -1,0 +1,18 @@
+import "types.origin" as types;
+let input = [12, 18, 24];
+match types.first(input) {
+    types.Option::Some {
+        value: first
+    } => {
+        print(first);
+    }
+    types.Option::None => {
+        print("empty input");
+    }
+}
+print(types.unwrap_or(types.divide(18, 3), -1));
+print(types.unwrap_or(types.divide(18, 0), -1));
+print(types.wrap("ORIGIN").value);
+let empty: types.Option<List<Int>> = types.Option::None();
+print(empty);
+print(types.Result::<Int, Text>::Ok(value: 42));

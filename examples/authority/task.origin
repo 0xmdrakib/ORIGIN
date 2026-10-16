@@ -1,0 +1,107 @@
+import "std:fs" as fs;
+import "std:io" as io;
+import "std:result" as result;
+import "numbers.origin" as numbers;
+enum Error {
+    Io {
+        error: io.Error
+    },
+    Row {
+        line: Int,
+        error: numbers.NumberError
+    },
+    Write {
+        failure: fs.WriteError
+    },
+}
+fn input_scope(root: fs.ReadDir) -> result.Result<fs.ReadDir, Error> {
+    match fs.read_scope(root, "inbox") {
+        result.Result::Ok {
+            value: scope
+        } => {
+            return result.ok(scope);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Io(error: error));
+        }
+    }
+}
+fn output_scope(root: fs.CreateDir) -> result.Result<fs.CreateDir, Error> {
+    match fs.create_scope(root, "outbox") {
+        result.Result::Ok {
+            value: scope
+        } => {
+            return result.ok(scope);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Io(error: error));
+        }
+    }
+}
+fn read(root: fs.ReadDir) -> result.Result<Text, Error> {
+    match fs.read_text(root, "input.txt") {
+        result.Result::Ok {
+            value: text
+        } => {
+            return result.ok(text);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Io(error: error));
+        }
+    }
+}
+fn number(text: Text, line: Int) -> result.Result<Int, Error> {
+    match numbers.parse_number(text) {
+        result.Result::Ok {
+            value: value
+        } => {
+            return result.ok(value);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Row(line: line, error: error));
+        }
+    }
+}
+fn sum(reader: fs.ReadDir) -> result.Result<Int, Error> {
+    let text = read(reader)?;
+    let lines = split(text, "\n");
+    var index = 0;
+    var total = 0;
+    while index < len(lines) {
+        let line = trim(lines[index]);
+        if len(line) > 0 {
+            total = total + number(line, index + 1)?;
+        }
+        index = index + 1;
+    }
+    return result.ok(total);
+}
+fn publish(writer: fs.CreateDir, total: Int) -> result.Result<Int, Error> {
+    match fs.write_text_new(writer, "report.txt", "sum=" + to_text(total)) {
+        result.Result::Ok {
+            value: bytes
+        } => {
+            return result.ok(bytes);
+        }
+        result.Result::Err {
+            error: failure
+        } => {
+            return result.err(Error::Write(failure: failure));
+        }
+    }
+}
+fn run(reader: fs.ReadDir, writer: fs.CreateDir) -> result.Result<Int, Error> {
+    let input = input_scope(reader)?;
+    let output = output_scope(writer)?;
+    let total = sum(input)?;
+    publish(output, total)?;
+    return result.ok(total);
+}

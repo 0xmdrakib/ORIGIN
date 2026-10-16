@@ -1,0 +1,10 @@
+import {readFile, writeFile} from 'node:fs/promises';
+import {validateGuest} from './binary.mjs';
+if (process.argv.length < 4 || process.argv.length > 5 || (process.argv.length === 5 && process.argv[4] !== '--instrumented')) throw new Error('usage: inventory.mjs WASM OUTPUT [--instrumented]');
+const bytes = new Uint8Array(await readFile(process.argv[2]));
+const inventory = validateGuest(bytes, process.argv.length === 5);
+const module = await WebAssembly.compile(bytes);
+const actualImports = WebAssembly.Module.imports(module).map(({module, name, kind}) => ({module, name, kind}));
+const actualExports = WebAssembly.Module.exports(module).map(({name, kind}) => ({name, kind}));
+if (JSON.stringify(actualImports) !== JSON.stringify(inventory.imports.map(({module, name, kind}) => ({module, name, kind}))) || JSON.stringify(actualExports) !== JSON.stringify(inventory.exports.map(({name, kind}) => ({name, kind})))) throw new Error('engine/parser Wasm inventory mismatch');
+await writeFile(process.argv[3], JSON.stringify(inventory, null, 2) + '\n');

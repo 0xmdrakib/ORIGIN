@@ -1,0 +1,758 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:execution:0.17",
+  "title": "ORIGIN experimental execution 0.17",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "output"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.execution/0.17"
+    },
+    "output": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "io": {
+      "$ref": "#/$defs/io_report"
+    },
+    "metrics": {
+      "$ref": "#/$defs/metrics"
+    },
+    "vm": {
+      "$ref": "#/$defs/vm_stats"
+    },
+    "native": {
+      "$ref": "#/$defs/native_stats"
+    },
+    "virtual_io": {
+      "$ref": "urn:origin:virtual-io-result:0.1"
+    }
+  },
+  "$defs": {
+    "io_error": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "authority_denied",
+                "invalid_path",
+                "not_found",
+                "already_exists",
+                "permission_denied",
+                "invalid_utf8",
+                "too_large",
+                "limit_reached"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "code"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "system"
+            },
+            "code": {
+              "type": "integer"
+            }
+          }
+        }
+      ]
+    },
+    "io_outcome": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "ok"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "error"
+            },
+            "error": {
+              "$ref": "#/$defs/io_error"
+            }
+          }
+        }
+      ]
+    },
+    "io_event": {
+      "type": "object",
+      "required": [
+        "operation",
+        "path",
+        "path_truncated",
+        "path_bytes",
+        "outcome",
+        "transferred_bytes",
+        "created",
+        "sequence",
+        "authority_scope",
+        "resource"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "enum": [
+            "read_text",
+            "write_text_new",
+            "open_read",
+            "read_line",
+            "open_write",
+            "write_text",
+            "finish_write"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "path_truncated": {
+          "type": "boolean"
+        },
+        "path_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcome": {
+          "$ref": "#/$defs/io_outcome"
+        },
+        "transferred_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "created": {
+          "type": "boolean"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "authority_scope": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            }
+          ]
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            }
+          ]
+        }
+      }
+    },
+    "io_report": {
+      "type": "object",
+      "required": [
+        "attempted_operations",
+        "bytes_read",
+        "bytes_written",
+        "unrecorded_limit_rejections",
+        "events",
+        "policy",
+        "authority",
+        "scoped_boundary",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attempted_operations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_read": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388609
+        },
+        "bytes_written": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388608
+        },
+        "unrecorded_limit_rejections": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/io_event"
+          }
+        },
+        "policy": {
+          "enum": [
+            "ambient_compatible",
+            "explicit_authority"
+          ]
+        },
+        "authority": {
+          "$ref": "#/$defs/authority_report"
+        },
+        "scoped_boundary": {
+          "enum": [
+            "directory_handles",
+            "virtual_directories"
+          ]
+        },
+        "resources": {
+          "$ref": "#/$defs/resource_report"
+        }
+      }
+    },
+    "authority_event": {
+      "type": "object",
+      "required": [
+        "sequence",
+        "operation",
+        "scope",
+        "parent",
+        "path",
+        "path_bytes",
+        "path_truncated",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "operation": {
+          "enum": [
+            "acquire_read",
+            "acquire_create",
+            "narrow_read",
+            "narrow_create",
+            "revoke_all"
+          ]
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            }
+          ]
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "path_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "path_truncated": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "$ref": "#/$defs/io_outcome"
+        }
+      }
+    },
+    "authority_report": {
+      "type": "object",
+      "required": [
+        "attempted_operations",
+        "unrecorded_limit_rejections",
+        "revocations",
+        "events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attempted_operations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unrecorded_limit_rejections": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/authority_event"
+          }
+        }
+      }
+    },
+    "resource_event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "resource": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "authority_scope": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "operation": {
+              "const": "open_read"
+            },
+            "reason": {
+              "type": "null"
+            },
+            "finalization": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "resource": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "authority_scope": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "operation": {
+              "const": "close_read"
+            },
+            "reason": {
+              "enum": [
+                "scope_exit",
+                "return",
+                "break",
+                "continue",
+                "propagate",
+                "trap",
+                "explicit"
+              ]
+            },
+            "finalization": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "resource": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "authority_scope": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "operation": {
+              "const": "open_write"
+            },
+            "reason": {
+              "type": "null"
+            },
+            "finalization": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "resource": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "authority_scope": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "operation": {
+              "const": "close_write"
+            },
+            "reason": {
+              "enum": [
+                "scope_exit",
+                "return",
+                "break",
+                "continue",
+                "propagate",
+                "trap",
+                "explicit"
+              ]
+            },
+            "finalization": {
+              "$ref": "#/$defs/write_finalization"
+            }
+          }
+        }
+      ]
+    },
+    "resource_report": {
+      "type": "object",
+      "required": [
+        "live_handles",
+        "peak_handles",
+        "opened_handles",
+        "closed_handles",
+        "events",
+        "finished_writers",
+        "failed_writers",
+        "aborted_writers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "live_handles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "peak_handles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "opened_handles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "closed_handles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 512,
+          "items": {
+            "$ref": "#/$defs/resource_event"
+          }
+        },
+        "finished_writers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "failed_writers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "aborted_writers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        }
+      }
+    },
+    "write_finalization": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "created",
+            "bytes",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "type": "boolean",
+              "const": true
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1048576
+            },
+            "status": {
+              "const": "finished"
+            },
+            "error": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "created",
+            "bytes",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "type": "boolean",
+              "const": true
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1048576
+            },
+            "status": {
+              "const": "failed"
+            },
+            "error": {
+              "$ref": "#/$defs/io_error"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "created",
+            "bytes",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "type": "boolean",
+              "const": true
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1048576
+            },
+            "status": {
+              "const": "aborted"
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/io_error"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "steps",
+        "value_work",
+        "peak_depth",
+        "named_calls",
+        "closure_calls",
+        "native_callbacks",
+        "elapsed_ns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "value_work": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 67108864
+        },
+        "peak_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 96
+        },
+        "named_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "closure_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "native_callbacks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "elapsed_ns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      }
+    },
+    "vm_stats": {
+      "type": "object",
+      "required": [
+        "live_slot_limit",
+        "peak_slots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "live_slot_limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "peak_slots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      }
+    },
+    "native_stats": {
+      "type": "object",
+      "required": [
+        "runtime_abi",
+        "live_slot_limit",
+        "peak_slots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "live_slot_limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "peak_slots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+// Ordered, eager helpers. Native loops retain these checked source signatures.
+fn map<T, U>(values: List<T>, transform: Fn(T) -> U) -> List<U> {
+    return _origin_list_map(values, transform);
+}
+fn filter<T>(values: List<T>, keep: Fn(T) -> Bool) -> List<T> {
+    return _origin_list_filter(values, keep);
+}
+fn fold<T, A>(values: List<T>, initial: A, combine: Fn(A, T) -> A) -> A {
+    return _origin_list_fold(values, initial, combine);
+}

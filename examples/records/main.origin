@@ -1,0 +1,17 @@
+import "models.origin" as models;
+import "inventory.origin" as inventory;
+
+let original = models.Warehouse(
+    label: "Primary",
+    products: inventory.parse_products("pen, 25, 10\nbook, 120, 4\n"),
+);
+var updated: models.Warehouse = original;
+updated.products = inventory.sell(updated.products, "pen", 3);
+updated.label = "After sale";
+
+assert(original.products[0].quantity == 10);
+assert(updated.products[0].quantity == 7);
+print(original);
+print(updated);
+print(inventory.total(original.products));
+print(inventory.total(updated.products));

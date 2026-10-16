@@ -1,0 +1,20 @@
+import "std:fs" as fs;
+import "std:io" as io;
+import "std:result" as result;
+record Context { root: fs.ReadDir }
+fn load(context: Context) -> result.Result<List<Text>, io.Error> {
+    using file = fs.open_read(context.root, "input.txt") {
+        let line = fs.read_line(file)?;
+        return result.ok([line.text]);
+    } else failure { return result.err(failure); }
+}
+match fs.read_root() {
+    result.Result::Ok { value: root } => {
+        let original = Context(root: root);
+        let copied = original;
+        let callback = fn [copied]() -> result.Result<List<Text>, io.Error> { return load(copied); };
+        print(callback());
+        print(load(original));
+    }
+    result.Result::Err { error: _ } => { assert(false); }
+}

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Preserve the founding attachment byte-for-byte, including its original newlines.
+docs/FOUNDING_PROMPT.md -text whitespace=cr-at-eol

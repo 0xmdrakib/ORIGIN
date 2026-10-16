@@ -1,0 +1,7 @@
+{
+  "schema_version": "origin.format/0.4",
+  "base_source": "let x=1;print(x);",
+  "formatted_source": "let x = 1;\nprint(x);\n",
+  "changed": true,
+  "validation": "reparsed, normalized_tokens_and_comments_preserved"
+}

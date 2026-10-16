@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:native:0.2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "runtime_abi",
+    "rust_source",
+    "limits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.native/0.2"
+    },
+    "runtime_abi": {
+      "const": "origin.native-runtime/2"
+    },
+    "rust_source": {
+      "type": "string",
+      "maxLength": 33554432
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "source_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+import "std:list" as list;
+import "operations.origin" as ops;
+let squares = list.map([1, 2, 3, 4, 5, 6], fn ops.square);
+let even_squares = list.filter(squares, fn ops.even);
+print(squares);
+print(even_squares);
+print(list.fold(even_squares, 0, fn ops.add));
+print(list.map(even_squares, fn ops.render));
+let identity: Fn(Int) -> Int = fn ops.identity;
+print(identity(12));
+print(ops.apply(fn ops.square, 7));

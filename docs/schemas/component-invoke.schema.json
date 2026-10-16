@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:component-invoke:0.1",
+  "title": "ORIGIN provisional component-invoke 0.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "origin.component-invoke/0.1"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "role",
+        "arguments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-invoke/0.1"
+        },
+        "role": {
+          "const": "init"
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/data"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "role",
+        "arguments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-invoke/0.1"
+        },
+        "role": {
+          "const": "update"
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/data"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "role",
+        "arguments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-invoke/0.1"
+        },
+        "role": {
+          "const": "view"
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/data"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "data": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/data"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/data"
+          }
+        }
+      ],
+      "description": "Expected-type Data only: Int decimal string/Bool/Text/Unit/List/record fields/enum{variant,fields}; no credentials or executable IDs."
+    }
+  }
+}

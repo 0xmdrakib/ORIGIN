@@ -1,0 +1,242 @@
+import "std:result" as result;
+
+record Item {
+    id: Int,
+    title: Text,
+    price_cents: Int,
+    initial_stock: Int,
+    low_threshold: Int,
+}
+record Props { title: Text, currency: Text, items: List<Item> }
+enum Sort { Sku, Stock, Value }
+enum Theme { System, Light, Dark }
+record State {
+    revision: Int,
+    stocks: List<Int>,
+    query: Text,
+    low_only: Bool,
+    sort: Sort,
+    theme: Theme,
+    selected_id: Int,
+    changed_id: Int,
+}
+enum Event {
+    Adjust { id: Int, delta: Int },
+    Filter { query: Text },
+    LowOnly { enabled: Bool },
+    SortBy { order: Sort },
+    Select { id: Int },
+    SetTheme { theme: Theme },
+    Reset,
+}
+enum UiError { Invalid { field: Text, message: Text } }
+record RowView {
+    key: Text,
+    title: Text,
+    price_text: Text,
+    stock_text: Text,
+    value_text: Text,
+    low: Bool,
+    selected: Bool,
+    can_decrease: Bool,
+    can_increase: Bool,
+}
+record View {
+    title: Text,
+    currency: Text,
+    revision: Text,
+    query: Text,
+    low_only: Bool,
+    sort: Sort,
+    theme: Theme,
+    rows: List<RowView>,
+    shown_text: Text,
+    units_text: Text,
+    total_text: Text,
+    low_text: Text,
+    changed_key: Text,
+    summary: Text,
+}
+
+fn invalid(field: Text, message: Text) -> UiError {
+    return UiError::Invalid(field: field, message: message);
+}
+
+fn valid_props(props: Props) -> Bool {
+    if len(props.title) == 0 || len(props.title) > 80 || len(props.currency) != 3 {
+        return false;
+    }
+    if len(props.items) == 0 || len(props.items) > 16 { return false; }
+    var i = 0;
+    while i < len(props.items) {
+        let item = props.items[i];
+        if item.id <= 0 || len(item.title) == 0 || len(item.title) > 128 {
+            return false;
+        }
+        if item.price_cents < 0 || item.price_cents > 1000000000 {
+            return false;
+        }
+        if item.initial_stock < 0 || item.initial_stock > 1000000 {
+            return false;
+        }
+        if item.low_threshold < 0 || item.low_threshold > 1000000 {
+            return false;
+        }
+        var j = 0;
+        while j < i {
+            if props.items[j].id == item.id { return false; }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return true;
+}
+
+fn find_item(props: Props, id: Int) -> Int {
+    var i = 0;
+    while i < len(props.items) {
+        if props.items[i].id == id { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+fn valid_state(props: Props, state: State) -> Bool {
+    if state.revision < 0 || len(state.stocks) != len(props.items) || len(state.query) > 64 {
+        return false;
+    }
+    for stock in state.stocks {
+        if stock < 0 || stock > 1000000 { return false; }
+    }
+    if state.selected_id != 0 && find_item(props, state.selected_id) < 0 { return false; }
+    if state.changed_id != 0 && find_item(props, state.changed_id) < 0 { return false; }
+    return true;
+}
+
+fn init(props: Props) -> result.Result<State, UiError> {
+    if !valid_props(props) {
+        return result.err(invalid("props", "Use 1–16 unique items with bounded prices and stock."));
+    }
+    var stocks: List<Int> = [];
+    for item in props.items { stocks = push(stocks, item.initial_stock); }
+    return result.ok(State(
+        revision: 0, stocks: stocks, query: "", low_only: false,
+        sort: Sort::Sku(), theme: Theme::System(), selected_id: 0, changed_id: 0,
+    ));
+}
+
+fn update(props: Props, state: State, event: Event) -> result.Result<State, UiError> {
+    if !valid_props(props) { return result.err(invalid("props", "Inventory properties are invalid.")); }
+    if !valid_state(props, state) { return result.err(invalid("state", "Inventory state is invalid.")); }
+    if state.revision == 9223372036854775807 {
+        return result.err(invalid("revision", "The session revision is exhausted."));
+    }
+    var next = state;
+    next.changed_id = 0;
+    match event {
+        Event::Adjust { id: id, delta: delta } => {
+            if delta != -1 && delta != 1 {
+                return result.err(invalid("delta", "Change stock by exactly one unit."));
+            }
+            let index = find_item(props, id);
+            if index < 0 { return result.err(invalid("id", "That item is not in this inventory.")); }
+            let stock = next.stocks[index] + delta;
+            if stock < 0 || stock > 1000000 {
+                return result.err(invalid("stock", "Stock must stay between zero and one million."));
+            }
+            next.stocks[index] = stock;
+            next.changed_id = id;
+        }
+        Event::Filter { query: query } => {
+            if len(query) > 64 { return result.err(invalid("query", "Search is limited to 64 characters.")); }
+            next.query = query;
+        }
+        Event::LowOnly { enabled: enabled } => { next.low_only = enabled; }
+        Event::SortBy { order: order } => { next.sort = order; }
+        Event::Select { id: id } => {
+            if id != 0 && find_item(props, id) < 0 {
+                return result.err(invalid("id", "That item is not in this inventory."));
+            }
+            next.selected_id = id;
+        }
+        Event::SetTheme { theme: theme } => { next.theme = theme; }
+        Event::Reset => {
+            next = init(props)?;
+        }
+    }
+    next.revision = state.revision + 1;
+    return result.ok(next);
+}
+
+fn money(cents: Int) -> Text {
+    let whole = to_text(cents / 100);
+    let fraction = cents % 100;
+    if fraction < 10 { return whole + ".0" + to_text(fraction); }
+    return whole + "." + to_text(fraction);
+}
+
+fn view(props: Props, state: State) -> result.Result<View, UiError> {
+    if !valid_props(props) { return result.err(invalid("props", "Inventory properties are invalid.")); }
+    if !valid_state(props, state) { return result.err(invalid("state", "Inventory state is invalid.")); }
+    var keys: List<Int> = [];
+    var units = 0;
+    var total = 0;
+    var low_count = 0;
+    var i = 0;
+    while i < len(props.items) {
+        let item = props.items[i];
+        let stock = state.stocks[i];
+        let item_value = item.price_cents * stock;
+        units = units + stock;
+        total = total + item_value;
+        if stock <= item.low_threshold { low_count = low_count + 1; }
+        var key = item.id;
+        match state.sort {
+            Sort::Sku => { key = item.id; }
+            Sort::Stock => { key = stock; }
+            Sort::Value => { key = -item_value; }
+        }
+        keys = push(keys, key);
+        i = i + 1;
+    }
+    var order = range(0, len(props.items));
+    i = 1;
+    while i < len(order) {
+        var j = i;
+        while j > 0 {
+            if keys[order[j]] >= keys[order[j - 1]] { break; }
+            let previous = order[j - 1];
+            order[j - 1] = order[j];
+            order[j] = previous;
+            j = j - 1;
+        }
+        i = i + 1;
+    }
+    var rows: List<RowView> = [];
+    for index in order {
+        let item = props.items[index];
+        let stock = state.stocks[index];
+        let low = stock <= item.low_threshold;
+        var matches = true;
+        if len(state.query) > 0 { matches = len(split(item.title, state.query)) > 1; }
+        if matches && (!state.low_only || low) {
+            rows = push(rows, RowView(
+                key: to_text(item.id), title: item.title,
+                price_text: money(item.price_cents), stock_text: to_text(stock),
+                value_text: money(item.price_cents * stock), low: low,
+                selected: item.id == state.selected_id,
+                can_decrease: stock > 0, can_increase: stock < 1000000,
+            ));
+        }
+    }
+    var changed = "";
+    if state.changed_id != 0 { changed = to_text(state.changed_id); }
+    let shown = to_text(len(rows)) + " of " + to_text(len(props.items));
+    return result.ok(View(
+        title: props.title, currency: props.currency, revision: to_text(state.revision),
+        query: state.query, low_only: state.low_only, sort: state.sort, theme: state.theme,
+        rows: rows, shown_text: shown, units_text: to_text(units),
+        total_text: money(total), low_text: to_text(low_count), changed_key: changed,
+        summary: shown + " items shown. " + to_text(low_count) + " items at low stock.",
+    ));
+}

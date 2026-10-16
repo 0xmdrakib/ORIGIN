@@ -1,0 +1,15 @@
+import "std:fs" as fs;
+import "std:result" as result;
+fn write(root: fs.CreateDir) -> result.Result<Int, Text> {
+    using writer = fs.open_write_new(root, "out.txt") {
+        match fs.write_text(writer, "prefix") {
+            result.Result::Ok { value: _ } => {}
+            result.Result::Err { error: _ } => { assert(false); }
+        }
+        return result.err("stop");
+    } else failure { return result.err("open"); }
+}
+match fs.create_root() {
+    result.Result::Ok { value: root } => { print(write(root)); }
+    result.Result::Err { error: _ } => { assert(false); }
+}

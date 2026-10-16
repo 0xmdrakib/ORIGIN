@@ -1,0 +1,12 @@
+import "std:fs" as fs;
+import "std:result" as result;
+match fs.create_root() {
+    result.Result::Ok { value: root } => {
+        using file = fs.open_write_new(root, "out.txt") {
+            print(fs.write_text(file, "prefix"));
+            print("__origin_wasm_checkpoint__");
+            print(fs.finish(file));
+        } else error { assert(false); }
+    }
+    result.Result::Err { error: _ } => { assert(false); }
+}

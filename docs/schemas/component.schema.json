@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:component:0.1",
+  "title": "ORIGIN provisional component 0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "host_abi",
+    "runtime_abi",
+    "target",
+    "test_hooks",
+    "rust_source",
+    "manifest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.component/0.1"
+    },
+    "host_abi": {
+      "const": "origin.component-host/1"
+    },
+    "runtime_abi": {
+      "const": "origin.native-runtime/2"
+    },
+    "target": {
+      "enum": [
+        "native",
+        "wasm32-unknown-unknown"
+      ]
+    },
+    "test_hooks": {
+      "const": false
+    },
+    "rust_source": {
+      "type": "string",
+      "maxLength": 33554432
+    },
+    "manifest": {
+      "$ref": "urn:origin:component-manifest:0.1"
+    }
+  }
+}

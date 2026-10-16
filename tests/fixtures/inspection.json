@@ -1,0 +1,454 @@
+{
+  "analysis_budget": {
+    "identity_units": 333,
+    "limits": {
+      "identity_units": 33554432,
+      "type_bytes": 33554432
+    },
+    "type_bytes": 21
+  },
+  "schema_version": "origin.inspection/0.19",
+  "semantic": {
+    "closures": [],
+    "dependencies": [
+      {
+        "from": "module",
+        "kind": "call",
+        "to": "builtin:print"
+      },
+      {
+        "from": "module",
+        "kind": "read",
+        "to": "s4"
+      }
+    ],
+    "enums": [],
+    "expressions": [
+      {
+        "span": {
+          "end": 9,
+          "start": 8
+        },
+        "ty": "Int"
+      },
+      {
+        "span": {
+          "end": 19,
+          "start": 11
+        },
+        "ty": "Unit"
+      },
+      {
+        "span": {
+          "end": 18,
+          "start": 17
+        },
+        "ty": "Int"
+      }
+    ],
+    "propagations": [],
+    "records": [],
+    "references": [
+      {
+        "owner": "module",
+        "role": "call",
+        "scope": "script",
+        "span": {
+          "end": 16,
+          "start": 11
+        },
+        "symbol_id": "builtin:print"
+      },
+      {
+        "owner": "module",
+        "role": "read",
+        "scope": "script",
+        "span": {
+          "end": 18,
+          "start": 17
+        },
+        "symbol_id": "s4"
+      }
+    ],
+    "resource_scopes": [],
+    "schema_version": "origin.semantic/0.18",
+    "scopes": [
+      {
+        "id": "module",
+        "owner": "module",
+        "parent": "prelude",
+        "span": {
+          "end": 21,
+          "start": 0
+        }
+      },
+      {
+        "id": "prelude",
+        "owner": "prelude",
+        "parent": null,
+        "span": {
+          "end": 0,
+          "start": 0
+        }
+      },
+      {
+        "id": "script",
+        "owner": "module",
+        "parent": "module",
+        "span": {
+          "end": 21,
+          "start": 0
+        }
+      }
+    ],
+    "symbols": [
+      {
+        "builtin": {
+          "intrinsic": "assert",
+          "parameters": [
+            {
+              "kind": "exact",
+              "value": "Bool"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": "Unit"
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:assert",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "assert",
+        "parameters": [
+          "Bool"
+        ],
+        "scope": "prelude",
+        "ty": "Unit"
+      },
+      {
+        "builtin": {
+          "intrinsic": "join",
+          "parameters": [
+            {
+              "kind": "exact",
+              "value": {
+                "List": "Text"
+              }
+            },
+            {
+              "kind": "exact",
+              "value": "Text"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": "Text"
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:join",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "join",
+        "parameters": [
+          {
+            "List": "Text"
+          },
+          "Text"
+        ],
+        "scope": "prelude",
+        "ty": "Text"
+      },
+      {
+        "builtin": {
+          "intrinsic": "len",
+          "parameters": [
+            {
+              "kind": "collection"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": "Int"
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:len",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "len",
+        "parameters": null,
+        "scope": "prelude",
+        "ty": "Int"
+      },
+      {
+        "builtin": {
+          "intrinsic": "parse_int",
+          "parameters": [
+            {
+              "kind": "exact",
+              "value": "Text"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": "Int"
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:parse_int",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "parse_int",
+        "parameters": [
+          "Text"
+        ],
+        "scope": "prelude",
+        "ty": "Int"
+      },
+      {
+        "builtin": {
+          "intrinsic": "print",
+          "parameters": [
+            {
+              "kind": "printable"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": "Unit"
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:print",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "print",
+        "parameters": null,
+        "scope": "prelude",
+        "ty": "Unit"
+      },
+      {
+        "builtin": {
+          "intrinsic": "push",
+          "parameters": [
+            {
+              "kind": "list"
+            },
+            {
+              "kind": "element",
+              "value": 0
+            }
+          ],
+          "result": {
+            "kind": "argument",
+            "value": 0
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:push",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "push",
+        "parameters": null,
+        "scope": "prelude",
+        "ty": null
+      },
+      {
+        "builtin": {
+          "intrinsic": "range",
+          "parameters": [
+            {
+              "kind": "exact",
+              "value": "Int"
+            },
+            {
+              "kind": "exact",
+              "value": "Int"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": {
+              "List": "Int"
+            }
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:range",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "range",
+        "parameters": [
+          "Int",
+          "Int"
+        ],
+        "scope": "prelude",
+        "ty": {
+          "List": "Int"
+        }
+      },
+      {
+        "builtin": {
+          "intrinsic": "slice",
+          "parameters": [
+            {
+              "kind": "collection"
+            },
+            {
+              "kind": "exact",
+              "value": "Int"
+            },
+            {
+              "kind": "exact",
+              "value": "Int"
+            }
+          ],
+          "result": {
+            "kind": "argument",
+            "value": 0
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:slice",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "slice",
+        "parameters": null,
+        "scope": "prelude",
+        "ty": null
+      },
+      {
+        "builtin": {
+          "intrinsic": "split",
+          "parameters": [
+            {
+              "kind": "exact",
+              "value": "Text"
+            },
+            {
+              "kind": "exact",
+              "value": "Text"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": {
+              "List": "Text"
+            }
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:split",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "split",
+        "parameters": [
+          "Text",
+          "Text"
+        ],
+        "scope": "prelude",
+        "ty": {
+          "List": "Text"
+        }
+      },
+      {
+        "builtin": {
+          "intrinsic": "to_text",
+          "parameters": [
+            {
+              "kind": "printable"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": "Text"
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:to_text",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "to_text",
+        "parameters": null,
+        "scope": "prelude",
+        "ty": "Text"
+      },
+      {
+        "builtin": {
+          "intrinsic": "trim",
+          "parameters": [
+            {
+              "kind": "exact",
+              "value": "Text"
+            }
+          ],
+          "result": {
+            "kind": "exact",
+            "value": "Text"
+          }
+        },
+        "declaration": {
+          "end": 0,
+          "start": 0
+        },
+        "id": "builtin:trim",
+        "kind": "builtin",
+        "mutable": false,
+        "name": "trim",
+        "parameters": [
+          "Text"
+        ],
+        "scope": "prelude",
+        "ty": "Text"
+      },
+      {
+        "builtin": null,
+        "declaration": {
+          "end": 5,
+          "start": 4
+        },
+        "id": "s4",
+        "kind": "variable",
+        "mutable": false,
+        "name": "x",
+        "parameters": null,
+        "scope": "script",
+        "ty": "Int"
+      }
+    ]
+  },
+  "source": "let x = 1;\nprint(x);\n"
+}

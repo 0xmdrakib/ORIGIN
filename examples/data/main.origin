@@ -1,0 +1,11 @@
+import "stats.origin" as stats;
+
+let numbers = stats.parse_numbers("12, -3, 7, 12, 5, 0, 7");
+let ordered = stats.sorted(numbers);
+print(numbers);
+print(ordered);
+print(stats.sum(numbers));
+print(stats.positive(numbers));
+print(join(["count=" + to_text(len(numbers)), "sum=" + to_text(stats.sum(numbers))], "; "));
+assert(numbers == [12, -3, 7, 12, 5, 0, 7]);
+assert(ordered == [-3, 0, 5, 7, 7, 12, 12]);

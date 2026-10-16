@@ -1,0 +1,10 @@
+record Warehouse {
+    label: Text,
+    products: List<Product>,
+}
+
+record Product {
+    sku: Text,
+    unit_price: Int,
+    quantity: Int,
+}

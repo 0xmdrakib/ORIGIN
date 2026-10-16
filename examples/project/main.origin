@@ -1,0 +1,6 @@
+import "math.origin" as math;
+import "number/prime.origin" as number;
+
+print(math.factorial(10));
+print(math.gcd(1071, 462));
+print(number.is_prime(997));

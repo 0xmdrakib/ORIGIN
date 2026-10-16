@@ -1,0 +1,1581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:project:0.16",
+  "title": "ORIGIN experimental project 0.8",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entry",
+    "modules",
+    "dependencies",
+    "analysis_budget"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.project/0.16"
+    },
+    "entry": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/import_dependency"
+      }
+    },
+    "analysis_budget": {
+      "$ref": "#/$defs/analysis_budget"
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Half-open UTF-8 byte range. Compiler also enforces start <= end <= source byte length and UTF-8 boundaries."
+    },
+    "type": {
+      "anyOf": [
+        {
+          "enum": [
+            "Int",
+            "Bool",
+            "Text",
+            "Unit"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "List"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "List": {
+              "$ref": "#/$defs/type"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "Record"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "Record": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 1282
+                },
+                "arguments": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 32,
+                  "items": {
+                    "$ref": "#/$defs/type"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "Enum"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "Enum": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 1282
+                },
+                "arguments": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 32,
+                  "items": {
+                    "$ref": "#/$defs/type"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/type_parameter"
+        },
+        {
+          "type": "object",
+          "required": [
+            "Opaque"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "Opaque": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 1282
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "Resource"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "Resource": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 1282
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "Function"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "Function": {
+              "type": "object",
+              "required": [
+                "parameters",
+                "result"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "parameters": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "$ref": "#/$defs/type"
+                  }
+                },
+                "result": {
+                  "$ref": "#/$defs/type"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "symbol": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "scope",
+        "declaration",
+        "ty",
+        "parameters",
+        "mutable",
+        "builtin"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "parameter",
+            "variable",
+            "builtin",
+            "record",
+            "field",
+            "enum",
+            "variant",
+            "pattern_binding",
+            "type_parameter",
+            "opaque",
+            "resource",
+            "resource_binding",
+            "closure",
+            "loop_binding"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "declaration": {
+          "$ref": "#/$defs/span"
+        },
+        "ty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/type"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/type"
+              }
+            }
+          ]
+        },
+        "mutable": {
+          "type": "boolean"
+        },
+        "builtin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/builtin_contract"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type_parameters": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/type_parameter"
+          }
+        },
+        "entry_only": {
+          "const": true,
+          "type": "boolean"
+        },
+        "resource_finalizer": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "closure"
+            },
+            "name": {
+              "const": "<closure>"
+            },
+            "parameters": {
+              "type": "array",
+              "maxItems": 32
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "function",
+                "parameter",
+                "variable",
+                "builtin",
+                "record",
+                "field",
+                "enum",
+                "variant",
+                "pattern_binding",
+                "type_parameter",
+                "opaque",
+                "resource",
+                "resource_binding",
+                "loop_binding"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "not": {
+                "const": "<closure>"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "span",
+        "symbol_id",
+        "owner",
+        "role",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "symbol_id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "read",
+            "call",
+            "write",
+            "type",
+            "construct",
+            "initialize",
+            "pattern",
+            "propagate",
+            "borrow",
+            "resource",
+            "function_value",
+            "indirect_call",
+            "capture",
+            "capture_read",
+            "callback"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    },
+    "expression": {
+      "type": "object",
+      "required": [
+        "span",
+        "ty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "ty": {
+          "$ref": "#/$defs/type"
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "read",
+            "call",
+            "write",
+            "type",
+            "construct",
+            "initialize",
+            "pattern",
+            "propagate",
+            "borrow",
+            "resource",
+            "function_value",
+            "indirect_call",
+            "capture",
+            "capture_read",
+            "callback"
+          ]
+        }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "symbols",
+        "references",
+        "expressions",
+        "dependencies",
+        "scopes",
+        "records",
+        "enums",
+        "propagations",
+        "resource_scopes",
+        "closures"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.project-semantic/0.15"
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbol"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "expressions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expression"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scope"
+          }
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        },
+        "enums": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enum"
+          }
+        },
+        "propagations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propagation"
+          }
+        },
+        "resource_scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource_scope"
+          }
+        },
+        "closures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/closure"
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "id",
+        "parent",
+        "owner",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "name": {
+      "type": "object",
+      "required": [
+        "text",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "import": {
+      "type": "object",
+      "required": [
+        "alias",
+        "path",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "$ref": "#/$defs/name"
+        },
+        "path": {
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "module_reference": {
+      "type": "object",
+      "required": [
+        "alias",
+        "target",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "id",
+        "path",
+        "source",
+        "imports",
+        "module_references",
+        "semantic",
+        "source_kind",
+        "read_only"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "source": {
+          "type": "string"
+        },
+        "imports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/import"
+          }
+        },
+        "module_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/module_reference"
+          }
+        },
+        "semantic": {
+          "$ref": "#/$defs/semantic"
+        },
+        "source_kind": {
+          "enum": [
+            "file",
+            "bundled_standard_library"
+          ]
+        },
+        "read_only": {
+          "type": "boolean"
+        }
+      }
+    },
+    "import_dependency": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "import"
+        }
+      }
+    },
+    "type_rule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "exact"
+            },
+            "value": {
+              "$ref": "#/$defs/type"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "printable"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "collection"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "list"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "argument"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "element"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "return"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "list_of"
+            },
+            "value": {
+              "$ref": "#/$defs/type_rule"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "callable"
+            },
+            "value": {
+              "type": "object",
+              "required": [
+                "parameters",
+                "result"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "parameters": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "$ref": "#/$defs/type_rule"
+                  }
+                },
+                "result": {
+                  "$ref": "#/$defs/type_rule"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "builtin_contract": {
+      "type": "object",
+      "required": [
+        "intrinsic",
+        "parameters",
+        "result"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "intrinsic": {
+          "enum": [
+            "print",
+            "len",
+            "push",
+            "slice",
+            "range",
+            "split",
+            "join",
+            "trim",
+            "parse_int",
+            "to_text",
+            "assert",
+            "io_read",
+            "io_write_new",
+            "fs_read_root",
+            "fs_create_root",
+            "fs_read_scope",
+            "fs_create_scope",
+            "fs_read_text",
+            "fs_write_text_new",
+            "fs_open_read",
+            "fs_read_line",
+            "fs_open_write",
+            "fs_write_text",
+            "fs_finish_write",
+            "list_map",
+            "list_filter",
+            "list_fold"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/type_rule"
+          }
+        },
+        "result": {
+          "$ref": "#/$defs/type_rule"
+        },
+        "callbacks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "callbacks"
+          ],
+          "properties": {
+            "intrinsic": {
+              "enum": [
+                "list_map",
+                "list_filter"
+              ]
+            },
+            "callbacks": {
+              "const": [
+                1
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "callbacks"
+          ],
+          "properties": {
+            "intrinsic": {
+              "const": "list_fold"
+            },
+            "callbacks": {
+              "const": [
+                2
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "intrinsic": {
+              "enum": [
+                "print",
+                "len",
+                "push",
+                "slice",
+                "range",
+                "split",
+                "join",
+                "trim",
+                "parse_int",
+                "to_text",
+                "assert",
+                "io_read",
+                "io_write_new",
+                "fs_read_root",
+                "fs_create_root",
+                "fs_read_scope",
+                "fs_create_scope",
+                "fs_read_text",
+                "fs_write_text_new",
+                "fs_open_read",
+                "fs_read_line",
+                "fs_open_write",
+                "fs_write_text",
+                "fs_finish_write"
+              ]
+            }
+          },
+          "not": {
+            "required": [
+              "callbacks"
+            ]
+          }
+        }
+      ]
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "symbol_id",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol_id": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          }
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": [
+        "symbol_id",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol_id": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          }
+        }
+      }
+    },
+    "enum": {
+      "type": "object",
+      "required": [
+        "symbol_id",
+        "variants"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol_id": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        }
+      }
+    },
+    "type_parameter": {
+      "type": "object",
+      "required": [
+        "Parameter"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "Parameter": {
+          "type": "object",
+          "required": [
+            "id",
+            "owner",
+            "index",
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+            },
+            "owner": {
+              "type": "string",
+              "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          }
+        }
+      }
+    },
+    "propagation": {
+      "type": "object",
+      "required": [
+        "operator",
+        "operand",
+        "function",
+        "success_variant",
+        "success_field",
+        "error_variant",
+        "error_field",
+        "result_type",
+        "return_type",
+        "value_type",
+        "error_type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "operator": {
+          "$ref": "#/$defs/span"
+        },
+        "operand": {
+          "$ref": "#/$defs/span"
+        },
+        "function": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "success_variant": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "success_field": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "error_variant": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "error_field": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "result_type": {
+          "$ref": "#/$defs/standard_result"
+        },
+        "return_type": {
+          "$ref": "#/$defs/standard_result"
+        },
+        "value_type": {
+          "$ref": "#/$defs/type"
+        },
+        "error_type": {
+          "$ref": "#/$defs/type"
+        }
+      }
+    },
+    "standard_result": {
+      "type": "object",
+      "required": [
+        "Enum"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "Enum": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "arguments"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^std:result#s[0-9]+$"
+            },
+            "name": {
+              "const": "std:result::Result"
+            },
+            "arguments": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/type"
+              }
+            }
+          }
+        }
+      }
+    },
+    "resource_scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "keyword",
+            "initializer",
+            "body",
+            "else_body",
+            "owner",
+            "binding",
+            "error_binding",
+            "resource_type",
+            "open_type",
+            "error_type",
+            "release",
+            "protocol",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "keyword": {
+              "$ref": "#/$defs/span"
+            },
+            "initializer": {
+              "$ref": "#/$defs/span"
+            },
+            "body": {
+              "$ref": "#/$defs/span"
+            },
+            "else_body": {
+              "$ref": "#/$defs/span"
+            },
+            "owner": {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#(?:module|s[0-9]+)$"
+            },
+            "binding": {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+            },
+            "error_binding": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+                }
+              ]
+            },
+            "resource_type": {
+              "type": "object",
+              "required": [
+                "Resource"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Resource": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^std:fs#s[0-9]+$"
+                    },
+                    "name": {
+                      "const": "std:fs::ReadFile"
+                    }
+                  }
+                }
+              }
+            },
+            "open_type": {
+              "type": "object",
+              "required": [
+                "Enum"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Enum": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^std:fs#s[0-9]+$"
+                    },
+                    "name": {
+                      "const": "std:fs::ReadOpenResult"
+                    }
+                  }
+                }
+              }
+            },
+            "error_type": {
+              "type": "object",
+              "required": [
+                "Enum"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Enum": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^std:io#s[0-9]+$"
+                    },
+                    "name": {
+                      "const": "std:io::Error"
+                    }
+                  }
+                }
+              }
+            },
+            "release": {
+              "const": "scope_exit_all_control_paths"
+            },
+            "protocol": {
+              "const": "read"
+            },
+            "finalization": {
+              "const": "none"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "keyword",
+            "initializer",
+            "body",
+            "else_body",
+            "owner",
+            "binding",
+            "error_binding",
+            "resource_type",
+            "open_type",
+            "error_type",
+            "release",
+            "protocol",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "keyword": {
+              "$ref": "#/$defs/span"
+            },
+            "initializer": {
+              "$ref": "#/$defs/span"
+            },
+            "body": {
+              "$ref": "#/$defs/span"
+            },
+            "else_body": {
+              "$ref": "#/$defs/span"
+            },
+            "owner": {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#(?:module|s[0-9]+)$"
+            },
+            "binding": {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+            },
+            "error_binding": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+                }
+              ]
+            },
+            "resource_type": {
+              "type": "object",
+              "required": [
+                "Resource"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Resource": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^std:fs#s[0-9]+$"
+                    },
+                    "name": {
+                      "const": "std:fs::WriteFile"
+                    }
+                  }
+                }
+              }
+            },
+            "open_type": {
+              "type": "object",
+              "required": [
+                "Enum"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Enum": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^std:fs#s[0-9]+$"
+                    },
+                    "name": {
+                      "const": "std:fs::WriteOpenResult"
+                    }
+                  }
+                }
+              }
+            },
+            "error_type": {
+              "type": "object",
+              "required": [
+                "Record"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Record": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^std:fs#s[0-9]+$"
+                    },
+                    "name": {
+                      "const": "std:fs::WriteError"
+                    }
+                  }
+                }
+              }
+            },
+            "release": {
+              "const": "scope_exit_all_control_paths"
+            },
+            "protocol": {
+              "const": "write"
+            },
+            "finalization": {
+              "const": "explicit_finish_before_success"
+            }
+          }
+        }
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "required": [
+        "symbol_id",
+        "span",
+        "ty",
+        "mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol_id": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "ty": {
+          "$ref": "#/$defs/type"
+        },
+        "mode": {
+          "const": "copy_immutable"
+        }
+      }
+    },
+    "closure": {
+      "type": "object",
+      "required": [
+        "symbol_id",
+        "creator",
+        "keyword",
+        "body",
+        "captures"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol_id": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+        },
+        "creator": {
+          "type": "string"
+        },
+        "keyword": {
+          "$ref": "#/$defs/span"
+        },
+        "body": {
+          "$ref": "#/$defs/span"
+        },
+        "captures": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/capture"
+          }
+        }
+      }
+    },
+    "analysis_budget": {
+      "type": "object",
+      "required": [
+        "limits",
+        "identity_units",
+        "type_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "limits": {
+          "type": "object",
+          "required": [
+            "identity_units",
+            "type_bytes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "identity_units": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "type_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          }
+        },
+        "identity_units": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "type_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      },
+      "description": "Charged analysis work, not exact heap/CPU/output size. Used counters never exceed host limits; compiler enforces this cross-field invariant."
+    }
+  }
+}

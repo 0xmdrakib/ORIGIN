@@ -1,0 +1,19 @@
+import "std:result" as result;
+fn check(value: Int) -> result.Result<Int, Text> {
+    if value % 3 == 0 { return result.err("skip"); }
+    return result.ok(value);
+}
+var index = 0;
+var total = 0;
+var failures = 0;
+while index < 128 {
+    let outcome = check(index);
+    let copied = outcome;
+    match copied {
+        result.Result::Ok { value: number } => { total = total + number; }
+        result.Result::Err { error: _ } => { failures = failures + 1; }
+    }
+    index = index + 1;
+}
+print(total);
+print(failures);

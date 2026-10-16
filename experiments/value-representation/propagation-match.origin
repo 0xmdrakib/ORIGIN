@@ -1,0 +1,20 @@
+import "std:result" as result;
+record Row { items: List<Int> }
+enum Failure { Rejected { code: Int }, Empty }
+fn choose(positive: Bool) -> result.Result<Row, Failure> {
+    if positive { return result.ok(Row(items: [1, 2])); }
+    return result.err(Failure::Rejected(code: 7));
+}
+fn change(positive: Bool) -> result.Result<Row, Failure> {
+    let original = choose(positive)?;
+    var copied = original;
+    copied.items[0] = 8;
+    print(original.items);
+    return result.ok(copied);
+}
+let success = change(true);
+match success {
+    result.Result::Ok { value: row } => { print(row.items); }
+    result.Result::Err { error: reason } => { print(reason); }
+}
+print(change(false));

@@ -1,0 +1,1499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:component-result:0.1",
+  "title": "ORIGIN provisional component-result 0.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "origin.component-result/0.1"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runtime_abi",
+        "host_abi",
+        "integer_encoding",
+        "source_schema_version",
+        "role",
+        "status",
+        "stage",
+        "value",
+        "user_error",
+        "path",
+        "diagnostics",
+        "error",
+        "metrics",
+        "frames",
+        "io",
+        "bridge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-result/0.1"
+        },
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "host_abi": {
+          "const": "origin.component-host/1"
+        },
+        "integer_encoding": {
+          "const": "canonical_decimal_strings"
+        },
+        "source_schema_version": {
+          "type": "null"
+        },
+        "role": {
+          "enum": [
+            "init",
+            "update",
+            "view"
+          ]
+        },
+        "status": {
+          "const": "ok"
+        },
+        "stage": {
+          "const": "result_encoding"
+        },
+        "value": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/data"
+          }
+        },
+        "user_error": {
+          "type": "null"
+        },
+        "path": {
+          "type": "null"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "error": {
+          "type": "null"
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "frames": {
+          "$ref": "#/$defs/vm_stats"
+        },
+        "io": {
+          "$ref": "#/$defs/io_report"
+        },
+        "bridge": {
+          "$ref": "#/$defs/bridge"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runtime_abi",
+        "host_abi",
+        "integer_encoding",
+        "source_schema_version",
+        "role",
+        "status",
+        "stage",
+        "value",
+        "user_error",
+        "path",
+        "diagnostics",
+        "error",
+        "metrics",
+        "frames",
+        "io",
+        "bridge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-result/0.1"
+        },
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "host_abi": {
+          "const": "origin.component-host/1"
+        },
+        "integer_encoding": {
+          "const": "canonical_decimal_strings"
+        },
+        "source_schema_version": {
+          "type": "null"
+        },
+        "role": {
+          "enum": [
+            "init",
+            "update",
+            "view"
+          ]
+        },
+        "status": {
+          "const": "component_error"
+        },
+        "stage": {
+          "const": "result_encoding"
+        },
+        "value": {
+          "type": "null"
+        },
+        "user_error": {
+          "type": "object",
+          "required": [
+            "variant",
+            "fields"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "variant": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/data"
+              }
+            }
+          }
+        },
+        "path": {
+          "type": "null"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "error": {
+          "type": "null"
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "frames": {
+          "$ref": "#/$defs/vm_stats"
+        },
+        "io": {
+          "$ref": "#/$defs/io_report"
+        },
+        "bridge": {
+          "$ref": "#/$defs/bridge"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runtime_abi",
+        "host_abi",
+        "integer_encoding",
+        "source_schema_version",
+        "role",
+        "status",
+        "stage",
+        "value",
+        "user_error",
+        "path",
+        "diagnostics",
+        "error",
+        "metrics",
+        "frames",
+        "io",
+        "bridge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-result/0.1"
+        },
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "host_abi": {
+          "const": "origin.component-host/1"
+        },
+        "integer_encoding": {
+          "const": "canonical_decimal_strings"
+        },
+        "source_schema_version": {
+          "type": "null"
+        },
+        "role": {
+          "type": "null"
+        },
+        "status": {
+          "const": "invalid_request"
+        },
+        "stage": {
+          "const": "admission"
+        },
+        "value": {
+          "type": "null"
+        },
+        "user_error": {
+          "type": "null"
+        },
+        "path": {
+          "type": "null"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "kind",
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "admission"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 512
+            }
+          }
+        },
+        "metrics": {
+          "type": "null"
+        },
+        "frames": {
+          "type": "null"
+        },
+        "io": {
+          "type": "null"
+        },
+        "bridge": {
+          "type": "object",
+          "required": [
+            "admitted_nodes",
+            "materialized_nodes",
+            "encoded_nodes",
+            "invocations",
+            "input_value_work"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "admitted_nodes": {
+              "const": "0"
+            },
+            "materialized_nodes": {
+              "const": "0"
+            },
+            "encoded_nodes": {
+              "const": "0"
+            },
+            "invocations": {
+              "const": "0"
+            },
+            "input_value_work": {
+              "const": "0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runtime_abi",
+        "host_abi",
+        "integer_encoding",
+        "source_schema_version",
+        "role",
+        "status",
+        "stage",
+        "value",
+        "user_error",
+        "path",
+        "diagnostics",
+        "error",
+        "metrics",
+        "frames",
+        "io",
+        "bridge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-result/0.1"
+        },
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "host_abi": {
+          "const": "origin.component-host/1"
+        },
+        "integer_encoding": {
+          "const": "canonical_decimal_strings"
+        },
+        "source_schema_version": {
+          "const": "origin.diagnostics/0.17"
+        },
+        "role": {
+          "enum": [
+            "init",
+            "update",
+            "view"
+          ]
+        },
+        "status": {
+          "const": "program_error"
+        },
+        "stage": {
+          "enum": [
+            "input_materialization",
+            "invocation"
+          ]
+        },
+        "value": {
+          "type": "null"
+        },
+        "user_error": {
+          "type": "null"
+        },
+        "path": {
+          "type": "string"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "error": {
+          "type": "null"
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "frames": {
+          "$ref": "#/$defs/vm_stats"
+        },
+        "io": {
+          "$ref": "#/$defs/io_report"
+        },
+        "bridge": {
+          "$ref": "#/$defs/bridge"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runtime_abi",
+        "host_abi",
+        "integer_encoding",
+        "source_schema_version",
+        "role",
+        "status",
+        "stage",
+        "value",
+        "user_error",
+        "path",
+        "diagnostics",
+        "error",
+        "metrics",
+        "frames",
+        "io",
+        "bridge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-result/0.1"
+        },
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "host_abi": {
+          "const": "origin.component-host/1"
+        },
+        "integer_encoding": {
+          "const": "canonical_decimal_strings"
+        },
+        "source_schema_version": {
+          "type": "null"
+        },
+        "role": {
+          "type": "null"
+        },
+        "status": {
+          "const": "backend_error"
+        },
+        "stage": {
+          "const": "admission"
+        },
+        "value": {
+          "type": "null"
+        },
+        "user_error": {
+          "type": "null"
+        },
+        "path": {
+          "type": "null"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "kind",
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "backend_invariant",
+                "runtime_stack"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 512
+            }
+          }
+        },
+        "metrics": {
+          "type": "null"
+        },
+        "frames": {
+          "type": "null"
+        },
+        "io": {
+          "type": "null"
+        },
+        "bridge": {
+          "type": "object",
+          "required": [
+            "admitted_nodes",
+            "materialized_nodes",
+            "encoded_nodes",
+            "invocations",
+            "input_value_work"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "admitted_nodes": {
+              "const": "0"
+            },
+            "materialized_nodes": {
+              "const": "0"
+            },
+            "encoded_nodes": {
+              "const": "0"
+            },
+            "invocations": {
+              "const": "0"
+            },
+            "input_value_work": {
+              "const": "0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runtime_abi",
+        "host_abi",
+        "integer_encoding",
+        "source_schema_version",
+        "role",
+        "status",
+        "stage",
+        "value",
+        "user_error",
+        "path",
+        "diagnostics",
+        "error",
+        "metrics",
+        "frames",
+        "io",
+        "bridge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "origin.component-result/0.1"
+        },
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "host_abi": {
+          "const": "origin.component-host/1"
+        },
+        "integer_encoding": {
+          "const": "canonical_decimal_strings"
+        },
+        "source_schema_version": {
+          "type": "null"
+        },
+        "role": {
+          "enum": [
+            "init",
+            "update",
+            "view"
+          ]
+        },
+        "status": {
+          "const": "backend_error"
+        },
+        "stage": {
+          "enum": [
+            "input_materialization",
+            "invocation",
+            "result_encoding"
+          ]
+        },
+        "value": {
+          "type": "null"
+        },
+        "user_error": {
+          "type": "null"
+        },
+        "path": {
+          "type": "null"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "kind",
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "backend_invariant",
+                "result_capacity"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 512
+            }
+          }
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "frames": {
+          "$ref": "#/$defs/vm_stats"
+        },
+        "io": {
+          "$ref": "#/$defs/io_report"
+        },
+        "bridge": {
+          "$ref": "#/$defs/bridge"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "io_error": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "authority_denied",
+                "invalid_path",
+                "not_found",
+                "already_exists",
+                "permission_denied",
+                "invalid_utf8",
+                "too_large",
+                "limit_reached"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "code"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "system"
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^(?:0|-?[1-9][0-9]{0,18})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: None..None."
+            }
+          }
+        }
+      ]
+    },
+    "io_outcome": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "ok"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "error"
+            },
+            "error": {
+              "$ref": "#/$defs/io_error"
+            }
+          }
+        }
+      ]
+    },
+    "io_event": {
+      "type": "object",
+      "required": [
+        "operation",
+        "path",
+        "path_truncated",
+        "path_bytes",
+        "outcome",
+        "transferred_bytes",
+        "created",
+        "sequence",
+        "authority_scope",
+        "resource"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "enum": [
+            "read_text",
+            "write_text_new",
+            "open_read",
+            "read_line",
+            "open_write",
+            "write_text",
+            "finish_write"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "path_truncated": {
+          "type": "boolean"
+        },
+        "path_bytes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "outcome": {
+          "$ref": "#/$defs/io_outcome"
+        },
+        "transferred_bytes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "created": {
+          "type": "boolean"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+        },
+        "authority_scope": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            }
+          ]
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            }
+          ]
+        }
+      }
+    },
+    "io_report": {
+      "type": "object",
+      "required": [
+        "attempted_operations",
+        "bytes_read",
+        "bytes_written",
+        "unrecorded_limit_rejections",
+        "events",
+        "policy",
+        "authority",
+        "scoped_boundary",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attempted_operations": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "bytes_read": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..8388609."
+        },
+        "bytes_written": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..8388608."
+        },
+        "unrecorded_limit_rejections": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/io_event"
+          }
+        },
+        "policy": {
+          "const": "explicit_authority"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority_report"
+        },
+        "scoped_boundary": {
+          "const": "virtual_directories"
+        },
+        "resources": {
+          "$ref": "#/$defs/resource_report"
+        }
+      }
+    },
+    "authority_event": {
+      "type": "object",
+      "required": [
+        "sequence",
+        "operation",
+        "scope",
+        "parent",
+        "path",
+        "path_bytes",
+        "path_truncated",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+        },
+        "operation": {
+          "enum": [
+            "acquire_read",
+            "acquire_create",
+            "narrow_read",
+            "narrow_create",
+            "revoke_all"
+          ]
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            }
+          ]
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "path_bytes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "path_truncated": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "$ref": "#/$defs/io_outcome"
+        }
+      }
+    },
+    "authority_report": {
+      "type": "object",
+      "required": [
+        "attempted_operations",
+        "unrecorded_limit_rejections",
+        "revocations",
+        "events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attempted_operations": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "unrecorded_limit_rejections": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "revocations": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/authority_event"
+          }
+        }
+      }
+    },
+    "resource_event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+            },
+            "resource": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "authority_scope": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "operation": {
+              "const": "open_read"
+            },
+            "reason": {
+              "type": "null"
+            },
+            "finalization": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+            },
+            "resource": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "authority_scope": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "operation": {
+              "const": "close_read"
+            },
+            "reason": {
+              "enum": [
+                "scope_exit",
+                "return",
+                "break",
+                "continue",
+                "propagate",
+                "trap",
+                "explicit"
+              ]
+            },
+            "finalization": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+            },
+            "resource": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "authority_scope": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "operation": {
+              "const": "open_write"
+            },
+            "reason": {
+              "type": "null"
+            },
+            "finalization": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence",
+            "resource",
+            "authority_scope",
+            "operation",
+            "reason",
+            "finalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+            },
+            "resource": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "authority_scope": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..256."
+            },
+            "operation": {
+              "const": "close_write"
+            },
+            "reason": {
+              "enum": [
+                "scope_exit",
+                "return",
+                "break",
+                "continue",
+                "propagate",
+                "trap",
+                "explicit"
+              ]
+            },
+            "finalization": {
+              "$ref": "#/$defs/write_finalization"
+            }
+          }
+        }
+      ]
+    },
+    "resource_report": {
+      "type": "object",
+      "required": [
+        "live_handles",
+        "peak_handles",
+        "opened_handles",
+        "closed_handles",
+        "events",
+        "finished_writers",
+        "failed_writers",
+        "aborted_writers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "live_handles": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..32."
+        },
+        "peak_handles": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..32."
+        },
+        "opened_handles": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..256."
+        },
+        "closed_handles": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..256."
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 512,
+          "items": {
+            "$ref": "#/$defs/resource_event"
+          }
+        },
+        "finished_writers": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..256."
+        },
+        "failed_writers": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..256."
+        },
+        "aborted_writers": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..256."
+        }
+      }
+    },
+    "write_finalization": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "created",
+            "bytes",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "type": "boolean",
+              "const": true
+            },
+            "bytes": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..1048576."
+            },
+            "status": {
+              "const": "finished"
+            },
+            "error": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "created",
+            "bytes",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "type": "boolean",
+              "const": true
+            },
+            "bytes": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..1048576."
+            },
+            "status": {
+              "const": "failed"
+            },
+            "error": {
+              "$ref": "#/$defs/io_error"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "created",
+            "bytes",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created": {
+              "type": "boolean",
+              "const": true
+            },
+            "bytes": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..1048576."
+            },
+            "status": {
+              "const": "aborted"
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/io_error"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "steps",
+        "value_work",
+        "peak_depth",
+        "named_calls",
+        "closure_calls",
+        "native_callbacks",
+        "elapsed_ns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..10000."
+        },
+        "value_work": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..67108864."
+        },
+        "peak_depth": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..96."
+        },
+        "named_calls": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..10000."
+        },
+        "closure_calls": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..10000."
+        },
+        "native_callbacks": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..10000."
+        },
+        "elapsed_ns": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..18446744073709551615."
+        }
+      }
+    },
+    "vm_stats": {
+      "type": "object",
+      "required": [
+        "live_slot_limit",
+        "peak_slots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "live_slot_limit": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..18446744073709551615."
+        },
+        "peak_slots": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..18446744073709551615."
+        }
+      }
+    },
+    "native_stats": {
+      "type": "object",
+      "required": [
+        "runtime_abi",
+        "live_slot_limit",
+        "peak_slots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runtime_abi": {
+          "const": "origin.native-runtime/2"
+        },
+        "live_slot_limit": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..18446744073709551615."
+        },
+        "peak_slots": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..18446744073709551615."
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": [
+        "severity",
+        "code",
+        "message",
+        "span",
+        "line",
+        "column",
+        "help"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "severity": {
+          "const": "error"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^E[0-9]{4}(?![\\s\\S])"
+        },
+        "message": {
+          "type": "string"
+        },
+        "help": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+        },
+        "column": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 1..None."
+        },
+        "span": {
+          "type": "object",
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+              "description": "Canonical decimal; compiler/auditor also check exact signed/unsigned range and field bounds. Source numeric bounds: 0..None."
+            }
+          }
+        }
+      }
+    },
+    "data": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/data"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/data"
+          }
+        }
+      ],
+      "description": "Expected-type Data only: Int decimal string/Bool/Text/Unit/List/record fields/enum{variant,fields}; no credentials or executable IDs."
+    },
+    "bridge": {
+      "type": "object",
+      "required": [
+        "admitted_nodes",
+        "materialized_nodes",
+        "encoded_nodes",
+        "invocations",
+        "input_value_work"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "admitted_nodes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "materialized_nodes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "encoded_nodes": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        },
+        "invocations": {
+          "enum": [
+            "0",
+            "1"
+          ]
+        },
+        "input_value_work": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})(?![\\s\\S])",
+          "description": "Canonical unsigned decimal; exact range and relationships are compiler/runtime/auditor checks."
+        }
+      }
+    }
+  },
+  "description": "Complete observed role result only. Report publication failure/hard trap/clock failure/termination has no fabricated final ledger or component DTO; supervisor marks unavailable."
+}

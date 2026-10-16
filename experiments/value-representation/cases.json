@@ -1,0 +1,22 @@
+[
+  {"name":"flat-copy","source":"flat-copy.origin","expected_output":["32768","0","32767","-1"],"error":null,"io":"none","measure":true},
+  {"name":"record-loop","source":"record-loop.origin","expected_output":["16384"],"error":null,"io":"none","measure":true},
+  {"name":"enum-loop","source":"enum-loop.origin","expected_output":["8128"],"error":null,"io":"none","measure":true},
+  {"name":"result-loop","source":"result-loop.origin","expected_output":["5419","43"],"error":null,"io":"none","measure":true},
+  {"name":"empty-record-loop","source":"empty-record-loop.origin","expected_output":["256"],"error":null,"io":"none","measure":true},
+  {"name":"empty-enum-loop","source":"empty-enum-loop.origin","expected_output":["256"],"error":null,"io":"none","measure":true},
+  {"name":"nested-isolation","source":"nested-isolation.origin","expected_output":["[7, 9]","[1, 2]","[1, 9]","true"],"error":null,"io":"none","measure":false},
+  {"name":"closure-snapshot","source":"closure-snapshot.origin","expected_output":["[4, 2]","[5, 2]","[1, 9]"],"error":null,"io":"none","measure":false},
+  {"name":"propagation-match","source":"propagation-match.origin","expected_output":["[1, 2]","[8, 2]","Err{error: Rejected{code: 7}}"],"error":null,"io":"none","measure":false},
+  {"name":"depth-record-limit","source":"depth-record-limit.origin","expected_output":null,"error":"E0317","io":"none","measure":false},
+  {"name":"depth-enum-limit","source":"depth-enum-limit.origin","expected_output":null,"error":"E0317","io":"none","measure":false},
+  {"name":"weight-record-limit","source":"weight-record-limit.origin","expected_output":null,"error":"E0312","io":"none","measure":false},
+  {"name":"weight-enum-limit","source":"weight-enum-limit.origin","expected_output":null,"error":"E0312","io":"none","measure":false},
+  {"name":"copy-budget","source":"copy-budget.origin","expected_output":null,"error":"E0313","io":"none","measure":false},
+  {"name":"reader-snapshot","source":"reader-snapshot.origin","expected_output":["Ok{value: [\"row\\n\"]}","Ok{value: [\"row\\n\"]}"],"error":null,"io":"reader","measure":false},
+  {"name":"writer-finished","source":"writer-finished.origin","expected_output":["Ok{value: 6}"],"error":null,"io":"writer","measure":false},
+  {"name":"writer-returned-error","source":"writer-returned-error.origin","expected_output":["Err{error: \"stop\"}"],"error":null,"io":"writer","measure":false},
+  {"name":"writer-propagated-error","source":"writer-propagated-error.origin","expected_output":["Err{error: \"stop\"}"],"error":null,"io":"writer","measure":false},
+  {"name":"writer-trap","source":"writer-trap.origin","expected_output":null,"error":"E0316","io":"writer","measure":false},
+  {"name":"writer-missing-finish","source":"writer-missing-finish.origin","expected_output":null,"error":"E0280","io":"writer","measure":false}
+]

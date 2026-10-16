@@ -1,0 +1,56 @@
+import "std:fs" as fs;
+import "std:result" as result;
+import "task.origin" as task;
+import "numbers.origin" as numbers;
+match fs.read_root() {
+    result.Result::Ok {
+        value: reader
+    } => {
+        match fs.create_root() {
+            result.Result::Ok {
+                value: writer
+            } => {
+                match task.run(reader, writer) {
+                    result.Result::Ok {
+                        value: total
+                    } => {
+                        print("sum=" + to_text(total));
+                    }
+                    result.Result::Err {
+                        error: error
+                    } => {
+                        match error {
+                            task.Error::Io {
+                                error: cause
+                            } => {
+                                print(cause);
+                            }
+                            task.Error::Row {
+                                line: line,
+                                error: cause
+                            } => {
+                                print("row=" + to_text(line) + ": " + numbers.describe(cause));
+                            }
+                            task.Error::Write {
+                                failure: failure
+                            } => {
+                                print(failure.error);
+                                print("created=" + to_text(failure.created) + ", bytes=" + to_text(failure.bytes));
+                            }
+                        }
+                    }
+                }
+            }
+            result.Result::Err {
+                error: cause
+            } => {
+                print(cause);
+            }
+        }
+    }
+    result.Result::Err {
+        error: cause
+    } => {
+        print(cause);
+    }
+}

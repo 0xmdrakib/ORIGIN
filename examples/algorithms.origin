@@ -1,0 +1,50 @@
+// These algorithms execute through the ORIGIN parser, checker, and interpreter.
+fn factorial(n: Int) -> Int {
+    if n <= 1 {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+fn gcd(left: Int, right: Int) -> Int {
+    var a = left;
+    var b = right;
+    while b != 0 {
+        let remainder = a % b;
+        a = b;
+        b = remainder;
+    }
+    return a;
+}
+
+fn is_prime(n: Int) -> Bool {
+    if n < 2 {
+        return false;
+    }
+    var divisor = 2;
+    while divisor * divisor <= n {
+        if n % divisor == 0 {
+            return false;
+        }
+        divisor = divisor + 1;
+    }
+    return true;
+}
+
+print(factorial(10));
+print(gcd(1071, 462));
+print(is_prime(997));
+
+var candidate = 0;
+var total = 0;
+while true {
+    candidate = candidate + 1;
+    if candidate > 10 {
+        break;
+    }
+    if candidate % 2 == 0 {
+        continue;
+    }
+    total = total + candidate;
+}
+print(total);

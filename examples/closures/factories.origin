@@ -1,0 +1,12 @@
+fn adder(offset: Int) -> Fn(Int) -> Int {
+    return fn [offset] (value: Int) -> Int {
+        return value + offset;
+    }
+    ;
+}
+fn constant<T>(value: T) -> Fn() -> T {
+    return fn [value] () -> T {
+        return value;
+    }
+    ;
+}

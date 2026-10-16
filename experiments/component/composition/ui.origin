@@ -1,0 +1,6 @@
+// Closed provisional data for an ordinary-source semantic view.
+enum Node<E> {
+    Text { key: Text, value: Text },
+    Button { key: Text, label: Text, enabled: Bool, event: E },
+    Group { key: Text, children: List<Node<E>> },
+}

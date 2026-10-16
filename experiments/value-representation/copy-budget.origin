@@ -1,0 +1,7 @@
+let values = range(0, 65536);
+var index = 0;
+while index < 40 {
+    let copied = values;
+    index = index + 1;
+}
+print(index);

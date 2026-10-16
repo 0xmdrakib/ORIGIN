@@ -1,0 +1,24 @@
+# Build outputs and local verification evidence
+/target/
+/artifacts/
+
+# Runtime edit journals
+**/.origin-edit.lock
+**/.origin-edit/
+
+# Dependency environments and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Operating system files
+.DS_Store
+Thumbs.db

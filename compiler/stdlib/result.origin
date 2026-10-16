@@ -1,0 +1,40 @@
+// Reversible standard Result contract. Ordinary source is compiler-owned.
+enum Result<T, E> {
+    Ok {
+        value: T
+    },
+    Err {
+        error: E
+    },
+}
+fn ok<T, E>(value: T) -> Result<T, E> {
+    return Result::Ok(value: value);
+}
+fn err<T, E>(error: E) -> Result<T, E> {
+    return Result::Err(error: error);
+}
+fn unwrap_or<T, E>(result: Result<T, E>, fallback: T) -> T {
+    match result {
+        Result::Ok {
+            value: value
+        } => {
+            return value;
+        }
+        Result::Err {
+            error: _
+        } => {
+            return fallback;
+        }
+    }
+}
+// Explicit acknowledgement; this does not claim a must-handle ownership proof.
+fn discard<T, E>(result: Result<T, E>) {
+    match result {
+        Result::Ok {
+            value: _
+        } => {}
+        Result::Err {
+            error: _
+        } => {}
+    }
+}

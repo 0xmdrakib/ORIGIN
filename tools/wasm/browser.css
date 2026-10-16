@@ -1,0 +1,16 @@
+:root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #10161f; color: #e7edf5; }
+body { margin: 0; }
+main { max-width: 1000px; margin: auto; padding: 40px 24px; }
+.eyebrow { color: #8adac9; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; margin: 12px 0 24px; }
+h2 { font-size: 1.2rem; }
+p { max-width: 78ch; color: #bdcadd; }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 28px 0 12px; }
+button { font: inherit; border: 1px solid #8adac9; padding: 9px 16px; border-radius: 6px; background: #193c39; color: #e7edf5; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #ffc96b; outline-offset: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 28px 0; }
+caption { text-align: left; font-weight: 600; padding-bottom: 12px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #344151; overflow-wrap: anywhere; }
+pre { background: #0b1018; border: 1px solid #344151; padding: 20px; max-height: 420px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, monospace; }
+#environment, #preview-note { font-size: .85rem; }

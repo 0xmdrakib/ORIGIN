@@ -1,0 +1,21 @@
+import "numbers.origin" as numbers;
+
+let inputs = ["12", "bad", "-3", "9223372036854775808", " 7 ", "-9223372036854775808", "+"];
+var accepted: List<Int> = [];
+var rejected: List<Text> = [];
+var i = 0;
+while i < len(inputs) {
+    match numbers.parse_number(inputs[i]) {
+        numbers.NumberResult::Ok { value: number } => {
+            accepted = push(accepted, number);
+        }
+        numbers.NumberResult::Err { error: reason } => {
+            rejected = push(rejected, numbers.describe(reason));
+        }
+    }
+    i = i + 1;
+}
+assert(len(accepted) == 4 && len(rejected) == 3);
+print(accepted);
+print(rejected);
+print("all rows processed");

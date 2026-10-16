@@ -1,0 +1,18 @@
+fn square(value: Int) -> Int {
+    return value * value;
+}
+fn even(value: Int) -> Bool {
+    return value % 2 == 0;
+}
+fn add(total: Int, value: Int) -> Int {
+    return total + value;
+}
+fn render(value: Int) -> Text {
+    return to_text(value);
+}
+fn identity<T>(value: T) -> T {
+    return value;
+}
+fn apply<T, U>(operation: Fn(T) -> U, value: T) -> U {
+    return operation(value);
+}

@@ -1,0 +1,3 @@
+import "math.origin" as math;
+assert(math.twice(21)==42);
+print("arithmetic passed");

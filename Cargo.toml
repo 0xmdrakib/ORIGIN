@@ -1,0 +1,37 @@
+[package]
+name = "origin-lang"
+version = "0.32.0"
+edition = "2024"
+publish = false
+default-run = "origin"
+description = "Experimental ORIGIN semantic-native language research prototype"
+
+[lib]
+path = "compiler/lib.rs"
+
+[[bin]]
+name = "origin"
+path = "cli/main.rs"
+required-features = ["native-host"]
+
+[[bin]]
+name = "origin-lsp"
+path = "cli/lsp.rs"
+required-features = ["native-host"]
+
+[features]
+default = ["native-host"]
+native-host = ["dep:cap-std", "dep:libc", "dep:windows-sys"]
+# Explicit test artifacts only; production guests must not import checkpoints.
+wasm-test-hooks = []
+
+[dependencies]
+cap-std = { version = "=4.0.3", optional = true }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.150", features = ["unbounded_depth"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "=0.2.190", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", optional = true, features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Security_Authorization"] }

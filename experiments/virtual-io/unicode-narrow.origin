@@ -1,0 +1,25 @@
+import "std:fs" as fs;
+import "std:result" as result;
+match fs.read_root() {
+    result.Result::Ok { value: root } => {
+        match fs.read_scope(root, "🧪") {
+            result.Result::Ok { value: child } => {
+                print(fs.read_text(child, "input.txt"));
+                print(fs.read_text(child, "../outside.txt"));
+            }
+            result.Result::Err { error: _ } => { assert(false); }
+        }
+    }
+    result.Result::Err { error: _ } => { assert(false); }
+}
+match fs.create_root() {
+    result.Result::Ok { value: root } => {
+        match fs.create_scope(root, "🧪") {
+            result.Result::Ok { value: child } => {
+                print(fs.write_text_new(child, "out.txt", "ন"));
+            }
+            result.Result::Err { error: _ } => { assert(false); }
+        }
+    }
+    result.Result::Err { error: _ } => { assert(false); }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:edit-recovery:0.1",
+  "title": "ORIGIN provisional edit-recovery 0.1",
+  "description": "Explicit recovery decision bound to an exact inspected journal and exact raw disk bytes. Relationship checks and lock acquisition are compiler responsibilities.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "action",
+    "expected_journal",
+    "expected_current_hex"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.edit-recovery/0.1"
+    },
+    "action": {
+      "enum": [
+        "rollback",
+        "complete",
+        "discard_preparation"
+      ]
+    },
+    "expected_journal": {
+      "anyOf": [
+        {
+          "$ref": "urn:origin:edit-journal:0.1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_current_hex": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 1024,
+        "pattern": "^(?=.{1,1024}$)(?=.*\\.origin$)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|/|$))[A-Za-z0-9_.-]{0,254}[A-Za-z0-9_-]){0,63}(?![\\s\\S])",
+        "description": "Normalized portable .origin path: at most 64 ASCII components, each at most 255 bytes, no trailing dot or Windows reserved device stem."
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 2097152,
+        "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])"
+      },
+      "description": "Canonical lowercase raw-file bytes. Compiler additionally enforces 8 MiB combined hex bytes and exact full source-file coverage from the inspected journal."
+    }
+  }
+}

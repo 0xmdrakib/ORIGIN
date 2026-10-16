@@ -1,0 +1,18 @@
+record Row { values: List<Int>, label: Text }
+enum Packet { Data { rows: List<Row> }, Empty }
+let original = [Row(values: [1, 2], label: "বাংলা🧪")];
+var changed = original;
+changed[0].values[1] = 9;
+let wrapped = Packet::Data(rows: changed);
+let copied = wrapped;
+match copied {
+    Packet::Data { rows: payload } => {
+        var local = payload;
+        local[0].values[0] = 7;
+        print(local[0].values);
+    }
+    Packet::Empty => { assert(false); }
+}
+print(original[0].values);
+print(changed[0].values);
+print(wrapped == copied);

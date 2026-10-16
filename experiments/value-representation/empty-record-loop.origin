@@ -1,0 +1,11 @@
+record Empty {}
+var index = 0;
+var total = 0;
+while index < 256 {
+    let value = Empty();
+    let copied = value;
+    assert(copied == value);
+    total = total + 1;
+    index = index + 1;
+}
+print(total);

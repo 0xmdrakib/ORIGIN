@@ -1,0 +1,68 @@
+// Explicit authority. Tokens have no source constructor or printable contents.
+import "std:result" as result;
+import "std:io" as io;
+opaque ReadDir;
+opaque CreateDir;
+record WriteError {
+    error: io.Error,
+    created: Bool,
+    bytes: Int,
+}
+// These two bootstrap functions are restricted to the entry script.
+fn read_root() -> result.Result<ReadDir, io.Error> {
+    return _origin_fs_read_root();
+}
+fn create_root() -> result.Result<CreateDir, io.Error> {
+    return _origin_fs_create_root();
+}
+fn read_scope(parent: ReadDir, directory: Text) -> result.Result<ReadDir, io.Error> {
+    return _origin_fs_read_scope(parent, directory);
+}
+fn create_scope(parent: CreateDir, directory: Text) -> result.Result<CreateDir, io.Error> {
+    return _origin_fs_create_scope(parent, directory);
+}
+fn read_text(root: ReadDir, path: Text) -> result.Result<Text, io.Error> {
+    return _origin_fs_read_text(root, path);
+}
+fn write_text_new(root: CreateDir, path: Text, text: Text) -> result.Result<Int, WriteError> {
+    return _origin_fs_write_text_new(root, path, text);
+}
+// A non-escaping reader is owned by a using block; parameters borrow it.
+resource ReadFile;
+enum ReadOpenResult {
+    Opened {
+        file: ReadFile
+    },
+    Failed {
+        error: io.Error
+    }
+}
+record TextLine {
+    text: Text,
+    end: Bool
+}
+fn open_read(root: ReadDir, path: Text) -> ReadOpenResult {
+    return _origin_fs_open_read(root, path);
+}
+fn read_line(file: ReadFile) -> result.Result<TextLine, io.Error> {
+    return _origin_fs_read_line(file);
+}
+// Owned writer: helpers borrow writes; only its using owner may finish.
+resource WriteFile;
+enum WriteOpenResult {
+    Opened {
+        file: WriteFile
+    },
+    Failed {
+        error: WriteError
+    }
+}
+fn open_write_new(root: CreateDir, path: Text) -> WriteOpenResult {
+    return _origin_fs_open_write(root, path);
+}
+fn write_text(file: WriteFile, text: Text) -> result.Result<Int, WriteError> {
+    return _origin_fs_write_text(file, text);
+}
+fn finish(file: WriteFile) -> result.Result<Int, WriteError> {
+    return _origin_fs_finish_write(file);
+}

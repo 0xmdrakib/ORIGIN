@@ -1,0 +1,10 @@
+{
+  "name": "origin-component-comparison-dependencies",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "svelte": "5.57.2",
+    "esbuild": "0.28.2"
+  }
+}

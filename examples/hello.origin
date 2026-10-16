@@ -1,0 +1,10 @@
+// Syntax is experimental; this is the first executable ORIGIN slice.
+fn add(left: Int, right: Int) -> Int {
+    let sum = left + right;
+    return sum;
+}
+
+let answer = add(20, 22);
+print("Hello from ORIGIN");
+print(answer);
+print(answer == 42);

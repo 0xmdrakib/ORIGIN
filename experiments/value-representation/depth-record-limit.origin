@@ -1,0 +1,9 @@
+record Node { child: Edge }
+enum Edge { Leaf { values: List<Int> }, Next { node: Node } }
+var node = Node(child: Edge::Leaf(values: []));
+var index = 0;
+while index < 40 {
+    node = Node(child: Edge::Next(node: node));
+    index = index + 1;
+}
+print(index);

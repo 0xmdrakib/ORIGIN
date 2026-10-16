@@ -1,0 +1,129 @@
+import "std:fs" as fs;
+import "std:io" as io;
+import "std:result" as result;
+import "numbers.origin" as numbers;
+enum Error {
+    Io {
+        error: io.Error
+    },
+    Row {
+        line: Int,
+        error: numbers.NumberError
+    },
+    Write {
+        failure: fs.WriteError
+    },
+}
+fn input_scope(root: fs.ReadDir) -> result.Result<fs.ReadDir, Error> {
+    match fs.read_scope(root, "inbox") {
+        result.Result::Ok {
+            value: scope
+        } => {
+            return result.ok(scope);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Io(error: error));
+        }
+    }
+}
+fn output_scope(root: fs.CreateDir) -> result.Result<fs.CreateDir, Error> {
+    match fs.create_scope(root, "outbox") {
+        result.Result::Ok {
+            value: scope
+        } => {
+            return result.ok(scope);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Io(error: error));
+        }
+    }
+}
+fn next(file: fs.ReadFile) -> result.Result<fs.TextLine, Error> {
+    match fs.read_line(file) {
+        result.Result::Ok {
+            value: line
+        } => {
+            return result.ok(line);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Io(error: error));
+        }
+    }
+}
+fn number(text: Text, line: Int) -> result.Result<Int, Error> {
+    match numbers.parse_number(text) {
+        result.Result::Ok {
+            value: value
+        } => {
+            return result.ok(value);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Row(line: line, error: error));
+        }
+    }
+}
+fn write(file: fs.WriteFile, text: Text) -> result.Result<Int, Error> {
+    match fs.write_text(file, text) {
+        result.Result::Ok {
+            value: bytes
+        } => {
+            return result.ok(bytes);
+        }
+        result.Result::Err {
+            error: failure
+        } => {
+            return result.err(Error::Write(failure: failure));
+        }
+    }
+}
+fn transform(reader_root: fs.ReadDir, writer_root: fs.CreateDir) -> result.Result<Int, Error> {
+    using reader = fs.open_read(reader_root, "input.txt") {
+        using writer = fs.open_write_new(writer_root, "report.txt") {
+            var total = 0;
+            var line_number = 0;
+            while true {
+                let row = next(reader)?;
+                if row.end {
+                    break;
+                }
+                line_number = line_number + 1;
+                let text = trim(row.text);
+                if len(text) > 0 {
+                    let value = number(text, line_number)?;
+                    total = total + value;
+                    write(writer, to_text(value) + "\n")?;
+                }
+            }
+            write(writer, "sum=" + to_text(total))?;
+            match fs.finish(writer) {
+                result.Result::Ok {
+                    value: bytes
+                } => {
+                    return result.ok(total);
+                }
+                result.Result::Err {
+                    error: failure
+                } => {
+                    return result.err(Error::Write(failure: failure));
+                }
+            }
+        } else failure {
+            return result.err(Error::Write(failure: failure));
+        }
+    } else error {
+        return result.err(Error::Io(error: error));
+    }
+}
+fn run(reader: fs.ReadDir, writer: fs.CreateDir) -> result.Result<Int, Error> {
+    let input = input_scope(reader)?;
+    let output = output_scope(writer)?;
+    return transform(input, output);
+}

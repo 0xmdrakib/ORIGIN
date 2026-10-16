@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inventory workspace · ORIGIN</title>
+  <link rel="stylesheet" href="assets/component/inventory.css">
+  <link rel="stylesheet" href="assets/component/composition-browser.css">
+  <script type="module" src="assets/component/composition-browser-main.mjs"></script>
+</head>
+<body>
+  <div class="workspace-shell">
+    <header class="workspace-intro">
+      <p class="workspace-eyebrow">ORIGIN INVENTORY</p>
+      <p class="workspace-title">Your stock, with every detail in reach.</p>
+      <p class="workspace-description">Find an item, adjust its stock and review its details together. Changes stay in this page session.</p>
+    </header>
+    <section class="workspace-session" aria-label="Page session">
+      <div class="workspace-actions">
+        <button id="open-inventory" type="button" class="workspace-button" disabled>Open inventory</button>
+        <button id="run-checks" type="button" class="workspace-button workspace-secondary" disabled>Run checks</button>
+        <button id="save-session" type="button" class="workspace-button workspace-secondary" disabled>Save session</button>
+      </div>
+      <p id="session-status" role="status" aria-live="polite" aria-atomic="true">Preparing your inventory…</p>
+    </section>
+    <div id="composed-workspace" class="composed-workspace" data-pending="false" data-checks="false" data-mounted="false" data-capture="open" data-theme="System" data-reduced-motion="false">
+      <main id="inventory-root" aria-label="Inventory workbench" aria-busy="false"></main>
+      <aside class="details-card" aria-labelledby="details-heading">
+        <div class="details-heading"><p class="workspace-eyebrow">ITEM DETAILS</p><h2 id="details-heading">A closer look</h2></div>
+        <p id="details-intro" class="details-intro">Open your inventory, then select an item to review its stock.</p>
+        <div id="details-root" class="details-root" aria-busy="false"></div>
+      </aside>
+    </div>
+    <p id="update-status" class="workspace-update" aria-live="off">Open inventory to begin.</p>
+    <footer class="workspace-footer"><p>Saving finishes pending changes, closes the controls and keeps a record of this session.</p></footer>
+    <details class="workspace-record"><summary>Session summary</summary><pre id="session-preview" tabindex="0" aria-label="Saved session summary">No session has been saved.</pre></details>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inventory · ORIGIN component experiment</title>
+  <link rel="stylesheet" href="assets/component/inventory.css">
+  <script type="module" src="assets/component/browser-main.mjs"></script>
+</head>
+<body>
+  <main>
+    <section class="session-bar" aria-label="Page session">
+      <button id="open-inventory" class="button" type="button" disabled>Open inventory</button>
+      <button id="run-checks" class="button secondary" type="button" disabled>Run session checks</button>
+      <button id="save-evidence" class="button secondary" type="button" disabled>Save session record</button>
+      <p id="session-status" role="status" aria-live="polite">Preparing this page…</p>
+    </section>
+    <div id="inventory-root"></div>
+    <details class="session-details">
+      <summary>Session record</summary>
+      <p>Inventory changes stay in this page session. A cancelled or failed change keeps the previous inventory.</p>
+      <pre id="session-preview" tabindex="0" aria-label="Session record preview"></pre>
+    </details>
+  </main>
+</body>
+</html>

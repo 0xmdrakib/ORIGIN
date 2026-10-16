@@ -1,0 +1,13 @@
+enum Entry { Present { value: Int }, Empty }
+var index = 0;
+var total = 0;
+while index < 128 {
+    let entry = Entry::Present(value: index);
+    let copied = entry;
+    match copied {
+        Entry::Present { value: number } => { total = total + number; }
+        Entry::Empty => { assert(false); }
+    }
+    index = index + 1;
+}
+print(total);

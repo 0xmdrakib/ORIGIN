@@ -1,0 +1,15 @@
+fn factorial(n: Int) -> Int {
+    if n <= 1 { return 1; }
+    return n * factorial(n - 1);
+}
+
+fn gcd(a: Int, b: Int) -> Int {
+    var x = a;
+    var y = b;
+    while y != 0 {
+        let next = x % y;
+        x = y;
+        y = next;
+    }
+    return x;
+}

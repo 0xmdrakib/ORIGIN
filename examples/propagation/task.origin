@@ -1,0 +1,80 @@
+import "std:result" as result;
+import "std:io" as io;
+import "numbers.origin" as numbers;
+enum Error {
+    Read {
+        error: io.Error
+    },
+    Row {
+        line: Int,
+        error: numbers.NumberError
+    },
+    Write {
+        error: io.Error,
+        created: Bool,
+        bytes: Int
+    },
+}
+fn read(path: Text) -> result.Result<Text, Error> {
+    match io.read_text(path) {
+        io.ReadResult::Ok {
+            text: text
+        } => {
+            return result.ok(text);
+        }
+        io.ReadResult::Err {
+            error: error
+        } => {
+            return result.err(Error::Read(error: error));
+        }
+    }
+}
+fn write(path: Text, text: Text) -> result.Result<Int, Error> {
+    match io.write_text_new(path, text) {
+        io.WriteResult::Ok {
+            bytes: bytes
+        } => {
+            return result.ok(bytes);
+        }
+        io.WriteResult::Err {
+            error: error,
+            created: created,
+            bytes: bytes
+        } => {
+            return result.err(Error::Write(error: error, created: created, bytes: bytes));
+        }
+    }
+}
+fn number(text: Text, line: Int) -> result.Result<Int, Error> {
+    match numbers.parse_number(text) {
+        result.Result::Ok {
+            value: value
+        } => {
+            return result.ok(value);
+        }
+        result.Result::Err {
+            error: error
+        } => {
+            return result.err(Error::Row(line: line, error: error));
+        }
+    }
+}
+fn sum(path: Text) -> result.Result<Int, Error> {
+    let text = read(path)?;
+    let lines = split(text, "\n");
+    var i = 0;
+    var total = 0;
+    while i < len(lines) {
+        let line = trim(lines[i]);
+        if len(line) > 0 {
+            total = total + number(line, i + 1)?;
+        }
+        i = i + 1;
+    }
+    return result.ok(total);
+}
+fn run(input: Text, output: Text) -> result.Result<Int, Error> {
+    let total = sum(input)?;
+    write(output, "sum=" + to_text(total))?;
+    return result.ok(total);
+}

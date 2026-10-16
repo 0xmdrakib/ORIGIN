@@ -1,0 +1,211 @@
+{
+  "schema_version": "origin.syntax-recovery/0.12",
+  "source": "let x=;\nlet y=;\nprint(3);\n",
+  "tokens": [
+    {
+      "kind": "let",
+      "span": {
+        "start": 0,
+        "end": 3
+      }
+    },
+    {
+      "kind": "whitespace",
+      "span": {
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "kind": "identifier",
+      "span": {
+        "start": 4,
+        "end": 5
+      }
+    },
+    {
+      "kind": "equal",
+      "span": {
+        "start": 5,
+        "end": 6
+      }
+    },
+    {
+      "kind": "semicolon",
+      "span": {
+        "start": 6,
+        "end": 7
+      }
+    },
+    {
+      "kind": "whitespace",
+      "span": {
+        "start": 7,
+        "end": 8
+      }
+    },
+    {
+      "kind": "let",
+      "span": {
+        "start": 8,
+        "end": 11
+      }
+    },
+    {
+      "kind": "whitespace",
+      "span": {
+        "start": 11,
+        "end": 12
+      }
+    },
+    {
+      "kind": "identifier",
+      "span": {
+        "start": 12,
+        "end": 13
+      }
+    },
+    {
+      "kind": "equal",
+      "span": {
+        "start": 13,
+        "end": 14
+      }
+    },
+    {
+      "kind": "semicolon",
+      "span": {
+        "start": 14,
+        "end": 15
+      }
+    },
+    {
+      "kind": "whitespace",
+      "span": {
+        "start": 15,
+        "end": 16
+      }
+    },
+    {
+      "kind": "identifier",
+      "span": {
+        "start": 16,
+        "end": 21
+      }
+    },
+    {
+      "kind": "left_paren",
+      "span": {
+        "start": 21,
+        "end": 22
+      }
+    },
+    {
+      "kind": "integer",
+      "span": {
+        "start": 22,
+        "end": 23
+      }
+    },
+    {
+      "kind": "right_paren",
+      "span": {
+        "start": 23,
+        "end": 24
+      }
+    },
+    {
+      "kind": "semicolon",
+      "span": {
+        "start": 24,
+        "end": 25
+      }
+    },
+    {
+      "kind": "whitespace",
+      "span": {
+        "start": 25,
+        "end": 26
+      }
+    },
+    {
+      "kind": "eof",
+      "span": {
+        "start": 26,
+        "end": 26
+      }
+    }
+  ],
+  "program": {
+    "span": {
+      "start": 0,
+      "end": 26
+    },
+    "imports": [],
+    "functions": [],
+    "records": [],
+    "enums": [],
+    "statements": [
+      {
+        "kind": {
+          "kind": "expression",
+          "value": {
+            "kind": {
+              "kind": "call",
+              "callee": {
+                "text": "print",
+                "span": {
+                  "start": 16,
+                  "end": 21
+                }
+              },
+              "arguments": [
+                {
+                  "kind": {
+                    "kind": "int",
+                    "value": 3
+                  },
+                  "span": {
+                    "start": 22,
+                    "end": 23
+                  }
+                }
+              ]
+            },
+            "span": {
+              "start": 16,
+              "end": 24
+            }
+          }
+        },
+        "span": {
+          "start": 16,
+          "end": 25
+        }
+      }
+    ],
+    "opaques": [],
+    "resources": []
+  },
+  "diagnostics": [
+    {
+      "code": "E0104",
+      "message": "expected expression, found Semicolon",
+      "span": {
+        "start": 6,
+        "end": 7
+      },
+      "help": null
+    },
+    {
+      "code": "E0104",
+      "message": "expected expression, found Semicolon",
+      "span": {
+        "start": 14,
+        "end": 15
+      },
+      "help": null
+    }
+  ],
+  "diagnostics_truncated": false
+}

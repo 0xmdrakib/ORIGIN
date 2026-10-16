@@ -1,0 +1,26 @@
+import "std:list" as list;
+import "factories.origin" as factory;
+var offset = 3;
+let transform = fn [offset] (value: Int) -> Int {
+    return value * 2 + offset;
+}
+;
+offset = 9;
+let values = list.map([1, 2, 3], transform);
+let threshold = 6;
+let chosen = list.filter(values, fn [threshold] (value: Int) -> Bool {
+        return value > threshold;
+    }
+);
+let total = list.fold(chosen, 0, fn [] (sum: Int, value: Int) -> Int {
+        return sum + value;
+    }
+);
+let add = factory.adder(10);
+let text = factory.constant("ORIGIN");
+print(values);
+print(chosen);
+print(total);
+print(add(total));
+print(text());
+print(transform(5));

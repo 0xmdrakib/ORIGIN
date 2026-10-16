@@ -1,0 +1,10 @@
+enum Flag { Ready, Waiting }
+var index = 0;
+var total = 0;
+while index < 256 {
+    let value = Flag::Ready();
+    let copied = value;
+    if copied == value { total = total + 1; }
+    index = index + 1;
+}
+print(total);

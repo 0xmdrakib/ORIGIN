@@ -1,0 +1,8 @@
+// Trusted client substitutes the admitted size before compilation.
+var value = 1;
+var index = 0;
+while index < __SIZE__ {
+    value = (value * 48271) % 2147483647;
+    index = index + 1;
+}
+print(value);

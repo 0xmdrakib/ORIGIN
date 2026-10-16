@@ -1,0 +1,8 @@
+// A value copy must survive mutation of the original container.
+var original = range(0, __SIZE__);
+let copied = original;
+original[0] = -1;
+print(len(copied));
+print(copied[0]);
+print(copied[len(copied) - 1]);
+print(original[0]);

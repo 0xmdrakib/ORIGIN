@@ -1,0 +1,4 @@
+import "std:io" as io;
+print(io.read_text("input.txt"));
+print(io.write_text_new("out.txt", "new"));
+print(io.read_text("out.txt"));

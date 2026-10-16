@@ -1,0 +1,6 @@
+import "std:list" as list;
+fn increment(value: Int) -> Int {
+    return value + 1;
+}
+let values = list.map(range(0, 128), fn increment);
+print(len(values));

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:virtual-io:0.1",
+  "title": "ORIGIN bounded virtual IO configuration",
+  "description": "Experimental data-only configuration. Runtime also checks total request/decoded bytes, unique paths, explicit parents and portable paths.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "origin.virtual-io/0.1"
+    },
+    "directories": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 4096,
+        "description": "Portable path validated against UTF-8 byte/component rules by the host; empty string denotes the root only in grants."
+      }
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Portable path validated against UTF-8 byte/component rules by the host; empty string denotes the root only in grants."
+          },
+          "bytes_hex": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])",
+            "maxLength": 2097152
+          }
+        },
+        "required": [
+          "path",
+          "bytes_hex"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "read_root": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "maxLength": 4096,
+          "description": "Portable path validated against UTF-8 byte/component rules by the host; empty string denotes the root only in grants."
+        }
+      ]
+    },
+    "create_root": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "maxLength": 4096,
+          "description": "Portable path validated against UTF-8 byte/component rules by the host; empty string denotes the root only in grants."
+        }
+      ]
+    },
+    "policy": {
+      "enum": [
+        "explicit_authority",
+        "ambient_compatible"
+      ]
+    },
+    "volume_limits": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "entries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1024
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8388608
+            }
+          },
+          "required": [
+            "entries",
+            "bytes"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "io_limits": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "operations": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 256
+            },
+            "authority_operations": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 256
+            },
+            "resources": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "file_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1048576
+            },
+            "read_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8388608
+            },
+            "write_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8388608
+            }
+          },
+          "required": [
+            "operations",
+            "authority_operations",
+            "resources",
+            "file_bytes",
+            "read_bytes",
+            "write_bytes"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "directories",
+    "files",
+    "read_root",
+    "create_root",
+    "policy"
+  ],
+  "additionalProperties": false
+}

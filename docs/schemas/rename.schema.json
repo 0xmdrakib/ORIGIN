@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:rename:0.18",
+  "title": "ORIGIN experimental rename 0.11",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "expected_source",
+    "symbol_id",
+    "new_name"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.rename/0.18"
+    },
+    "expected_source": {
+      "type": "string",
+      "description": "Exact UTF-8 source text from inspection; any mismatch is stale."
+    },
+    "symbol_id": {
+      "type": "string",
+      "pattern": "^s[0-9]+$"
+    },
+    "new_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "not": {
+        "enum": [
+          "import",
+          "as",
+          "fn",
+          "let",
+          "var",
+          "if",
+          "else",
+          "while",
+          "break",
+          "continue",
+          "return",
+          "true",
+          "false",
+          "record",
+          "enum",
+          "match",
+          "opaque",
+          "resource",
+          "using",
+          "for",
+          "in"
+        ]
+      },
+      "maxLength": 256
+    }
+  }
+}

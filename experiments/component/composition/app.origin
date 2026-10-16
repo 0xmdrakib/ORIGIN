@@ -1,0 +1,39 @@
+// Experimental inventory composition using ordinary typed source.
+import "std:result" as result;
+import "table.origin" as table;
+import "details.origin" as details;
+
+record Props { table: table.Props }
+record State { table: table.State }
+enum Event {
+    Table { event: table.Event },
+    Details { event: details.Event },
+}
+record View { table: table.View, details: details.View }
+
+fn init(props: Props) -> result.Result<State, table.UiError> {
+    let state = table.init(props.table)?;
+    return result.ok(State(table: state));
+}
+
+fn update(props: Props, state: State, event: Event)
+    -> result.Result<State, table.UiError> {
+    var next = state;
+    match event {
+        Event::Table { event: child } => {
+            next.table = table.update(props.table, state.table, child)?;
+        }
+        Event::Details { event: child } => {
+            next.table = details.update(props.table, state.table, child)?;
+        }
+    }
+    return result.ok(next);
+}
+
+fn view(props: Props, state: State) -> result.Result<View, table.UiError> {
+    let tableView = table.view(props.table, state.table)?;
+    // Projection is reached only after table.view has validated these exact
+    // immutable values and returned Ok. No mutation or host effect intervenes.
+    let detailsView = details.view_after_table_validation(props.table, state.table)?;
+    return result.ok(View(table: tableView, details: detailsView));
+}

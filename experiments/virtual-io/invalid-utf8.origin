@@ -1,0 +1,14 @@
+import "std:fs" as fs;
+import "std:result" as result;
+match fs.read_root() {
+    result.Result::Ok { value: root } => {
+        print(fs.read_text(root, "bad.bin"));
+        using file = fs.open_read(root, "bad.bin") {
+            print(fs.read_line(file));
+            print(fs.read_line(file));
+        } else error {
+            assert(false);
+        }
+    }
+    result.Result::Err { error: _ } => { assert(false); }
+}

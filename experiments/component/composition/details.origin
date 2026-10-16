@@ -1,0 +1,86 @@
+// Experimental inventory composition using ordinary typed source.
+import "std:result" as result;
+import "table.origin" as table;
+import "ui.origin" as ui;
+
+enum Event { Close, Increase, Decrease }
+record View { root: ui.Node<Event> }
+
+fn update(props: table.Props, state: table.State, event: Event)
+    -> result.Result<table.State, table.UiError> {
+    match event {
+        Event::Close => {
+            return table.update(props, state, table.Event::Select(id: 0));
+        }
+        Event::Increase => {
+            return table.update(props, state,
+                table.Event::Adjust(id: state.selected_id, delta: 1));
+        }
+        Event::Decrease => {
+            return table.update(props, state,
+                table.Event::Adjust(id: state.selected_id, delta: -1));
+        }
+    }
+}
+
+fn view(props: table.Props, state: table.State)
+    -> result.Result<View, table.UiError> {
+    if !table.valid_props(props) {
+        return result.err(table.invalid("props", "Inventory properties are invalid."));
+    }
+    if !table.valid_state(props, state) {
+        return result.err(table.invalid("state", "Inventory state is invalid."));
+    }
+    return view_after_table_validation(props, state);
+}
+
+// Ordinary source helper with an explicit caller precondition, not a compiler
+// guarantee: these exact immutable Props/State must already have passed the
+// unchanged table validation in this call. Use view() for standalone callers.
+fn view_after_table_validation(props: table.Props, state: table.State)
+    -> result.Result<View, table.UiError> {
+    if state.selected_id == 0 {
+        let children: List<ui.Node<Event>> = [
+            ui.Node::<Event>::Text(
+                key: "selection-empty", value: "Select an item to review stock.",
+            ),
+        ];
+        return result.ok(View(root: ui.Node::<Event>::Group(
+            key: "selection-panel", children: children,
+        )));
+    }
+    var index = 0;
+    for item in props.items {
+        if item.id == state.selected_id {
+            let stock = state.stocks[index];
+            let children: List<ui.Node<Event>> = [
+                ui.Node::<Event>::Text(
+                    key: "selection-title", value: "Selected: " + item.title,
+                ),
+                ui.Node::<Event>::Text(
+                    key: "selection-sku", value: "SKU " + to_text(item.id),
+                ),
+                ui.Node::<Event>::Text(
+                    key: "selection-stock", value: "Stock: " + to_text(stock),
+                ),
+                ui.Node::<Event>::Button(
+                    key: "selection-decrease", label: "Decrease stock",
+                    enabled: stock > 0, event: Event::Decrease(),
+                ),
+                ui.Node::<Event>::Button(
+                    key: "selection-increase", label: "Increase stock",
+                    enabled: stock < 1000000, event: Event::Increase(),
+                ),
+                ui.Node::<Event>::Button(
+                    key: "selection-close", label: "Close details",
+                    enabled: true, event: Event::Close(),
+                ),
+            ];
+            return result.ok(View(root: ui.Node::<Event>::Group(
+                key: "selection-panel", children: children,
+            )));
+        }
+        index = index + 1;
+    }
+    return result.err(table.invalid("state", "Inventory state is invalid."));
+}

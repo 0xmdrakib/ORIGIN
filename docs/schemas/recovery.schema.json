@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:syntax-recovery:0.12",
+  "title": "ORIGIN experimental syntax recovery 0.6",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "tokens",
+    "program",
+    "diagnostics",
+    "diagnostics_truncated"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.syntax-recovery/0.12"
+    },
+    "source": {
+      "type": "string"
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "span"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "urn:origin:syntax:0.16#/$defs/token/properties/kind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "span": {
+            "$ref": "urn:origin:syntax:0.16#/$defs/span"
+          }
+        }
+      }
+    },
+    "program": {
+      "$ref": "urn:origin:syntax:0.16#/$defs/program"
+    },
+    "diagnostics": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "span",
+          "help"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^E[0-9]{4}$"
+          },
+          "message": {
+            "type": "string"
+          },
+          "span": {
+            "$ref": "urn:origin:syntax:0.16#/$defs/span"
+          },
+          "help": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "diagnostics_truncated": {
+      "type": "boolean"
+    }
+  }
+}

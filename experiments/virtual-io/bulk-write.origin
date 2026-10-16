@@ -1,0 +1,8 @@
+import "std:fs" as fs;
+import "std:result" as result;
+match fs.create_root() {
+    result.Result::Ok { value: root } => {
+        print(fs.write_text_new(root, "out.txt", "abcd"));
+    }
+    result.Result::Err { error: _ } => { assert(false); }
+}

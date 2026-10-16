@@ -1,0 +1,74 @@
+{
+  "root": {
+    "variant": "Group",
+    "fields": {
+      "key": "shell",
+      "children": [
+        {
+          "variant": "Group",
+          "fields": {
+            "key": "left",
+            "children": [
+              {
+                "variant": "Text",
+                "fields": {
+                  "key": "left-label",
+                  "value": "Left: 0"
+                }
+              },
+              {
+                "variant": "Button",
+                "fields": {
+                  "key": "left-increment",
+                  "label": "Increase left counter",
+                  "enabled": true,
+                  "event": {
+                    "variant": "Left",
+                    "fields": {
+                      "event": {
+                        "variant": "Increment",
+                        "fields": {}
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "variant": "Group",
+          "fields": {
+            "key": "right",
+            "children": [
+              {
+                "variant": "Text",
+                "fields": {
+                  "key": "right-label",
+                  "value": "Right: 10"
+                }
+              },
+              {
+                "variant": "Button",
+                "fields": {
+                  "key": "right-increment",
+                  "label": "Increase right counter",
+                  "enabled": true,
+                  "event": {
+                    "variant": "Right",
+                    "fields": {
+                      "event": {
+                        "variant": "Increment",
+                        "fields": {}
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

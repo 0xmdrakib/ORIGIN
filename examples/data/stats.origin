@@ -1,0 +1,46 @@
+fn parse_numbers(text: Text) -> List<Int> {
+    let pieces = split(text, ",");
+    var values: List<Int> = [];
+    var index = 0;
+    while index < len(pieces) {
+        values = push(values, parse_int(trim(pieces[index])));
+        index = index + 1;
+    }
+    return values;
+}
+
+fn sum(values: List<Int>) -> Int {
+    var total = 0;
+    var index = 0;
+    while index < len(values) {
+        total = total + values[index];
+        index = index + 1;
+    }
+    return total;
+}
+
+fn sorted(values: List<Int>) -> List<Int> {
+    var data = values;
+    var index = 1;
+    while index < len(data) {
+        let key = data[index];
+        var target = index;
+        while target > 0 && data[target - 1] > key {
+            data[target] = data[target - 1];
+            target = target - 1;
+        }
+        data[target] = key;
+        index = index + 1;
+    }
+    return data;
+}
+
+fn positive(values: List<Int>) -> List<Int> {
+    var result: List<Int> = [];
+    var index = 0;
+    while index < len(values) {
+        if values[index] > 0 { result = push(result, values[index]); }
+        index = index + 1;
+    }
+    return result;
+}

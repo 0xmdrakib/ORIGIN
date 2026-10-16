@@ -1,0 +1,57 @@
+import "numbers.origin" as numbers;
+import "std:io" as io;
+fn summarize(input: Text) -> Text {
+    let rows = split(input, "\n");
+    var good = 0;
+    var bad = 0;
+    var total = 0;
+    var index = 0;
+    while index < len(rows) {
+        let row = trim(rows[index]);
+        if len(row) > 0 {
+            match numbers.parse_number(row) {
+                numbers.NumberResult::Ok {
+                    value: number
+                } => {
+                    good = good + 1;
+                    total = total + number;
+                }
+                numbers.NumberResult::Err {
+                    error: _
+                } => {
+                    bad = bad + 1;
+                }
+            }
+        }
+        index = index + 1;
+    }
+    return "accepted=" + to_text(good) + "; rejected=" + to_text(bad) + "; sum=" + to_text(total) + "\n";
+}
+match io.read_text("numbers.txt") {
+    io.ReadResult::Ok {
+        text: input
+    } => {
+        let report = summarize(input);
+        match io.write_text_new("report.txt", report) {
+            io.WriteResult::Ok {
+                bytes: written
+            } => {
+                print(trim(report));
+                print("created report.txt: " + to_text(written) + " bytes");
+            }
+            io.WriteResult::Err {
+                error: error,
+                created: created,
+                bytes: bytes
+            } => {
+                print("write failed: " + to_text(error));
+                print("created=" + to_text(created) + "; bytes=" + to_text(bytes));
+            }
+        }
+    }
+    io.ReadResult::Err {
+        error: error
+    } => {
+        print("read failed: " + to_text(error));
+    }
+}

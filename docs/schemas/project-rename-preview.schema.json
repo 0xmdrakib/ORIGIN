@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:project-rename-preview:0.15",
+  "title": "ORIGIN experimental project-rename-preview 0.8",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "symbol_id",
+    "base_sources",
+    "new_sources",
+    "edits",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "origin.project-rename-preview/0.15"
+    },
+    "symbol_id": {
+      "type": "string"
+    },
+    "base_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "new_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "span",
+          "replacement"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "span": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "replacement": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "validation": {
+      "const": "all_modules_reparsed, type_checked, declaration_types_and_reference_bindings_preserved"
+    }
+  }
+}

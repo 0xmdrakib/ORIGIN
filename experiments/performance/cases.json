@@ -1,0 +1,9 @@
+[
+  {"name":"minimal","kind":"minimal","size":0,"origin":"minimal.origin"},
+  {"name":"recurrence-32","kind":"recurrence","size":32,"origin":"recurrence.origin.in"},
+  {"name":"recurrence-64","kind":"recurrence","size":64,"origin":"recurrence.origin.in"},
+  {"name":"recurrence-128","kind":"recurrence","size":128,"origin":"recurrence.origin.in"},
+  {"name":"listcopy-256","kind":"listcopy","size":256,"origin":"listcopy.origin.in"},
+  {"name":"listcopy-4096","kind":"listcopy","size":4096,"origin":"listcopy.origin.in"},
+  {"name":"listcopy-32768","kind":"listcopy","size":32768,"origin":"listcopy.origin.in"}
+]

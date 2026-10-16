@@ -1,0 +1,7 @@
+var original = range(0, 32768);
+let copied = original;
+original[0] = -1;
+print(len(copied));
+print(copied[0]);
+print(copied[len(copied) - 1]);
+print(original[0]);
