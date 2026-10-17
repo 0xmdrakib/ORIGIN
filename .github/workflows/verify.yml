@@ -35,11 +35,16 @@ jobs:
           package-manager-cache: false
       - name: Check source integrity and documentation links
         run: python -X utf8 tools/audit_sources.py
+      - name: Install pinned Rust formatting tools
+        timeout-minutes: 1
+        run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt
       - name: Python tooling regressions
         timeout-minutes: 2
         env:
-          ORIGIN_ARTIFACT_DIR: ${{ runner.temp }}/origin-quick-checks
-        run: python -X utf8 -m unittest discover -s tools -p 'test_*.py'
+          ORIGIN_ARTIFACT_DIR: ${{ github.workspace }}/artifacts/quick-checks
+        run: |
+          python -X utf8 -c "import os; from pathlib import Path; Path(os.environ['ORIGIN_ARTIFACT_DIR']).mkdir(parents=True, exist_ok=True)"
+          python -X utf8 -m unittest discover -s tools -p 'test_*.py'
       - name: Browser supervisor regressions
         run: node tools/wasm/test-browser-supervisor.mjs
       - name: Component host and controller regressions
@@ -55,9 +60,6 @@ jobs:
           tools/component/test-owned-filter.mjs
           tools/component/test-deferred-highlight.mjs
           tools/component/test-tree-renderer.mjs
-      - name: Install pinned Rust formatting tools
-        timeout-minutes: 1
-        run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt
       - name: Rust formatting
         run: cargo fmt --all -- --check
       # Full compiler builds, native/Wasm conformance and benchmarks run locally
