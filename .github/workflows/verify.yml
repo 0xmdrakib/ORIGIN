@@ -1,4 +1,4 @@
-name: ORIGIN quick checks
+name: ORIGIN CI
 
 on:
   push:
@@ -10,16 +10,21 @@ permissions:
   contents: read
 
 concurrency:
-  group: origin-quick-${{ github.event.pull_request.number || github.ref }}
+  group: origin-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  quick:
-    name: Source and tooling checks
+  verify:
+    name: Compiler and tooling checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    # Emergency guard for a stuck job; normal completion is measured on a
+    # fresh runner and does not depend on cancelling unfinished checks.
+    timeout-minutes: 10
     env:
       RUSTUP_TOOLCHAIN: 1.94.1
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
       PYTHONUTF8: 1
       PYTHONDONTWRITEBYTECODE: 1
     steps:
@@ -35,11 +40,11 @@ jobs:
           package-manager-cache: false
       - name: Check source integrity and documentation links
         run: python -X utf8 tools/audit_sources.py
-      - name: Install pinned Rust formatting tools
-        timeout-minutes: 1
-        run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt
+      - name: Install pinned Rust verification tools
+        run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+      - name: Rust formatting
+        run: cargo fmt --all -- --check
       - name: Python tooling regressions
-        timeout-minutes: 2
         env:
           ORIGIN_ARTIFACT_DIR: ${{ github.workspace }}/artifacts/quick-checks
         run: |
@@ -60,8 +65,15 @@ jobs:
           tools/component/test-owned-filter.mjs
           tools/component/test-deferred-highlight.mjs
           tools/component/test-tree-renderer.mjs
-      - name: Rust formatting
-        run: cargo fmt --all -- --check
-      # Full compiler builds, native/Wasm conformance and benchmarks run locally
-      # through tools/verify.py. No generated evidence, caches or dependencies
-      # are uploaded by this workflow. Diagnostics remain in the native job log.
+      - name: Fetch locked Rust dependencies
+        run: cargo fetch --locked
+      - name: Rust lint including test targets
+        run: cargo clippy --offline --locked --all-targets -- -D warnings
+      - name: Compiler unit and integration tests
+        run: cargo test --offline --locked
+      - name: Portable Wasm library compilation
+        run: cargo check --offline --locked --no-default-features --lib --target wasm32-unknown-unknown
+      # Release comparisons, generated native/Wasm conformance products and
+      # benchmarks stay in the complete local gate (tools/verify.py).
+      # No evidence, caches or dependencies are uploaded by this workflow.
+      # Diagnostics remain in the native job log.
