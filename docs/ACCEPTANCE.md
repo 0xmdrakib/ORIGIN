@@ -1,10 +1,10 @@
 # Full-language acceptance gates
 
-Active objective: **work on ORIGIN until it is a complete, large, high-quality language**, with the founding vision preserved. This objective is not achieved by the source/type/resource/native/test/iteration/disk/performance experiments through 0.27, the private 0.28 payload-backing experiment, or any passing test count. The full objective and gates remain unchanged; live execution status belongs to the Codex goal controls. The exact finalized full-gate report/source archive establishes current verification status; a new integration does not inherit an earlier archive's pass evidence.
+These criteria describe the evidence needed for a complete, high-quality ORIGIN language. Development is on hold at the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md). Each archived verification result applies to the source it tested.
 
 The founding requirements remain authoritative in FOUNDING_PROMPT and REQUIREMENTS_MATRIX. Milestones organize implementation; they do not redefine the final goal around what currently exists. A broad production-readiness claim requires direct evidence for the relevant language, runtime, tooling, application and platform scope.
 
-[QUALITY.md](QUALITY.md) defines the current automated engineering gate and its evidence limits. Passing that gate does not close the full-language gates below. Its Windows/Ubuntu CI workflow is locally prepared, with no remote CI or Ubuntu result yet.
+[QUALITY.md](QUALITY.md) describes the single Ubuntu CI job and the more extensive local gate. The [maintenance checkpoint](MAINTENANCE.md) links the recorded Windows and Ubuntu verification results.
 
 | Gate | Evidence required before a completion claim | Current evidence / gap |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Later-stage research directions must remain visible even when they are not part 
 
 Permanent choices about fundamental typing, memory/resources, errors/effects, authoritative semantic representation, frontend programming model and long-term backend require alternatives and owner approval under founding section 26. Isolated experiments remain authorized and should continue while those choices are investigated.
 
-Current work: integrate and verify [ordinary component composition](COMPONENT_COMPOSITION.md) against its exact new source. The finalized 0.31 `run-2wruz1ts` passed 51 stages and independent actual browser/focus audits; [PROGRESS.md](PROGRESS.md) binds its source/archive/baseline identities. Earlier intermediate and failed attempts remain retained. Continue the [twenty-package plan](EXECUTION_PLAN.md), [full frontend](FRONTEND_VISION.md), types/collections, packages, agent edits/editor pilots, systems/services/concurrency and every remaining acceptance area. Permanent foundation choices require compared evidence and the founding owner decision; bounded milestones do not establish universal speed/security/usability superiority.
+The 0.32 checkpoint includes [ordinary component composition](COMPONENT_COMPOSITION.md). [PROGRESS.md](PROGRESS.md) records earlier source and evidence identities. For future work, see the [twenty-package plan](EXECUTION_PLAN.md), including the [full frontend](FRONTEND_VISION.md), types and collections, packages, agent edits and editor pilots, systems, services and concurrency. Permanent foundation choices require comparisons and an owner decision under the founding requirements.
 
 Nominal records are experimentally implemented in 0.6, with exact named construction, finite recursive type graphs, copy updates and type/field rename. The inventory uses embedded data and terminating parse/assert failures; it does not satisfy the real IO/service/error/resource gates. See [RECORDS.md](RECORDS.md).
 

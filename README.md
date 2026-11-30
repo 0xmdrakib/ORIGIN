@@ -2,7 +2,7 @@
 
 ORIGIN is an experimental, general-purpose programming language designed for humans and AI tools, with readable source and compiler-checked program structure.
 
-**Source extension:** `.origin` · **Status:** Experimental
+**Source extension:** `.origin` · **Status:** Experimental · **Checkpoint:** `0.32.0` (development on hold)
 
 ---
 
@@ -53,7 +53,7 @@ print(answer);
 
 ## Documentation
 
-[Language specification](docs/LANGUAGE_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+[Start here and resume later](docs/MAINTENANCE.md) · [Language specification](docs/LANGUAGE_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
 
 ---
 

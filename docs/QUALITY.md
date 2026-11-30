@@ -2,16 +2,18 @@
 
 ORIGIN 0.32 is an experimental component composition integration. Finalized 0.31 passed all 51 stages, independent postverification and actual application/browser/focus audits. Exact identities are recorded in [PROGRESS.md](PROGRESS.md); every pass applies to its recorded bytes. New source receives fresh matching-source verification. Stage/test/client totals and status come from actual reports. The engineering gate assesses its regression and demonstration scope; the full language, production, performance, security and human/agent requirements remain in [ACCEPTANCE.md](ACCEPTANCE.md).
 
-Run the complete current integration with Python 3.11 or newer (`build_wasm.py` uses `tomllib`), Node, Rust/Cargo, the rustfmt/clippy components and the `wasm32-unknown-unknown` standard-library target. Earlier standalone Python helpers retain their documented compatibility. If the target is missing from the pinned toolchain, install it explicitly before the gate with `rustup target add --toolchain 1.94.1 wasm32-unknown-unknown`; the gate does not install it:
+Run the full gate locally with Python 3.11 or newer, Node, npm, Rustup and a platform linker. From the repository root, install the pinned Rust toolchain and prepare the locked component comparison dependencies before starting the gate:
 
 ```powershell
-python -X utf8 tools/verify.py
+rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+python -X utf8 tools/component/prepare-dependencies.py
+rustup run 1.94.1 python -X utf8 tools/verify.py --fetch
 ```
 
 The finalized 0.30 run executed 48 stages, including the optional historical comparison/audit, controlled browser-supervisor regressions, an instrumented emitter build, the full Wasm client and an independent binary/result/provenance audit. Intermediate 0.31 run `run-21cohcfn` passed 51 stages including component verification. The amended source's eventual final report must establish fresh counts and status. The optional paired representation comparison uses an explicitly trusted, locally retained verified 0.27 baseline; the default remains usable without that archive:
 
 ```powershell
-python -X utf8 tools/verify.py --value-baseline artifacts/baselines/origin-0.27/run-5rxm2qda/manifest.json
+rustup run 1.94.1 python -X utf8 tools/verify.py --value-baseline artifacts/baselines/origin-0.27/run-5rxm2qda/manifest.json
 ```
 
 Planned counts do not establish completed verification. The exact finalized report records executed stages, current tests/clients, ignored/skipped cases, archived source and status.
@@ -72,9 +74,9 @@ The finalized 0.28 run `run-r2jxk3wt` passed 41 stages, 506 Rust tests per profi
 
 ## CI configuration and present evidence
 
-[The workflow](../.github/workflows/verify.yml) defines separate Windows and Ubuntu jobs for pushes, pull requests and manual dispatch. Each runs the same gate and retains evidence even after failure. It uses read-only repository permission, no persisted checkout credential, and commit-pinned official checkout/Python/artifact actions. These choices follow the published [checkout](https://github.com/actions/checkout), [Python setup](https://github.com/actions/setup-python) and [artifact upload](https://github.com/actions/upload-artifact) interfaces. The workflow uses ordinary `pull_request`, with no privileged `pull_request_target` execution.
+[The workflow](../.github/workflows/verify.yml) runs on pushes to `main`, pull requests and manual dispatch. It uses read-only repository permissions, commit-pinned actions and a checkout with credential persistence disabled. See the [maintenance checkpoint](MAINTENANCE.md) for recorded GitHub runs and their exact commits.
 
-The repository has no remote or published workflow run. The configuration is prepared locally; **neither GitHub CI nor Ubuntu has been executed here**. Windows local results are recorded in [PROGRESS.md](PROGRESS.md). A workflow file alone is not portability evidence. Two Windows junction integrations and one hard-link integration remain explicitly ignored because this managed host denied their setup; none counts as passing. Conditional Unix source locks/FIFO/modes/alias cases have not executed on this Windows host. Remote CI results, ignored-test coverage, compiler fuzzing, performance baselines and actual editor-client pilots remain open quality work.
+Some Windows junction and hard-link integrations require host permissions and are marked ignored in the relevant configurations. Use the counts from the actual run for the selected platform. Compiler fuzzing, wider cross-platform coverage and editor-client pilots remain open quality work.
 
 ## Completion discipline
 

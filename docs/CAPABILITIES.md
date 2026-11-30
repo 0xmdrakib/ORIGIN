@@ -1,6 +1,6 @@
 # ORIGIN capability catalog
 
-Current experimental integration: 0.32.0, ordinary component composition; last finalized integration: 0.31. Language working name: **ORIGIN**. Canonical source extension: **`.origin`**. Names remain experimental. Source truth, exact snapshots and tests determine feature answers; the full requirements remain in [FOUNDING_PROMPT.md](FOUNDING_PROMPT.md).
+The experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md) includes ordinary component composition. The language is called **ORIGIN** and its source extension is **`.origin`**. The founding requirements are in [FOUNDING_PROMPT.md](FOUNDING_PROMPT.md).
 
 The finalized 0.31 archive passed all 51 stages and independent postverification/application/browser audits, including the toolbar/Cancel focus repair. [PROGRESS.md](PROGRESS.md) records exact counts and source hashes. Current 0.32 integrates [inventory/detail composition](COMPONENT_COMPOSITION.md); its matching source/archive reports establish verification independently. The private boxed-payload experiment retains eager value/List copies and logical/resource rules, with measured width reduction and mixed timings.
 

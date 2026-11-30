@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-The full-language goal remains active under [ACCEPTANCE.md](ACCEPTANCE.md) and the unchanged [twenty-package execution plan](EXECUTION_PLAN.md). No dates or production performance promises are assigned. Finalized 0.31 passed 51 stages and independent compiled-component/actual-application/focus audits. Current 0.32 integrates [ordinary inventory/detail composition](COMPONENT_COMPOSITION.md) with a fresh matching-source gate. [CAPABILITIES.md](CAPABILITIES.md) records behavior; exact reports and archives establish evidence.
+Development is on hold at the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md), which includes [ordinary inventory/detail composition](COMPONENT_COMPOSITION.md). The [acceptance criteria](ACCEPTANCE.md) and [twenty-package execution plan](EXECUTION_PLAN.md) record the scope for future work. [CAPABILITIES.md](CAPABILITIES.md) describes the behavior available today.
 
 | Milestone | Scope and acceptance criteria | Current state |
 | --- | --- | --- |

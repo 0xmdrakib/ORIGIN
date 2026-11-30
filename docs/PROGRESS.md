@@ -1,6 +1,6 @@
 # Engineering progress
 
-Updated: 2026-10-15, Asia/Dhaka. Current experimental integration: **0.32.0**, ordinary component composition. The last finalized baseline is **0.31**, including its repaired focus behavior, 51-stage gate and independent actual browser audits. Each pass belongs to its recorded bytes. Current status comes from matching source/archive reports in `artifacts/verification/latest.json` and retained baseline manifests. The full-language objective follows the unchanged [acceptance gates](ACCEPTANCE.md) and all twenty work packages; live goal execution is controlled by Codex.
+On 30 November 2026, development was put on hold at the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md). The checkpoint links the published 0.32 verification runs and documents where to resume. The earlier source-bound and browser experiments below remain historical evidence for their own revisions.
 
 ## Current 0.32 composition integration
 
