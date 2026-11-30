@@ -204,6 +204,33 @@ fn checked(request: &ApplyRequest) -> Result<project::ProjectRenamePreview, Proj
     }
     Ok(preview)
 }
+
+/// Plan a disk rename against an already checked snapshot. Requires a separate
+/// apply call, which rechecks the plan and compares the live files under locks.
+pub fn plan_rename(
+    compilation: &project::ProjectCompilation,
+    symbol_id: &str,
+    new_name: &str,
+) -> Result<ApplyRequest, ProjectDiagnostic> {
+    let rename = ProjectRenameRequest {
+        schema_version: crate::protocol::PROJECT_RENAME_SCHEMA.into(),
+        expected_sources: compilation.sources(),
+        symbol_id: symbol_id.into(),
+        new_name: new_name.into(),
+    };
+    let preview = project::rename(compilation, &rename)?;
+    let request = ApplyRequest {
+        schema_version: crate::protocol::APPLY_SCHEMA.into(),
+        compiler_version: env!("CARGO_PKG_VERSION").into(),
+        entry: compilation.entry().into(),
+        expected_sources: preview.base_sources,
+        reviewed_sources: preview.new_sources,
+        symbol_id: rename.symbol_id,
+        new_name: rename.new_name,
+    };
+    validate_request(&request)?;
+    Ok(request)
+}
 fn changed(request: &ApplyRequest) -> Vec<String> {
     request
         .expected_sources

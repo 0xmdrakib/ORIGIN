@@ -1,6 +1,6 @@
 # Full-language acceptance gates
 
-These criteria describe the evidence needed for a complete, high-quality ORIGIN language. Development is on hold at the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md). Each archived verification result applies to the source it tested.
+These criteria describe the evidence needed for a complete, high-quality ORIGIN language. The [0.32.0 maintenance checkpoint](MAINTENANCE.md) records the baseline for resumed development. Each archived verification result applies to the source it tested.
 
 The founding requirements remain authoritative in FOUNDING_PROMPT and REQUIREMENTS_MATRIX. Milestones organize implementation; they do not redefine the final goal around what currently exists. A broad production-readiness claim requires direct evidence for the relevant language, runtime, tooling, application and platform scope.
 

@@ -15,12 +15,14 @@ use std::{
     process::ExitCode,
 };
 
+mod project_workflow;
+
 const USAGE: &str = concat!(
     "ORIGIN experimental prototype ",
     env!("CARGO_PKG_VERSION"),
     "\nvirtual IO: origin project-run ENTRY.origin --virtual-io CONFIG.json [--metrics] [--ir-reference|--ir-vm] --json",
     "\ncomponents: origin <project-component-wasm|project-component-native|project-component-manifest> ENTRY.origin [--json]\nComponent exports are ordinary checked init/update/view functions with typed data and deny-all host effects; manifests are descriptive JSON.",
-    "\nusage: origin <run|check|ast|inspect|ir|native|wasm|effects|recover> FILE [--json]\n       origin run FILE [--metrics] [--ir-reference|--ir-vm] [--json]\n       origin fmt FILE [--check] [--json]\n       origin rename FILE REQUEST.json [--json]\n       origin <project-run|project-check|project-inspect|project-ir|project-native|project-wasm|project-effects> ENTRY.origin [--json]\n       origin project-run ENTRY.origin [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin test ROOT [--fail-fast] [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin project-rename ENTRY.origin REQUEST.json [--json]\n       origin project-apply ROOT REQUEST.json [--json]\n       origin project-edit-inspect ROOT [--json]\n       origin project-edit-recover ROOT REQUEST.json [--json]\n       origin --help | --version\nfmt writes formatted source to stdout; recover diagnoses syntax only. Project edit commands always write reviewable JSON on success. IO grants are denied by default. --explicit-io requires passed std:fs authority and disables ambient std:io operations. --metrics reports runtime execution measurements, including failed executions. --ir-reference reconstructs a runtime AST for lowering verification. --ir-vm directly evaluates typed IR operations and slots. native/project-native emit reviewable Rust source for the provisional compiled native target; use tools/build_native.py for an offline locked executable build. wasm/project-wasm emit checked Rust source for the provisional one-shot Wasm guest; use tools/build_wasm.py to build the module offline."
+    "\nusage: origin init NEW_DIR\n       origin <run|check|ast|inspect|ir|native|wasm|effects|recover> FILE [--json]\n       origin run FILE [--metrics] [--ir-reference|--ir-vm] [--json]\n       origin fmt FILE [--check] [--json]\n       origin rename FILE REQUEST.json [--json]\n       origin <project-run|project-check|project-inspect|project-ir|project-native|project-wasm|project-effects> ENTRY.origin [--json]\n       origin project-run ENTRY.origin [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin test ROOT [--fail-fast] [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin project-rename ENTRY.origin REQUEST.json [--json]\n       origin project-rename-plan ENTRY.origin MODULE.origin LINE COLUMN NEW_NAME [--json]\n       origin project-apply ROOT REQUEST.json [--json]\n       origin project-edit-inspect ROOT [--json]\n       origin project-edit-recover ROOT REQUEST.json [--json]\n       origin --help | --version\nfmt writes formatted source to stdout; recover diagnoses syntax only. Project edit commands always write reviewable JSON on success. IO grants are denied by default. --explicit-io requires passed std:fs authority and disables ambient std:io operations. --metrics reports runtime execution measurements, including failed executions. --ir-reference reconstructs a runtime AST for lowering verification. --ir-vm directly evaluates typed IR operations and slots. native/project-native emit reviewable Rust source for the provisional compiled native target; use tools/build_native.py for an offline locked executable build. wasm/project-wasm emit checked Rust source for the provisional one-shot Wasm guest; use tools/build_wasm.py to build the module offline."
 );
 
 #[derive(Default)]
@@ -318,6 +320,16 @@ fn project_dispatch(
             } else {
                 Ok(output.join("\n"))
             }
+        }
+        "project-rename-plan" => {
+            let plan = project_workflow::rename_plan(
+                &compilation,
+                &args[2],
+                &args[3],
+                &args[4],
+                &args[5],
+            )?;
+            json(&plan).map_err(wrap)
         }
         "project-rename" => {
             let text = read_text(&args[2], 32 * 1_048_576).map_err(|e| {
@@ -762,6 +774,8 @@ fn main() -> ExitCode {
             | "project-effects"
             | "project-edit-inspect",
         ) => args.len() == 2,
+        Some("init") => args.len() == 2 && !machine,
+        Some("project-rename-plan") => args.len() == 6,
         Some("fmt") => args.len() == 2 || (args.len() == 3 && args[2] == "--check"),
         Some("rename" | "project-rename" | "project-apply" | "project-edit-recover") => {
             args.len() == 3
@@ -771,6 +785,23 @@ fn main() -> ExitCode {
     if !valid {
         let _ = write_output(USAGE, true);
         return ExitCode::from(2);
+    }
+    if args[0] == "init" {
+        return match project_workflow::init(PathBuf::from(&args[1]).as_path()) {
+            Ok(()) => emit(
+                &format!(
+                    "Created {} with main.origin, pricing.origin and pricing.test.origin.\nRun origin project-run on main.origin and origin test on the new directory.",
+                    args[1],
+                ),
+                false,
+                ExitCode::SUCCESS,
+            ),
+            Err(error) => emit(
+                &format!("cannot initialize new project at {:?}: {error}", args[1]),
+                true,
+                ExitCode::from(1),
+            ),
+        };
     }
     if args[0].starts_with("project-") {
         return main_project(&args, machine, &grants);

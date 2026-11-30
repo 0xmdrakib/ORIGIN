@@ -1,0 +1,7 @@
+fn unit_price_cents() -> Int {
+    return 250;
+}
+
+fn total_cents(quantity: Int) -> Int {
+    return quantity * unit_price_cents();
+}

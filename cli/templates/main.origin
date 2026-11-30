@@ -1,0 +1,6 @@
+import "pricing.origin" as pricing;
+
+print("Unit price in cents:");
+print(pricing.unit_price_cents());
+print("Total for four items in cents:");
+print(pricing.total_cents(4));

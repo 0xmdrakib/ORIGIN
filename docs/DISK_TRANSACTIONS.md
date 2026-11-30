@@ -20,7 +20,7 @@ Inspect and prepare the project with the usual source-bound commands. An apply r
 }
 ```
 
-The example shows the 0.26 request shape; `compiler_version` must equal the actual binary's `--version` package version. Obtain symbol IDs and both complete source maps from current inspection/rename results. IDs are snapshot-local. Preserve compiler-owned `std:` entries exactly in both maps; they participate in validation but are never written to disk.
+The example shows the 0.26 request shape. To prepare a request from a source location, use [`origin project-rename-plan`](PROJECT_WORKFLOW.md). Clients that construct requests themselves must use the actual binary's `--version` package version and collect symbol IDs and both complete source maps from current inspection/rename results. IDs are snapshot-local. Preserve compiler-owned `std:` entries exactly in both maps; they participate in validation but are never written to disk.
 
 ```powershell
 origin project-apply ROOT apply.json --json

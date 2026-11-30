@@ -2,7 +2,7 @@
 
 ORIGIN is an experimental, general-purpose programming language designed for humans and AI tools, with readable source and compiler-checked program structure.
 
-**Source extension:** `.origin` · **Status:** Experimental · **Checkpoint:** `0.32.0` (development on hold)
+**Source extension:** `.origin` · **Status:** Experimental
 
 ---
 
@@ -23,7 +23,8 @@ The project explores a coherent foundation for scripting, applications and effic
 - File modules, typed error handling and source-level test discovery.
 - Explicit IO authority, scoped resources and bounded execution.
 - A formatter, language server and structured compiler inspection.
-- Snapshot-validated project renames with recoverable disk transactions.
+- A project starter with an executable example and source-level tests.
+- Compiler-checked rename plans with reviewable changes and recoverable disk apply.
 - Experimental typed UI components and browser composition.
 
 ## Execution targets
@@ -44,6 +45,19 @@ let answer = add(20, 22);
 print(answer);
 ```
 
+## Start a project
+
+With Rust 1.94.1 installed through Rustup, run these commands from the repository root:
+
+```sh
+cargo +1.94.1 install --locked --path .
+origin init checkout
+origin project-run checkout/main.origin
+origin test checkout
+```
+
+The example calculates prices in integer cents. [Try a checked cross-file rename](docs/PROJECT_WORKFLOW.md) to see how ORIGIN prepares and validates a change for review.
+
 ## Tech stack
 
 - Rust 2024 — compiler, runtime, CLI and language server.
@@ -53,7 +67,7 @@ print(answer);
 
 ## Documentation
 
-[Start here and resume later](docs/MAINTENANCE.md) · [Language specification](docs/LANGUAGE_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+[Project workflow](docs/PROJECT_WORKFLOW.md) · [Language specification](docs/LANGUAGE_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
 
 ---
 

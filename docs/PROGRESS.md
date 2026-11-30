@@ -1,6 +1,6 @@
 # Engineering progress
 
-On 30 November 2026, development was put on hold at the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md). The checkpoint links the published 0.32 verification runs and documents where to resume. The earlier source-bound and browser experiments below remain historical evidence for their own revisions.
+Development resumed from the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md) on 1 December 2026. The [project workflow](PROJECT_WORKFLOW.md) covers the starter, its executable tests and the reviewed rename path from CLI source coordinates to a disk apply request. The checkpoint links earlier verification runs. The source-bound and browser experiments below remain historical evidence for their own revisions.
 
 ## Current 0.32 composition integration
 

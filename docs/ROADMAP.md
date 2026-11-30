@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Development is on hold at the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md), which includes [ordinary inventory/detail composition](COMPONENT_COMPOSITION.md). The [acceptance criteria](ACCEPTANCE.md) and [twenty-package execution plan](EXECUTION_PLAN.md) record the scope for future work. [CAPABILITIES.md](CAPABILITIES.md) describes the behavior available today.
+Development resumed from the experimental [0.32.0 maintenance checkpoint](MAINTENANCE.md) with a [project starter and checked refactoring workflow](PROJECT_WORKFLOW.md). The checkpoint includes [ordinary inventory/detail composition](COMPONENT_COMPOSITION.md). The [acceptance criteria](ACCEPTANCE.md) and [twenty-package execution plan](EXECUTION_PLAN.md) describe the remaining work.
 
 | Milestone | Scope and acceptance criteria | Current state |
 | --- | --- | --- |
