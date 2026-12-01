@@ -10,6 +10,7 @@ const dimensions = [
   ['narrow', 320, 720],
   ['phone', 390, 844],
   ['phone-landscape', 667, 375],
+  ['comment-viewport', 669, 613],
   ['tablet', 768, 1024],
   ['compact-desktop', 1024, 768],
   ['desktop', 1440, 1000],
@@ -75,6 +76,15 @@ async function checkViewport(browser, [name, width, height]) {
   await page.screenshot({ path: path.join(screenshots, `${name}.png`), fullPage: true });
   await page.screenshot({ path: path.join(screenshots, `${name}-top.png`) });
   assert.ok(await page.locator('.hero-actions use').first().evaluate((icon) => icon.getBBox().width > 0));
+
+  const arrow = page.locator('.hero-actions a[href="#examples"] .icon');
+  assert.equal(await arrow.locator('use').getAttribute('href'), 'assets/icons.svg#arrow-right');
+  assert.equal(await arrow.evaluate((node) => getComputedStyle(node).transform), 'none');
+  assert.equal(await header.evaluate((node) => getComputedStyle(node).backgroundColor), 'rgba(0, 0, 0, 0)');
+  await page.evaluate(() => window.scrollTo(0, 1));
+  await page.waitForFunction(() => document.querySelector('.site-header').hasAttribute('data-docked'));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => !document.querySelector('.site-header').hasAttribute('data-docked'));
 
   const heroTop = await page.locator('.hero').evaluate((hero) => hero.getBoundingClientRect().top);
   await page.evaluate(() => window.scrollTo(0, 240));

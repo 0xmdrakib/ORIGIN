@@ -51,7 +51,7 @@ let pendingScrollFrame = 0;
 
 function syncHeader() {
   pendingScrollFrame = 0;
-  header.toggleAttribute("data-docked", window.scrollY > 8);
+  header.toggleAttribute("data-docked", window.scrollY > 0);
   const readingLine = header.offsetHeight + 24;
   const next = sectionLinks.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine)?.link;
   if (next === activeLink) return;
