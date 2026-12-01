@@ -3,7 +3,6 @@
 const header = document.querySelector(".site-header");
 const navigation = header.querySelector(".site-nav");
 const menu = document.querySelector(".menu-toggle");
-const menuLabel = menu.querySelector(".menu-label");
 const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map((link) => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
@@ -14,13 +13,16 @@ menu.hidden = false;
 function setMenu(open, restoreFocus = false) {
   navigation.toggleAttribute("data-open", open);
   menu.setAttribute("aria-expanded", String(open));
-  menuLabel.textContent = open ? "Close menu" : "Menu";
-  if (restoreFocus) menu.focus();
+  menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if (restoreFocus) menu.focus({ preventScroll: true });
 }
 
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
 navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) setMenu(false);
+  const link = event.target.closest("a");
+  if (!link || !navigation.hasAttribute("data-open")) return;
+  setMenu(false);
+  if (link.hash) document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && navigation.hasAttribute("data-open")) setMenu(false, true);
@@ -30,7 +32,16 @@ document.addEventListener("click", (event) => {
     setMenu(false);
   }
 });
-matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
+let compactMenu = menu.getClientRects().length > 0;
+new ResizeObserver(() => {
+  const compact = menu.getClientRects().length > 0;
+  if (compact === compactMenu) return;
+  compactMenu = compact;
+  const focusInNav = navigation.contains(document.activeElement);
+  const focusOnToggle = document.activeElement === menu;
+  setMenu(false, compact && focusInNav);
+  if (!compact && focusOnToggle) (activeLink || sectionLinks[0].link).focus({ preventScroll: true });
+}).observe(menu);
 header.addEventListener("focusout", (event) => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
@@ -61,7 +72,6 @@ syncHeader();
 const examples = document.querySelector("[data-examples]");
 const tablist = examples.querySelector("[data-tabs]");
 const tabs = [...tablist.querySelectorAll("button")];
-const exampleCopy = examples.querySelector("[data-copy]");
 const dial = document.querySelector("[data-dial]");
 const dialButton = dial.querySelector("button");
 const dialPosition = document.querySelector(".dial-position");
@@ -76,28 +86,35 @@ function activateTab(active, { focus = false, announce = false } = {}) {
     const panel = document.getElementById(tab.dataset.panel);
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
-    panel.hidden = !selected;
-    if (selected) exampleCopy.dataset.copy = panel.querySelector("pre code").id;
+    panel.toggleAttribute("inert", !selected);
   }
-  if (focus) active.focus();
+  if (focus) active.focus({ preventScroll: true });
 }
 
 tablist.setAttribute("role", "tablist");
-tablist.setAttribute("aria-orientation", "vertical");
 for (const tab of tabs) {
+  tab.hidden = false;
   tab.setAttribute("role", "tab");
   tab.setAttribute("aria-controls", tab.dataset.panel);
   const panel = document.getElementById(tab.dataset.panel);
   panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", tab.id);
   panel.tabIndex = 0;
   tab.addEventListener("click", () => activateTab(tab));
 }
+function syncTabOrientation() {
+  const vertical = tabs[0].offsetTop !== tabs[1].offsetTop;
+  tablist.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+}
+syncTabOrientation();
+new ResizeObserver(syncTabOrientation).observe(tablist);
 tablist.addEventListener("keydown", (event) => {
   const index = tabs.indexOf(event.target);
   if (index < 0) return;
+  const vertical = tablist.getAttribute("aria-orientation") === "vertical";
   const targets = {
-    ArrowDown: (index + 1) % tabs.length,
-    ArrowUp: (index + tabs.length - 1) % tabs.length,
+    [vertical ? "ArrowDown" : "ArrowRight"]: (index + 1) % tabs.length,
+    [vertical ? "ArrowUp" : "ArrowLeft"]: (index + tabs.length - 1) % tabs.length,
     Home: 0,
     End: tabs.length - 1,
   };
@@ -115,9 +132,8 @@ let toastTimer;
 
 function announce(message) {
   clearTimeout(toastTimer);
-  toast.hidden = false;
   toast.textContent = message;
-  toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+  toastTimer = setTimeout(() => { toast.textContent = ""; }, 2600);
 }
 
 async function copyText(text) {
@@ -150,10 +166,17 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   button.hidden = false;
   button.addEventListener("click", async () => {
     const source = document.getElementById(button.dataset.copy);
+    const label = button.querySelector("span");
+    clearTimeout(copyTimers.get(button));
+    button.removeAttribute("data-copied");
+    if (label) label.textContent = "Copy";
     if (await copyText(source.textContent)) {
       button.setAttribute("data-copied", "");
-      clearTimeout(copyTimers.get(button));
-      copyTimers.set(button, setTimeout(() => button.removeAttribute("data-copied"), 1800));
+      if (label) label.textContent = "Copied";
+      copyTimers.set(button, setTimeout(() => {
+        button.removeAttribute("data-copied");
+        if (label) label.textContent = "Copy";
+      }, 1800));
       announce("Copied to clipboard.");
     } else {
       const range = document.createRange();

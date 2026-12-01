@@ -18,13 +18,26 @@ const dimensions = [
 
 async function checkLayout(page) {
   const overflow = await page.evaluate(() => {
-    const visible = (element) => element.getClientRects().length > 0;
-    return [...document.querySelectorAll('html, h1, h2, pre, .header-inner, .site-nav, .hero-actions, .hero-facts, .hero-stage, .dial-station, .code-window, .command-box, .copyright')]
+    const visible = (element) => element.getClientRects().length && getComputedStyle(element).visibility === 'visible';
+    return [...document.querySelectorAll('html, h1, h2, h3, p, nav, pre, button, summary, .header-inner, .hero-actions, .hero-facts, .hero-stage, .dial-station, .code-window, .code-toolbar, .command-box, .workflow-art, .map-labels, .copyright')]
       .filter(visible)
       .filter((element) => element.scrollWidth > element.clientWidth + 1)
       .map((element) => `${element.localName}.${element.className}: ${element.scrollWidth}/${element.clientWidth}`);
   });
   assert.deepEqual(overflow, []);
+}
+
+async function checkTargets(page, controls) {
+  for (const control of await controls.all()) {
+    if (!await control.isVisible()) continue;
+    await control.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const target = await control.evaluate((node) => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+      return { name: node.getAttribute('aria-label') || node.textContent.trim(), width, height, onTop: node.contains(hit) };
+    });
+    assert.ok(target.onTop && target.width >= 44 && target.height >= 44, JSON.stringify(target));
+  }
 }
 
 async function checkViewport(browser, [name, width, height]) {
@@ -79,7 +92,7 @@ async function checkViewport(browser, [name, width, height]) {
     assert.equal(await nav.isVisible(), false);
     await menu.tap();
     assert.equal(await menu.getAttribute('aria-expanded'), 'true');
-    assert.equal(await menu.textContent().then((value) => value.trim()), 'Close menu');
+    assert.equal(await menu.getAttribute('aria-label'), 'Close menu');
     assert.equal(await nav.getByRole('link', { name: 'GitHub' }).isVisible(), true);
     await menu.focus();
     await page.keyboard.press('Tab');
@@ -95,6 +108,7 @@ async function checkViewport(browser, [name, width, height]) {
     await nav.getByRole('link', { name: 'Language' }).tap();
     assert.equal(new URL(page.url()).hash, '#language');
     assert.equal(await nav.isVisible(), false);
+    assert.equal(await page.locator('#language').evaluate((section) => section === document.activeElement), true);
   } else {
     assert.equal(await menu.isVisible(), false);
     assert.equal(await nav.isVisible(), true);
@@ -117,18 +131,27 @@ async function checkViewport(browser, [name, width, height]) {
     if (name === 'phone' || name === 'phone-landscape') {
       await page.screenshot({ path: path.join(screenshots, `${name}-menu.png`) });
     }
+    await checkTargets(page, nav.locator('a'));
     await page.keyboard.press('Escape');
   }
 
+  await page.getByRole('link', { name: 'Get started' }).click();
+  assert.equal(new URL(page.url()).hash, '#quickstart');
+  if (name === 'phone' || name === 'desktop') {
+    await page.screenshot({ path: path.join(screenshots, `${name}-quickstart.png`) });
+  }
   await page.getByRole('link', { name: 'See the code' }).click();
   assert.equal(new URL(page.url()).hash, '#examples');
   const examples = page.getByRole('tablist', { name: 'ORIGIN code examples' });
-  assert.equal(await examples.getAttribute('aria-orientation'), 'vertical');
+  assert.equal(await examples.getAttribute('aria-orientation'), 'horizontal');
   const nextExample = page.getByRole('button', { name: 'Next code example' });
   const dial = page.locator('[data-dial]');
   const position = page.locator('.dial-position');
-  if (touch) await nextExample.tap();
-  else await nextExample.click();
+  const codeHeight = (await page.locator('.code-window').boundingBox()).height;
+  const face = await dial.boundingBox();
+  const rim = { x: Math.round(face.width * .09), y: Math.round(face.height / 2) };
+  if (touch) await dial.tap({ position: rim });
+  else await dial.click({ position: rim });
   assert.equal(await dial.getAttribute('data-position'), '1');
   assert.equal(await position.textContent(), 'Records');
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '250');
@@ -137,6 +160,7 @@ async function checkViewport(browser, [name, width, height]) {
   assert.equal(await dial.getAttribute('data-position'), '2');
   assert.equal(await position.textContent(), 'Modules');
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '1000');
+  assert.equal((await page.locator('.code-window').boundingBox()).height, codeHeight);
   await page.keyboard.press('Space');
   assert.equal(await dial.getAttribute('data-position'), '0');
   assert.equal(await position.textContent(), 'Function');
@@ -146,10 +170,10 @@ async function checkViewport(browser, [name, width, height]) {
   else await records.click();
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '250');
   await records.focus();
-  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
   assert.equal(await dial.getAttribute('data-position'), '2');
   assert.equal(await page.getByRole('tab', { name: 'Modules' }).getAttribute('aria-selected'), 'true');
-  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowLeft');
   assert.equal(await page.getByRole('tab', { name: 'Records' }).getAttribute('aria-selected'), 'true');
   await page.keyboard.press('End');
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '1000');
@@ -160,10 +184,14 @@ async function checkViewport(browser, [name, width, height]) {
   assert.equal(await copy.locator('.copy-confirmation').isVisible(), true);
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
   assert.equal(clipboard.replace(/\r\n/g, '\n'), await page.locator('#code-modules').textContent());
+  await records.click();
+  assert.equal(await copy.getAttribute('data-copied'), null, 'The new sample should have its own copy state');
   await checkLayout(page);
 
   await page.getByRole('link', { name: 'Try the rename commands' }).click();
   assert.equal(await page.locator('#rename-commands').evaluate((detail) => detail.open), true);
+  await checkLayout(page);
+  await checkTargets(page, page.locator('header a, button, summary, .button, .text-link, footer a'));
   for (const [label, id] of [
     ['Copy install commands', '#install-command'],
     ['Copy project commands', '#init-command'],
@@ -189,6 +217,71 @@ async function checkViewport(browser, [name, width, height]) {
   assert.deepEqual(errors, []);
   await context.close();
   console.log(`${name}: ${width}×${height} layout, sticky navigation, dial, tabs, clipboard and rename guide passed`);
+}
+
+async function checkReadingPreferences(browser) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 720 }, forcedColors: 'active', reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto(new URL('#rename-commands', base).href);
+  assert.equal(await page.locator('#rename-commands').evaluate((detail) => detail.open), true);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  for (const tab of await page.getByRole('tab').all()) {
+    await tab.click();
+    await checkLayout(page);
+  }
+  const tabs = page.getByRole('tablist');
+  assert.equal(await tabs.getAttribute('aria-orientation'), 'vertical');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await tabs.getByRole('tab', { name: 'Function' }).getAttribute('aria-selected'), 'true');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const brand = await page.locator('.site-header .brand').boundingBox();
+  const menu = await page.locator('.menu-toggle').boundingBox();
+  assert.ok(brand.x + brand.width + 4 <= menu.x, 'The wordmark and menu need separate touch and focus areas');
+  await checkTargets(page, page.locator('.site-nav a'));
+  await page.keyboard.press('Escape');
+  await page.screenshot({ path: path.join(screenshots, 'narrow-large-type.png') });
+  await context.close();
+}
+
+async function checkResponsiveBoundaries(browser) {
+  const page = await browser.newPage();
+  await page.goto(base.href);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 360, 390, 480, 650, 651, 700, 701, 768, 899, 900, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const scale of [100, 150, 200]) {
+      await page.evaluate((size) => { document.documentElement.style.fontSize = size + '%'; }, scale);
+      await checkLayout(page);
+      const overlaps = await page.locator('.header-inner').evaluate((header) => {
+        const boxes = [...header.children].filter((node) => node.getClientRects().length).map((node) => node.getBoundingClientRect());
+        return boxes.some((box, index) => index && boxes[index - 1].right + 3 > box.left);
+      });
+      assert.equal(overlaps, false, `Header collision at ${width}px with ${scale}% text`);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '100%'; });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.waitForFunction(() => !document.querySelector('#site-nav').hasAttribute('data-open'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.getByRole('button', { name: 'Open menu' }).getAttribute('aria-expanded'), 'false');
+  await page.close();
+}
+
+async function checkClipboardFallback(browser) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('Denied')) } });
+    document.execCommand = () => false;
+  });
+  await page.goto(base.href);
+  const button = page.getByRole('button', { name: 'Copy install commands' });
+  await button.click();
+  assert.equal(await page.getByRole('status').textContent(), 'Text selected. Use your browser’s copy command.');
+  assert.equal(await button.getAttribute('data-copied'), null);
+  assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('#install-command').textContent());
+  await page.close();
 }
 
 async function checkBrand(browser) {
@@ -243,15 +336,19 @@ async function main() {
     }
     if (renderCardOnly) return;
     for (const size of dimensions) await checkViewport(browser, size);
+    await checkReadingPreferences(browser);
+    await checkResponsiveBoundaries(browser);
+    await checkClipboardFallback(browser);
     await checkBrand(browser);
     const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const page = await noScript.newPage();
     await page.goto(base.href);
     assert.equal(await page.getByRole('link', { name: 'Quickstart', exact: true }).isVisible(), true);
-    assert.equal(await page.locator('#code-hello').isVisible(), true);
+    for (const example of ['hello', 'records', 'modules']) assert.equal(await page.locator(`#code-${example}`).isVisible(), true);
+    assert.equal(await page.getByRole('button').count(), 0);
     assert.equal(await page.locator('#install-command').isVisible(), true);
     await noScript.close();
-    console.log('Core navigation, example and install instructions are visible without scripts');
+    console.log('Text scaling, breakpoint reflow, clipboard fallback and navigation without scripts passed');
   } finally {
     await browser.close();
   }
