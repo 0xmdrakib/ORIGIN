@@ -4,7 +4,7 @@ version = "0.32.0"
 edition = "2024"
 publish = false
 default-run = "origin"
-description = "Experimental ORIGIN semantic-native language research prototype"
+description = "An experimental typed language for people and AI tools, with compiler-checked renames across modules"
 
 [lib]
 path = "compiler/lib.rs"

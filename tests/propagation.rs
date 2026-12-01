@@ -21,6 +21,45 @@ fn error(source: &str) -> String {
 const IMPORT: &str = "import \"std:result\" as result; ";
 
 #[test]
+fn standard_decimal_parser_returns_typed_values_and_errors_across_engines() {
+    let project = checked(
+        r#"import "std:number" as n;
+           import "std:result" as r;
+           fn read(text: Text) -> r.Result<Int, n.ParseError> {
+               let value = n.parse_decimal(text)?;
+               return r.ok(value);
+           }
+           for text in ["9223372036854775807", "-9223372036854775808",
+                        "9223372036854775808", "-9223372036854775809", "100000000000000000000",
+                        " +00042 ", "-0", "  ", "+", "-", "+1🧪2", "১২", "1 2", "1.5", "0x10", "7"] {
+               print(read(text));
+           }"#,
+    );
+    let expected = [
+        "Ok{value: 9223372036854775807}",
+        "Ok{value: -9223372036854775808}",
+        "Err{error: Overflow{}}",
+        "Err{error: Overflow{}}",
+        "Err{error: Overflow{}}",
+        "Ok{value: 42}",
+        "Ok{value: 0}",
+        "Err{error: Empty{}}",
+        "Err{error: Invalid{position: 1}}",
+        "Err{error: Invalid{position: 1}}",
+        "Err{error: Invalid{position: 2}}",
+        "Err{error: Invalid{position: 0}}",
+        "Err{error: Invalid{position: 1}}",
+        "Err{error: Invalid{position: 1}}",
+        "Err{error: Invalid{position: 1}}",
+        "Ok{value: 7}",
+    ];
+    assert_eq!(project.run().unwrap(), expected);
+    let ir = project.lower_ir().unwrap();
+    assert_eq!(ir.run_reference().unwrap(), expected);
+    assert_eq!(ir.run().unwrap(), expected);
+}
+
+#[test]
 fn standard_result_success_unwraps_and_error_returns_from_current_function() {
     let source = format!(
         "{IMPORT} fn take(flag:Bool)->result.Result<Int,Text>{{if flag{{return result.err(\"bad\");}}return result.ok(4);}} fn use(flag:Bool)->result.Result<Text,Text>{{let n=take(flag)?;print(n);return result.ok(to_text(n+1));}} print(use(false));print(use(true));print(\"continued\");"

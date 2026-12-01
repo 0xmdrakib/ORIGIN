@@ -1,0 +1,50 @@
+import "std:fs" as fs;
+import "std:io" as io;
+import "std:result" as result;
+import "report.origin" as report;
+fn read_report(root: fs.ReadDir) -> result.Result<report.Summary, io.Error> {
+    using file = fs.open_read(root, "latency-ms.txt") {
+        var summary = report.empty();
+        var line = 0;
+        while true {
+            let row = fs.read_line(file)?;
+            if row.end {
+                break;
+            }
+            line = line + 1;
+            summary = report.add_row(summary, row.text, line);
+        }
+        return result.ok(summary);
+    } else cause {
+        return result.err(cause);
+    }
+}
+fn show(summary: report.Summary) {
+    print("accepted=" + to_text(summary.accepted) + " rejected=" + to_text(summary.rejected));
+    if summary.accepted > 0 {
+        print("min_ms=" + to_text(summary.min_ms) + " max_ms=" + to_text(summary.max_ms));
+    }
+}
+match fs.read_root() {
+    result.Result::Ok {
+        value: root
+    } => {
+        match read_report(root) {
+            result.Result::Ok {
+                value: summary
+            } => {
+                show(summary);
+            }
+            result.Result::Err {
+                error: cause
+            } => {
+                print("cannot read latency-ms.txt: " + to_text(cause));
+            }
+        }
+    }
+    result.Result::Err {
+        error: cause
+    } => {
+        print("cannot open input directory: " + to_text(cause));
+    }
+}

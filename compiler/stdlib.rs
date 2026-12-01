@@ -31,7 +31,12 @@ pub struct Module {
 pub const LIST_KEY: &str = "std:list";
 pub const LIST_URI: &str = "origin-stdlib:/list.origin";
 pub const LIST_SOURCE: &str = include_str!("stdlib/list.origin");
-pub const MODULES: [Module; 4] = [
+pub const MODULES: [Module; 5] = [
+    Module {
+        key: "std:number",
+        uri: "origin-stdlib:/number.origin",
+        source: include_str!("stdlib/number.origin"),
+    },
     Module {
         key: LIST_KEY,
         uri: LIST_URI,

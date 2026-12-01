@@ -136,7 +136,7 @@ class TransactionContracts(unittest.TestCase):
         full["reviewed_sources"] = {"main.origin": "x" * 1_048_576}
         self.assertTrue(self.accepted(full))
         library = copy.deepcopy(self.request)
-        library["expected_sources"].update({key: "" for key in ["std:io", "std:result", "std:fs", "std:list"]})
+        library["expected_sources"].update({key: "" for key in ["std:io", "std:result", "std:fs", "std:list", "std:number"]})
         self.assertTrue(self.accepted(library))
 
     def test_raw_hex_and_progress_tags_are_closed(self):

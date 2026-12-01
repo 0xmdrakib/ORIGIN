@@ -1,6 +1,8 @@
 # ORIGIN
 
-ORIGIN is an experimental, general-purpose programming language designed for humans and AI tools, with readable source and compiler-checked program structure.
+**Clear code. Checked edits.**
+
+ORIGIN is an experimental typed language for people and AI tools. Its compiler connects declarations to their uses across modules, so you can see exactly what a rename will change before applying it.
 
 **Source extension:** `.origin` · **Status:** Experimental
 
@@ -61,6 +63,8 @@ origin test
 ```
 
 The example calculates prices in integer cents. [Try a checked cross-file rename](docs/PROJECT_WORKFLOW.md) to see how ORIGIN prepares and validates a change for review.
+
+For a file-processing example, the [latency report](docs/PROJECT_WORKFLOW.md#read-a-measurements-file) reads measurements one line at a time, reports invalid rows and summarizes the valid samples.
 
 ## Tech stack
 

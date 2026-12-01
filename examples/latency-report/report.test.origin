@@ -1,0 +1,10 @@
+import "report.origin" as report;
+let start = report.empty();
+assert(report.add_row(start, "  ", 1) == start);
+let first = report.add_row(start, " 45 ", 2);
+let invalid = report.add_row(first, "timeout", 3);
+let negative = report.add_row(invalid, "-1", 4);
+let last = report.add_row(negative, "0", 5);
+assert(last.accepted == 2 && last.rejected == 2);
+assert(last.min_ms == 0 && last.max_ms == 45);
+assert(first.min_ms == 45 && first.max_ms == 45 && first.rejected == 0);

@@ -40,7 +40,7 @@ def module_path():
 
 def source_key():
     return {"anyOf": [module_path(),
-                       {"enum": ["std:io", "std:result", "std:fs", "std:list"]}]}
+                       {"enum": ["std:io", "std:result", "std:fs", "std:list", "std:number"]}]}
 
 
 def source_map():

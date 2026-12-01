@@ -1,0 +1,50 @@
+import "std:number" as number;
+import "std:result" as result;
+record Summary {
+    accepted: Int,
+    rejected: Int,
+    min_ms: Int,
+    max_ms: Int,
+}
+fn empty() -> Summary {
+    return Summary(accepted: 0, rejected: 0, min_ms: 0, max_ms: 0);
+}
+fn add_row(current: Summary, raw: Text, line: Int) -> Summary {
+    var summary = current;
+    match number.parse_decimal(raw) {
+        result.Result::Ok {
+            value: ms
+        } => {
+            if ms >= 0 {
+                if summary.accepted == 0 || ms < summary.min_ms {
+                    summary.min_ms = ms;
+                }
+                if summary.accepted == 0 || ms > summary.max_ms {
+                    summary.max_ms = ms;
+                }
+                summary.accepted = summary.accepted + 1;
+                return summary;
+            }
+            print("line " + to_text(line) + ": negative latency");
+        }
+        result.Result::Err {
+            error: cause
+        } => {
+            match cause {
+                number.ParseError::Empty => {
+                    return current;
+                }
+                number.ParseError::Invalid {
+                    position: index
+                } => {
+                    print("line " + to_text(line) + ": invalid digit at position " + to_text(index));
+                }
+                number.ParseError::Overflow => {
+                    print("line " + to_text(line) + ": integer out of range");
+                }
+            }
+        }
+    }
+    summary.rejected = summary.rejected + 1;
+    return summary;
+}

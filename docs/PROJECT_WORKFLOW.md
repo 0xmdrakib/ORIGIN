@@ -18,6 +18,28 @@ origin test
 
 The unit price is `250` and the total for four items is `1000`, both in cents. The test script checks totals for zero and four items. `origin test --ir-vm --json` returns a structured report from the typed IR engine. `origin inspect --json` reports the checked import graph and symbol bindings. See the [test workflow](TEST_WORKFLOW.md) for discovery and execution rules.
 
+## Read a measurements file
+
+The [latency report](../examples/latency-report/main.origin) reads `latency-ms.txt` from a directory you grant it. Each nonblank line contains a latency in whole milliseconds. From this repository's root, run:
+
+```sh
+cd examples/latency-report
+origin check
+origin test
+origin run --explicit-io --allow-read .
+```
+
+The included file produces:
+
+```text
+line 3: invalid digit at position 0
+line 5: negative latency
+accepted=4 rejected=2
+min_ms=0 max_ms=45
+```
+
+To process your own small dataset, place a file of the same name in another directory and pass that directory to `--allow-read`. The report reads one line at a time under ORIGIN's execution and IO budgets. An empty dataset produces counts only. The [decimal parser](COLLECTIONS.md#recoverable-decimal-input) returns typed errors that other applications can handle differently.
+
 ## The project manifest
 
 The nearest `origin.json` is selected when you run a pathless project command. Its directory is the project root, even when you start under a subdirectory. To add manifest support to an existing project, save this file at its root and set `entry` to the appropriate `.origin` file:

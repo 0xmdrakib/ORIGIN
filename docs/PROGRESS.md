@@ -4,6 +4,8 @@ Development resumed from the experimental [0.32.0 maintenance checkpoint](MAINTE
 
 The project workflow now uses a versioned `origin.json`. `check`, `run`, `inspect`, `test` and `rename-plan` use the same project root from a subdirectory. Manifest-mode test discovery excludes separate nested projects, and the explicit-path commands still accept their original inputs.
 
+The bundled [`std:number` module](COLLECTIONS.md#recoverable-decimal-input) provides decimal input validation with typed errors. The [latency report](PROJECT_WORKFLOW.md#read-a-measurements-file) uses it to process a granted file and retain valid rows when other rows contain errors.
+
 ## Current 0.32 composition integration
 
 [Ordinary component composition](COMPONENT_COMPOSITION.md) joins the sixteen-row table and a typed details tree through one State, parent Table/Details events and a complete parent View. Host admission precedes either pane's DOM mutation; failed commits restore both panes, and failed restoration freezes uncertain visible state. Explicit nested Filter queuing, pending owned-empty draft capture and deferred stock highlighting have meaningful regression coverage. The Core budget remains 10,000 steps/64 MiB.

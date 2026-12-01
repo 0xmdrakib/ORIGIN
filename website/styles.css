@@ -96,7 +96,7 @@ pre { min-width: 0; font-size: .875rem; font-weight: 400; line-height: 1.65; whi
 .release-dot { align-self: center; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #b74c31; box-shadow: 0 0 0 3px #c8704521; }
 .release-divider { width: 1px; height: .95em; background: #b9b1a6; margin-inline: 2px; }
 h1 { font-size: clamp(3.65rem, 6.35vw, 6.2rem); font-weight: 760; letter-spacing: -.073em; line-height: 1.02; }
-.hero-copy h1 { margin-top: 23px; }
+.hero-copy h1 { margin-top: 23px; font-size: clamp(3rem, 5.1vw, 4.95rem); }
 h1 span, h1 em { display: block; }
 h1 em { color: var(--accent); font-style: normal; }
 .hero-summary { max-width: 41ch; margin-top: 22px; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.14rem); }
@@ -343,7 +343,7 @@ h3 { font-size: clamp(1.08rem, 1.35vw, 1.24rem); line-height: 1.35; letter-spaci
 @media (min-width: 651px) and (max-width: 899px) {
   .hero-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; }
   .release { grid-column: 1 / -1; margin-bottom: 15px; }
-  .hero-copy h1 { grid-row: span 2; margin: 0; font-size: clamp(3.4rem, 7.6vw, 4.5rem); }
+  .hero-copy h1 { grid-row: span 2; margin: 0; font-size: clamp(2.95rem, 6.25vw, 3.8rem); }
   .hero-summary { margin: 0; }
   .hero-actions { margin-top: 14px; gap: 6px; }
   .hero-actions .button { padding-inline: 12px; gap: 5px; }
@@ -397,7 +397,7 @@ h3 { font-size: clamp(1.08rem, 1.35vw, 1.24rem); line-height: 1.35; letter-spaci
 }
 @media (max-width: 650px) {
   .hero-inner { padding-block: 29px; gap: 26px; }
-  .hero-copy h1 { margin-top: 15px; font-size: clamp(3.3rem, 12.8vw, 4.6rem); }
+  .hero-copy h1 { margin-top: 15px; font-size: clamp(2.8rem, 11.2vw, 4.6rem); }
   .hero-summary { margin-top: 15px; }
   .hero-actions { margin-top: 19px; }
   .button { padding-inline: 14px; gap: 7px; }
@@ -425,7 +425,7 @@ h3 { font-size: clamp(1.08rem, 1.35vw, 1.24rem); line-height: 1.35; letter-spaci
 @container shell (max-width: 14rem) {
   .header-inner .brand { gap: 5px; font-size: min(.96rem, 8cqi); letter-spacing: .1em; }
   .menu-toggle { gap: 6px; padding-inline: 10px; }
-  .hero-copy h1 { font-size: min(3.3rem, 29cqi); }
+  .hero-copy h1 { font-size: min(3rem, 23cqi); }
   .dial-station { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .dial-caption h2 { max-width: none; }
   .hero-facts > div { grid-template-columns: minmax(0, 1fr); }

@@ -52,7 +52,7 @@ async function checkViewport(browser, [name, width, height]) {
   });
   const response = await page.goto(base.href, { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200);
-  assert.equal(await page.title(), 'ORIGIN · Clarity, by design');
+  assert.equal(await page.title(), 'ORIGIN · Clear code. Checked edits.');
   assert.equal(await page.locator('h1').count(), 1);
   const headlineLines = await page.locator('#hero-title span').evaluate((heading) => {
     const firstLine = document.createRange();

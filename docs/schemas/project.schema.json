@@ -94,7 +94,7 @@
               "properties": {
                 "id": {
                   "type": "string",
-                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
                 },
                 "name": {
                   "type": "string",
@@ -129,7 +129,7 @@
               "properties": {
                 "id": {
                   "type": "string",
-                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
                 },
                 "name": {
                   "type": "string",
@@ -167,7 +167,7 @@
               "properties": {
                 "id": {
                   "type": "string",
-                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
                 },
                 "name": {
                   "type": "string",
@@ -194,7 +194,7 @@
               "properties": {
                 "id": {
                   "type": "string",
-                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+                  "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
                 },
                 "name": {
                   "type": "string",
@@ -252,7 +252,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "name": {
           "type": "string",
@@ -1013,13 +1013,13 @@
       "properties": {
         "symbol_id": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "fields": {
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+            "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
           }
         }
       }
@@ -1034,13 +1034,13 @@
       "properties": {
         "symbol_id": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "fields": {
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+            "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
           }
         }
       }
@@ -1055,7 +1055,7 @@
       "properties": {
         "symbol_id": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "variants": {
           "type": "array",
@@ -1084,11 +1084,11 @@
           "properties": {
             "id": {
               "type": "string",
-              "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+              "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
             },
             "owner": {
               "type": "string",
-              "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+              "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
             },
             "index": {
               "type": "integer",
@@ -1128,23 +1128,23 @@
         },
         "function": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "success_variant": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "success_field": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "error_variant": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "error_field": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "result_type": {
           "$ref": "#/$defs/standard_result"
@@ -1230,11 +1230,11 @@
             },
             "owner": {
               "type": "string",
-              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#(?:module|s[0-9]+)$"
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#(?:module|s[0-9]+)$"
             },
             "binding": {
               "type": "string",
-              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+$"
             },
             "error_binding": {
               "anyOf": [
@@ -1243,7 +1243,7 @@
                 },
                 {
                   "type": "string",
-                  "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+                  "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+$"
                 }
               ]
             },
@@ -1369,11 +1369,11 @@
             },
             "owner": {
               "type": "string",
-              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#(?:module|s[0-9]+)$"
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#(?:module|s[0-9]+)$"
             },
             "binding": {
               "type": "string",
-              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+              "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+$"
             },
             "error_binding": {
               "anyOf": [
@@ -1382,7 +1382,7 @@
                 },
                 {
                   "type": "string",
-                  "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+$"
+                  "pattern": "^(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+$"
                 }
               ]
             },
@@ -1489,7 +1489,7 @@
       "properties": {
         "symbol_id": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "span": {
           "$ref": "#/$defs/span"
@@ -1515,7 +1515,7 @@
       "properties": {
         "symbol_id": {
           "type": "string",
-          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
+          "pattern": "^(?:(?:[A-Za-z0-9_./-]+|std:(?:io|result|fs|list|number))#s[0-9]+|builtin:(?:print|len|push|slice|range|split|join|trim|parse_int|to_text|assert|_origin_io_read|_origin_io_write_new|_origin_fs_read_root|_origin_fs_create_root|_origin_fs_read_scope|_origin_fs_create_scope|_origin_fs_read_text|_origin_fs_write_text_new|_origin_fs_open_read|_origin_fs_read_line|_origin_fs_open_write|_origin_fs_write_text|_origin_fs_finish_write|_origin_list_map|_origin_list_filter|_origin_list_fold))$"
         },
         "creator": {
           "type": "string"

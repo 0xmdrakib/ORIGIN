@@ -1,0 +1,54 @@
+import "std:result" as result;
+enum ParseError {
+    Empty,
+    Invalid {
+        position: Int
+    },
+    Overflow,
+}
+// Invalid positions count Unicode scalars in the trimmed input, starting at zero.
+fn parse_decimal(input: Text) -> result.Result<Int, ParseError> {
+    let text = trim(input);
+    if text == "" {
+        return result.err(ParseError::Empty());
+    }
+    let negative = text[0] == "-";
+    let signed = negative || text[0] == "+";
+    if signed && len(text) == 1 {
+        return result.err(ParseError::Invalid(position: 1));
+    }
+    // Accumulating below zero also represents the minimum signed Int.
+    var limit = -9223372036854775807;
+    if negative {
+        limit = limit - 1;
+    }
+    let cutoff = limit / 10;
+    let last_digit = -(limit % 10);
+    var value = 0;
+    var position = 0;
+    for character in text {
+        if signed && position == 0 {
+            position = 1;
+            continue;
+        }
+        var digit = 0;
+        for candidate in "0123456789" {
+            if character == candidate {
+                break;
+            }
+            digit = digit + 1;
+        }
+        if digit == 10 {
+            return result.err(ParseError::Invalid(position: position));
+        }
+        if value < cutoff || (value == cutoff && digit > last_digit) {
+            return result.err(ParseError::Overflow());
+        }
+        value = value * 10 - digit;
+        position = position + 1;
+    }
+    if negative {
+        return result.ok(value);
+    }
+    return result.ok(-value);
+}

@@ -44,7 +44,8 @@
               "std:io",
               "std:result",
               "std:fs",
-              "std:list"
+              "std:list",
+              "std:number"
             ]
           }
         ]
@@ -106,7 +107,8 @@
               "std:io",
               "std:result",
               "std:fs",
-              "std:list"
+              "std:list",
+              "std:number"
             ]
           }
         ]

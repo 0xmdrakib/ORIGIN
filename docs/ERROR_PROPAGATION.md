@@ -28,7 +28,7 @@ Postfix `expression?` evaluates its operand exactly once. Ok produces its payloa
 
 An ordinary call returning Err remains a value; propagation requires `?` or an explicit return/match. A bare standard Result expression statement is rejected (E0254). Bind, return, match, propagate, consume it in another function, or call `result.discard(...)` to acknowledge intentional disposal. This check is **not** a general must-handle or affine-use proof: unused bindings, aggregates, generic consumers and legacy user/IO enums have no global consumption obligation. `discard` does not catch traps.
 
-Primitive failures remain terminating diagnostics. In the example above, invalid nonempty input can trap in `parse_int`; `?` does not catch it. For recoverable parsing use the ORIGIN-written checked parser in `examples/propagation/numbers.origin`. Arithmetic/assert/bounds/fuel/value/IO-host diagnostics are not automatically converted into Err.
+Primitive failures remain terminating diagnostics. In the example above, invalid nonempty input can trap in `parse_int`; `?` does not catch it. For recoverable parsing, import `std:number` and call [`parse_decimal`](COLLECTIONS.md#recoverable-decimal-input). Arithmetic/assert/bounds/fuel/value/IO-host diagnostics are not automatically converted into Err.
 
 ## Static checking and bounds
 

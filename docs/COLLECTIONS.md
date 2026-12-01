@@ -48,6 +48,18 @@ These names are reserved by semantic lookup, like `print`: functions, parameters
 
 `slice` invalid ordering/end bounds use E0311; negative indices E0310; empty split delimiter E0314; invalid/overflowing decimal E0315. No IO, host environment, network or filesystem authority is introduced. Production user error propagation/recovery and Unicode-version policy remain undecided.
 
+## Recoverable decimal input
+
+Import `"std:number"` to parse user input with `parse_decimal(text)`. It returns `std:result.Result<Int, ParseError>`. It trims surrounding Unicode whitespace, accepts an optional ASCII sign followed by ASCII digits, and checks the full signed 64-bit range.
+
+| Error | Meaning |
+| --- | --- |
+| `Empty` | The trimmed input is empty. |
+| `Invalid { position }` | A digit was expected. Positions start at zero in the trimmed text and count Unicode scalars. A sign alone reports position 1. |
+| `Overflow` | The next digit would exceed the signed integer range. |
+
+Parsing returns the first error encountered from left to right. Callers can match the result to continue processing, or use `?` in a function returning the same error type. The [latency report](../examples/latency-report/report.origin) shows how to handle a malformed row.
+
 ## Development execution limits
 
 Keep the existing source, graph, syntax depth, 10,000-step, combined evaluation depth 96, Text 1 MiB and output 1 MiB limits. Add type nesting 32, 65,536 elements per list and 4 MiB logical weight per list, including all nested values. Logical weight is 32 units per scalar/list node plus UTF-8 Text payload bytes, recursively; it is an implementation cost estimate, not an exact allocator-byte metric.
