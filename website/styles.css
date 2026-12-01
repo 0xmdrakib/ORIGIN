@@ -85,7 +85,7 @@ code { font-family: var(--mono); overflow-wrap: anywhere; }
 }
 .release-divider { width: 1px; height: 12px; background: #657362; margin-inline: 3px; }
 h1 {
-  font-size: clamp(4.2rem, 8.6vw, 9rem); font-weight: 590; line-height: .89;
+  font-size: clamp(3.85rem, 8.6vw, 8rem); font-weight: 590; line-height: .89;
   letter-spacing: -.073em;
 }
 h1 em { display: block; margin-top: .1em; color: var(--accent); font: italic 400 1.08em/.79 var(--serif); letter-spacing: -.072em; }
@@ -265,7 +265,7 @@ h3 { font-size: 1.12rem; line-height: 1.25; letter-spacing: -.024em; }
   min-height: 109px; padding-block: 21px;
 }
 .footer-inner > a:last-child { justify-self: end; gap: 7px; }
-.copyright { color: var(--mist); text-align: center; font-size: .875rem; line-height: 1.6; }
+.copyright { color: var(--mist); text-align: center; text-wrap: balance; font-size: .875rem; line-height: 1.6; }
 .toast {
   position: fixed; z-index: 3; right: 16px; bottom: 16px; max-width: calc(100vw - 32px);
   padding: 10px 14px; border: 1px solid #9faf98; border-radius: 6px; background: #1f2b21;

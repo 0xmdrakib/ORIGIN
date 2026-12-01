@@ -40,6 +40,12 @@ async function checkViewport(browser, [name, width, height]) {
   assert.equal(response.status(), 200);
   assert.equal(await page.title(), 'ORIGIN — Code with intent');
   assert.equal(await page.locator('h1').count(), 1);
+  const headlineLines = await page.locator('#hero-title').evaluate((heading) => {
+    const firstLine = document.createRange();
+    firstLine.selectNodeContents(heading.firstChild);
+    return [...firstLine.getClientRects()].filter((line) => line.width > 0).length;
+  });
+  assert.equal(headlineLines, 1, 'The opening phrase should stay together above the emphasis');
   await page.locator('.vector-map').scrollIntoViewIfNeeded();
   await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
   const footer = page.locator('.copyright');
