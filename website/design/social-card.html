@@ -2,36 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
-  <title>ORIGIN link preview artwork</title>
+  <title>ORIGIN social card</title>
   <style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}
-    body{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#f3f7ff;background:#070b13}
-    .card{position:relative;isolation:isolate;display:flex;align-items:center;width:100%;height:100%;padding:6.1%;overflow:hidden;background:radial-gradient(ellipse at 77% 50%,#101c34 0%,#070b13 62%)}
-    .border{position:absolute;inset:24px;border:1px solid #354669;border-radius:13px;pointer-events:none}
-    .orbit,.grid{position:absolute;right:-.8%;top:50%;width:62%;aspect-ratio:1;object-fit:contain;transform:translateY(-50%);z-index:-1}
-    .orbit{mask-image:radial-gradient(ellipse at 53% 49%,#000 41%,#000b 60%,transparent 76%)}
-    .grid{right:2%;width:57%;opacity:.63}
-    .copy{width:55%;padding-bottom:20px}
-    .mark{display:inline-block;width:33px;height:33px;background:#c5d8ff;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 61%,50% 100%,38% 61%,0 50%,38% 38%)}
-    h1{font-size:98px;line-height:.9;font-weight:730;letter-spacing:-.082em;margin:17px 0 18px}
-    p{margin:0}.tagline{font-size:36px;line-height:1.16;letter-spacing:-.047em;color:#bacbf0;max-width:470px}
-    .label{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:9px 11px;border:1px solid #435781;border-radius:30px;font:17px/1.15 Consolas,monospace;color:#c8d8f7}
-    .dot{width:7px;height:7px;border-radius:50%;background:#adcbff}.domain{position:absolute;bottom:8%;left:6.1%;color:#a4b8de;font:17px/1.2 Consolas,monospace}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; width: 1200px; height: 630px; color: #f5f5e9;
+      background: radial-gradient(ellipse at 76% 40%, #28372b 0, #1d271e 42%, #161a16 72%);
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    }
+    main { position: relative; width: 100%; height: 100%; overflow: clip; }
+    .frame { position: absolute; inset: 42px 57px; border-block: 1px solid #62725a; }
+    .ribbon { position: absolute; top: 14px; right: 19px; width: 674px; height: auto; }
+    .brand {
+      position: absolute; top: 53px; left: 62px; display: flex; align-items: center; gap: 9px;
+      font-size: 23px; font-weight: 700; letter-spacing: .18em;
+    }
+    .brand img { width: 44px; }
+    .copy { position: absolute; top: 164px; left: 64px; }
+    h1 { margin: 0; font-size: 112px; font-weight: 620; line-height: .81; letter-spacing: -.073em; }
+    em {
+      display: block; margin-top: 12px; color: #dcf5a5; letter-spacing: -.072em;
+      font: italic 400 123px/.84 Georgia, "Times New Roman", serif;
+    }
+    p { margin: 28px 0 0; color: #c3cfc1; font-size: 25px; letter-spacing: -.025em; }
+    footer {
+      position: absolute; left: 65px; right: 65px; bottom: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: #d8e4d5; font: 500 16px/1 "Cascadia Mono", Consolas, monospace; letter-spacing: .055em;
+    }
+    footer span:first-child { display: flex; align-items: center; gap: 9px; }
+    footer i { width: 7px; height: 7px; border-radius: 50%; background: #dcf5a5; box-shadow: 0 0 0 4px #dcf5a521; }
+    footer span:last-child { color: #dcf5a5; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="orbit" alt="" src="../assets/orbit.webp">
-    <img class="grid" alt="" src="../assets/orbit-grid.svg">
-    <div class="border"></div>
+  <main>
+    <div class="frame" aria-hidden="true"></div>
+    <img class="ribbon" src="../assets/origin-ribbon.svg" width="780" height="680" alt="">
+    <div class="brand"><img src="../assets/origin-icon.svg" width="44" height="44" alt="">ORIGIN</div>
     <div class="copy">
-      <span class="mark" aria-hidden="true"></span>
-      <h1>ORIGIN</h1>
-      <p class="tagline">A language you can<br>reason about.</p>
-      <p class="label"><span class="dot"></span> Experimental <span aria-hidden="true">·</span> .origin</p>
+      <h1>Code with <em>intent.</em></h1>
+      <p>An experimental programming language.</p>
     </div>
-    <p class="domain">origin.rakibhq.xyz</p>
+    <footer><span><i aria-hidden="true"></i> origin.rakibhq.xyz</span><span>.origin</span></footer>
   </main>
 </body>
 </html>

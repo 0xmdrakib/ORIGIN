@@ -4,7 +4,7 @@ ORIGIN is an experimental, general-purpose programming language designed for hum
 
 **Source extension:** `.origin` · **Status:** Experimental
 
-[Website and quickstart](https://origin.rakibhq.xyz/) · [Website source](website/index.html)
+[Website and quickstart](https://origin.rakibhq.xyz/)
 
 ---
 

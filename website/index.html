@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b13">
+  <meta name="theme-color" content="#161a16">
   <meta name="description" content="ORIGIN is an experimental typed programming language for people and AI tools. Learn how to run, test, inspect, and safely refactor a local project.">
-  <title>ORIGIN — A language you can reason about</title>
+  <title>ORIGIN — Code with intent</title>
   <link rel="canonical" href="https://origin.rakibhq.xyz/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ORIGIN">
-  <meta property="og:title" content="ORIGIN — A language you can reason about">
+  <meta property="og:title" content="ORIGIN — Code with intent">
   <meta property="og:description" content="An experimental typed language for people and AI tools, with readable code and compiler-checked edits.">
   <meta property="og:url" content="https://origin.rakibhq.xyz/">
-  <meta property="og:image" content="https://origin.rakibhq.xyz/assets/social-card.jpg">
+  <meta property="og:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ORIGIN, an experimental programming language, with an ice-blue orbital sculpture.">
+  <meta property="og:image:alt" content="ORIGIN. Code with intent. An experimental programming language, illustrated with a green three-lobed ribbon.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ORIGIN — A language you can reason about">
+  <meta name="twitter:title" content="ORIGIN — Code with intent">
   <meta name="twitter:description" content="An experimental typed language for people and AI tools, with readable code and compiler-checked edits.">
-  <meta name="twitter:image" content="https://origin.rakibhq.xyz/assets/social-card.jpg">
-  <meta name="twitter:image:alt" content="ORIGIN, an experimental programming language, with an ice-blue orbital sculpture.">
+  <meta name="twitter:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=2">
+  <meta name="twitter:image:alt" content="ORIGIN. Code with intent. An experimental programming language, illustrated with a green three-lobed ribbon.">
   <link rel="icon" href="assets/origin-icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/origin-icon.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="styles.css">
@@ -31,13 +31,16 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="ORIGIN home"><span class="brand-mark" aria-hidden="true"></span>ORIGIN</a>
+      <a class="brand" href="#top" aria-label="ORIGIN home"><img src="assets/origin-icon.svg" width="36" height="36" alt="">ORIGIN</a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#language">Language</a>
         <a href="#workflow">Checked edits</a>
         <a href="#quickstart">Quickstart</a>
       </nav>
-      <a class="source-link" href="https://github.com/0xmdrakib/ORIGIN">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="source-link" href="https://github.com/0xmdrakib/ORIGIN">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-2-15-4 18"/></svg>
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
         <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
       </button>
@@ -49,26 +52,21 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="release"><span class="release-dot" aria-hidden="true"></span><span>Experimental</span><span class="release-divider" aria-hidden="true"></span><span>v0.32</span></p>
-          <h1 id="hero-title">A language you<br class="hero-break"> can reason about.</h1>
-          <p class="hero-summary">ORIGIN is a typed programming language for people and AI tools. Write readable programs, inspect what the compiler understands, and review edits before they touch disk.</p>
+          <h1 id="hero-title">Code with <em>intent.</em></h1>
+          <p class="hero-summary">An experimental typed language for people and AI tools. Write readable programs, inspect what the compiler sees, and review edits before applying them.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#quickstart">Get started <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#quickstart">Get started <span aria-hidden="true">→</span></a>
             <a class="button button-outline" href="#language">See the language <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 650px)" srcset="assets/orbit-small.webp">
-            <img src="assets/orbit.webp" alt="" width="1200" height="1200" fetchpriority="high">
-          </picture>
-          <img class="orbit-grid" src="assets/orbit-grid.svg" alt="" width="600" height="600">
-          <span class="visual-coordinates"><i></i><i></i><i></i><i></i></span>
+          <img src="assets/origin-ribbon.svg" alt="" width="780" height="680" fetchpriority="high">
         </div>
       </div>
       <div class="shell hero-facts" aria-label="Language at a glance">
-        <div><span>Source files</span> <code>.origin</code></div>
-        <div><span>Run locally</span> AST interpreter <i aria-hidden="true"></i> Typed IR VM</div>
-        <div><span>Experimental targets</span> Native <i aria-hidden="true"></i> WebAssembly</div>
+        <div><span>Source files</span><p><code>.origin</code></p></div>
+        <div><span>Run locally</span><p>AST interpreter <i aria-hidden="true">/</i> Typed IR VM</p></div>
+        <div><span>Experimental targets</span><p>Native <i aria-hidden="true">/</i> WebAssembly</p></div>
       </div>
     </section>
 
@@ -76,7 +74,7 @@
       <div class="shell language-grid">
         <div class="section-copy">
           <p class="eyebrow"><span></span> THE LANGUAGE</p>
-          <h2 id="language-title">Clear code.<br>Visible intent.</h2>
+          <h2 id="language-title">Meaning in the source.</h2>
           <p>Start with a small script. Use typed functions, records and explicit imports as your code grows. The compiler can show the types, references and module relationships it resolved.</p>
           <a class="text-link" href="https://github.com/0xmdrakib/ORIGIN/blob/main/docs/LANGUAGE_SPEC.md">Language specification <span aria-hidden="true">↗</span></a>
         </div>
@@ -124,17 +122,17 @@
 
       <div class="shell principles" aria-label="Language features">
         <article>
-          <span class="feature-icon icon-brackets" aria-hidden="true"><i></i></span>
+          <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="m15 13-7 7 7 7m10-14 7 7-7 7m-3-16-4 18"/></svg>
           <h3>Types you can read</h3>
           <p>Functions, records, enums and pattern matching make intent visible in the source.</p>
         </article>
         <article>
-          <span class="feature-icon icon-permission" aria-hidden="true"><i></i></span>
+          <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c4 3 7 4 11 5v6c0 7-5 11-11 14-6-3-11-7-11-14v-6c4-1 7-2 11-5Z"/><path d="m15 20 3 3 7-7"/></svg>
           <h3>Explicit file access</h3>
           <p>Programs start without file access. Pass a read or create grant when they need it.</p>
         </article>
         <article>
-          <span class="feature-icon icon-graph" aria-hidden="true"><i></i></span>
+          <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 24v-3h16v3m-8-3v-7"/><rect x="16" y="7" width="8" height="7" rx="1.5"/><rect x="8" y="24" width="8" height="7" rx="1.5"/><rect x="24" y="24" width="8" height="7" rx="1.5"/></svg>
           <h3>Structured tooling</h3>
           <p>Use the formatter and language server, or inspect the checked project graph as JSON.</p>
         </article>
@@ -145,13 +143,13 @@
       <div class="shell workflow-grid">
         <div class="section-copy">
           <p class="eyebrow"><span></span> CHECKED REFACTORING</p>
-          <h2 id="workflow-title">Change the<br>right symbol.</h2>
+          <h2 id="workflow-title">Change the right symbol.</h2>
           <p>Pick a source location and ORIGIN prepares a rename plan from the compiler’s resolved references. People and agents can review the same plan before applying it.</p>
-          <ul class="workflow-steps">
+          <ol class="workflow-steps">
             <li><span class="step-dot" aria-hidden="true"></span><b>Plan</b><span>Resolve the selected declaration and its references.</span></li>
             <li><span class="step-dot" aria-hidden="true"></span><b>Review</b><span>Compare the captured source and proposed edits in JSON.</span></li>
             <li><span class="step-dot" aria-hidden="true"></span><b>Apply</b><span>Recheck the plan against disk. A stale snapshot stops the edit.</span></li>
-          </ul>
+          </ol>
           <a class="text-link" href="#rename-commands">Try the rename commands <span aria-hidden="true">↓</span></a>
         </div>
 
@@ -173,7 +171,7 @@
       <div class="shell">
         <div class="section-copy quickstart-heading">
           <p class="eyebrow"><span></span> QUICKSTART</p>
-          <h2 id="quickstart-title">Your first ORIGIN project.</h2>
+          <h2 id="quickstart-title">Run your first project.</h2>
           <p><a href="https://github.com/0xmdrakib/ORIGIN">Get the source</a>, then install <a href="https://rustup.rs/">Rustup</a> and a platform linker. Run the first block at the repository root.</p>
         </div>
 
@@ -234,8 +232,8 @@ origin test</code></pre>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="brand" href="#top" aria-label="ORIGIN, back to top"><span class="brand-mark" aria-hidden="true"></span>ORIGIN</a>
-      <p>Experimental programming language</p>
+      <a class="brand" href="#top" aria-label="ORIGIN, back to top"><img src="assets/origin-icon.svg" width="36" height="36" alt="">ORIGIN</a>
+      <p class="copyright">© 2026 Md. Rakib • made with love and passion.</p>
       <a href="https://github.com/0xmdrakib/ORIGIN/blob/main/LICENSE">MIT License <span aria-hidden="true">↗</span></a>
     </div>
   </footer>

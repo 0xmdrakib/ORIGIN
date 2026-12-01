@@ -10,13 +10,15 @@ const dimensions = [
   ['narrow', 320, 720],
   ['phone', 390, 844],
   ['tablet', 768, 1024],
+  ['compact-desktop', 1024, 768],
   ['desktop', 1440, 1000],
+  ['wide', 1920, 1080],
 ];
 
 async function checkLayout(page) {
   const overflow = await page.evaluate(() => {
     const visible = (element) => element.getClientRects().length > 0;
-    return [...document.querySelectorAll('html, h1, h2, pre, .site-nav, .hero-actions')]
+    return [...document.querySelectorAll('html, h1, h2, pre, .site-nav, .hero-actions, .hero-facts, .copyright')]
       .filter(visible)
       .filter((element) => element.scrollWidth > element.clientWidth + 1)
       .map((element) => `${element.localName}.${element.className}: ${element.scrollWidth}/${element.clientWidth}`);
@@ -36,18 +38,25 @@ async function checkViewport(browser, [name, width, height]) {
   });
   const response = await page.goto(base.href, { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200);
-  assert.match(await page.title(), /^ORIGIN/);
+  assert.equal(await page.title(), 'ORIGIN — Code with intent');
   assert.equal(await page.locator('h1').count(), 1);
   await page.locator('.vector-map').scrollIntoViewIfNeeded();
   await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
+  const footer = page.locator('.copyright');
+  assert.equal(await footer.textContent(), '© 2026 Md. Rakib • made with love and passion.');
+  const [viewport, copyrightBounds] = [page.viewportSize(), await footer.boundingBox()];
+  assert.ok(Math.abs(copyrightBounds.x + copyrightBounds.width / 2 - viewport.width / 2) < 1);
+  assert.equal(await footer.evaluate((node) => getComputedStyle(node).textAlign), 'center');
   await page.evaluate(() => window.scrollTo(0, 0));
   await checkLayout(page);
   await page.screenshot({ path: path.join(screenshots, `${name}.png`), fullPage: true });
   await page.screenshot({ path: path.join(screenshots, `${name}-top.png`) });
 
+  const menu = page.locator('.menu-toggle');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
   if (width <= 700) {
-    const menu = page.getByRole('button', { name: 'Menu' });
-    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    assert.equal(await menu.isVisible(), true);
+    assert.equal(await nav.isVisible(), false);
     await menu.tap();
     assert.equal(await menu.getAttribute('aria-expanded'), 'true');
     await checkLayout(page);
@@ -58,6 +67,11 @@ async function checkViewport(browser, [name, width, height]) {
     await nav.getByRole('link', { name: 'Language' }).tap();
     assert.equal(new URL(page.url()).hash, '#language');
     assert.equal(await nav.isVisible(), false);
+  } else {
+    assert.equal(await menu.isVisible(), false);
+    assert.equal(await nav.isVisible(), true);
+    await nav.getByRole('link', { name: 'Checked edits' }).click();
+    assert.equal(new URL(page.url()).hash, '#workflow');
   }
 
   const records = page.getByRole('tab', { name: 'Records' });
@@ -77,12 +91,62 @@ async function checkViewport(browser, [name, width, height]) {
 
   await page.getByRole('link', { name: 'Try the rename commands' }).click();
   assert.equal(await page.locator('#rename-commands').evaluate((detail) => detail.open), true);
+  for (const [label, id] of [
+    ['Copy install commands', '#install-command'],
+    ['Copy project commands', '#init-command'],
+    ['Copy check, run and test commands', '#run-command'],
+    ['Copy rename planning command', '#plan-command'],
+    ['Copy reviewed apply commands', '#apply-command'],
+  ]) {
+    const button = page.getByRole('button', { name: label });
+    if (touch) await button.tap();
+    else await button.click();
+    const expected = await page.locator(id).textContent();
+    await page.waitForFunction(async (text) => (await navigator.clipboard.readText()).replace(/\r\n/g, '\n') === text, expected);
+  }
+  const renameToggle = page.getByText('Try the two-file rename', { exact: true });
+  if (touch) await renameToggle.tap();
+  else await renameToggle.click();
+  assert.equal(await page.locator('#rename-commands').evaluate((detail) => detail.open), false);
   await checkLayout(page);
   assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute('content'), '1200');
   assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute('content'), '630');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log(`${name}: ${width}×${height} layout, assets, navigation, tabs, clipboard and rename guide passed`);
+  console.log(`${name}: ${width}×${height} layout, centered footer, navigation, tabs, clipboard and rename guide passed`);
+}
+
+async function checkBrand(browser) {
+  const page = await browser.newPage();
+  await page.goto(base.href);
+  const logo = await page.locator('.site-header .brand img').getAttribute('src');
+  assert.equal(await page.locator('.site-footer .brand img').getAttribute('src'), logo);
+  assert.equal(await page.locator('link[rel=icon][type="image/svg+xml"]').getAttribute('href'), logo);
+  const rasterIcon = await page.locator('link[rel=icon][type="image/png"]').getAttribute('href');
+  const icon = await page.evaluate(async (src) => {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    const alpha = (x, y) => ctx.getImageData(x, y, 1, 1).data[3];
+    return [image.width, image.height, alpha(0, 0), alpha(63, 0), alpha(0, 63), alpha(63, 63)];
+  }, rasterIcon);
+  assert.deepEqual(icon, [64, 64, 0, 0, 0, 0]);
+  const socialURL = await page.locator('meta[property="og:image"]').getAttribute('content');
+  assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), socialURL);
+  const card = await page.evaluate(async (src) => {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    return [image.width, image.height];
+  }, new URL('assets/social-card.jpg', base).href);
+  assert.deepEqual(card, [1200, 630]);
+  await page.close();
+  console.log('Shared SVG mark, transparent raster favicon and 1200×630 card passed');
 }
 
 async function main() {
@@ -99,6 +163,7 @@ async function main() {
       console.log('Rendered 1200×630 social card');
     }
     for (const size of dimensions) await checkViewport(browser, size);
+    await checkBrand(browser);
     const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const page = await noScript.newPage();
     await page.goto(base.href);
