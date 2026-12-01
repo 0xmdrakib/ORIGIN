@@ -1,0 +1,129 @@
+"use strict";
+
+const navigation = document.querySelector(".site-nav");
+const menu = document.querySelector(".menu-toggle");
+document.documentElement.classList.add("js");
+menu.hidden = false;
+
+function setMenu(open, restoreFocus = false) {
+  navigation.toggleAttribute("data-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  if (restoreFocus) menu.focus();
+}
+
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navigation.hasAttribute("data-open")) setMenu(false, true);
+});
+matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
+
+const examples = document.querySelector("[data-examples]");
+const tablist = examples.querySelector("[data-tabs]");
+const tabs = [...tablist.querySelectorAll("button")];
+const exampleCopy = examples.querySelector("[data-copy]");
+
+function activateTab(active, focus = false) {
+  for (const tab of tabs) {
+    const selected = tab === active;
+    const panel = document.getElementById(tab.dataset.panel);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panel.hidden = !selected;
+    if (selected) exampleCopy.dataset.copy = panel.querySelector("pre code").id;
+  }
+  if (focus) active.focus();
+}
+
+tablist.setAttribute("role", "tablist");
+for (const tab of tabs) {
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", tab.dataset.panel);
+  const panel = document.getElementById(tab.dataset.panel);
+  panel.setAttribute("role", "tabpanel");
+  panel.tabIndex = 0;
+  tab.addEventListener("click", () => activateTab(tab));
+}
+tablist.addEventListener("keydown", (event) => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const targets = {
+    ArrowRight: (index + 1) % tabs.length,
+    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  };
+  if (!Object.hasOwn(targets, event.key)) return;
+  event.preventDefault();
+  activateTab(tabs[targets[event.key]], true);
+});
+activateTab(tabs[0]);
+
+const toast = document.querySelector(".toast");
+const copyTimers = new WeakMap();
+let toastTimer;
+
+function announce(message) {
+  clearTimeout(toastTimer);
+  toast.hidden = false;
+  toast.textContent = message;
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Local files and restricted browsers can require a selection-based copy.
+    }
+  }
+  const originalFocus = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.readOnly = true;
+  field.style.cssText = "position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0";
+  document.body.appendChild(field);
+  field.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    originalFocus?.focus({ preventScroll: true });
+  }
+}
+
+for (const button of document.querySelectorAll("[data-copy]")) {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    const source = document.getElementById(button.dataset.copy);
+    if (await copyText(source.textContent)) {
+      button.setAttribute("data-copied", "");
+      clearTimeout(copyTimers.get(button));
+      copyTimers.set(button, setTimeout(() => button.removeAttribute("data-copied"), 1800));
+      announce("Copied to clipboard.");
+    } else {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      announce("Text selected. Use your browser’s copy command.");
+    }
+  });
+}
+
+const renameGuide = document.getElementById("rename-commands");
+function revealRenameGuide() {
+  if (location.hash === "#rename-commands") renameGuide.open = true;
+}
+for (const link of document.querySelectorAll('a[href="#rename-commands"]')) {
+  link.addEventListener("click", () => { renameGuide.open = true; });
+}
+window.addEventListener("hashchange", revealRenameGuide);
+revealRenameGuide();

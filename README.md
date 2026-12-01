@@ -4,6 +4,8 @@ ORIGIN is an experimental, general-purpose programming language designed for hum
 
 **Source extension:** `.origin` · **Status:** Experimental
 
+[Website and quickstart](https://origin.rakibhq.xyz/) · [Website source](website/index.html)
+
 ---
 
 ## Overview
@@ -75,4 +77,4 @@ The example calculates prices in integer cents. [Try a checked cross-file rename
 
 ## License
 
-This project is proprietary and confidential. See the [ORIGIN Proprietary License](LICENSE).
+ORIGIN is available under the [MIT License](LICENSE).
