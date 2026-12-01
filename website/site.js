@@ -34,10 +34,10 @@ const dialButton = dial.querySelector("button");
 const dialPosition = document.querySelector(".dial-position");
 let activeIndex = 0;
 
-function activateTab(active, focus = false) {
+function activateTab(active, { focus = false, announce = false } = {}) {
   activeIndex = tabs.indexOf(active);
   dial.dataset.position = String(activeIndex);
-  dialPosition.textContent = active.textContent;
+  if (announce) dialPosition.textContent = active.textContent;
   for (const tab of tabs) {
     const selected = tab === active;
     const panel = document.getElementById(tab.dataset.panel);
@@ -50,6 +50,7 @@ function activateTab(active, focus = false) {
 }
 
 tablist.setAttribute("role", "tablist");
+tablist.setAttribute("aria-orientation", "vertical");
 for (const tab of tabs) {
   tab.setAttribute("role", "tab");
   tab.setAttribute("aria-controls", tab.dataset.panel);
@@ -62,18 +63,18 @@ tablist.addEventListener("keydown", (event) => {
   const index = tabs.indexOf(event.target);
   if (index < 0) return;
   const targets = {
-    ArrowRight: (index + 1) % tabs.length,
-    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+    ArrowDown: (index + 1) % tabs.length,
+    ArrowUp: (index + tabs.length - 1) % tabs.length,
     Home: 0,
     End: tabs.length - 1,
   };
   if (!Object.hasOwn(targets, event.key)) return;
   event.preventDefault();
-  activateTab(tabs[targets[event.key]], true);
+  activateTab(tabs[targets[event.key]], { focus: true });
 });
 activateTab(tabs[0]);
 dialButton.hidden = false;
-dialButton.addEventListener("click", () => activateTab(tabs[(activeIndex + 1) % tabs.length]));
+dialButton.addEventListener("click", () => activateTab(tabs[(activeIndex + 1) % tabs.length], { announce: true }));
 
 const toast = document.querySelector(".toast");
 const copyTimers = new WeakMap();

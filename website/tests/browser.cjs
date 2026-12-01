@@ -87,6 +87,8 @@ async function checkViewport(browser, [name, width, height]) {
 
   await page.getByRole('link', { name: 'See the code' }).click();
   assert.equal(new URL(page.url()).hash, '#examples');
+  const examples = page.getByRole('tablist', { name: 'ORIGIN code examples' });
+  assert.equal(await examples.getAttribute('aria-orientation'), 'vertical');
   const nextExample = page.getByRole('button', { name: 'Next code example' });
   const dial = page.locator('[data-dial]');
   const position = page.locator('.dial-position');
@@ -109,8 +111,12 @@ async function checkViewport(browser, [name, width, height]) {
   else await records.click();
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '250');
   await records.focus();
-  await page.keyboard.press('ArrowRight');
-  assert.equal(await position.textContent(), 'Modules');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await dial.getAttribute('data-position'), '2');
+  assert.equal(await page.getByRole('tab', { name: 'Modules' }).getAttribute('aria-selected'), 'true');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await page.getByRole('tab', { name: 'Records' }).getAttribute('aria-selected'), 'true');
+  await page.keyboard.press('End');
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '1000');
   const copy = page.getByRole('button', { name: 'Copy selected code' });
   if (touch) await copy.tap();
@@ -169,6 +175,9 @@ async function checkBrand(browser) {
   assert.deepEqual(icon, [64, 64, 0, 0, 0, 0]);
   const socialURL = await page.locator('meta[property="og:image"]').getAttribute('content');
   assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), socialURL);
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+  assert.equal(new URL(socialURL).origin, new URL(canonical).origin);
+  assert.equal(new URL(socialURL).pathname, '/assets/social-card.jpg');
   const card = await page.evaluate(async (src) => {
     const image = new Image();
     image.src = src;
@@ -184,7 +193,8 @@ async function main() {
   await fs.mkdir(screenshots, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.ORIGIN_CHROMIUM_PATH || undefined });
   try {
-    if (process.argv.includes('--render-card')) {
+    const renderCardOnly = process.argv.includes('--render-card-only');
+    if (renderCardOnly || process.argv.includes('--render-card')) {
       const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
       const response = await card.goto(new URL('design/social-card.html', base).href, { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200);
@@ -193,6 +203,7 @@ async function main() {
       await card.close();
       console.log('Rendered 1200×630 social card');
     }
+    if (renderCardOnly) return;
     for (const size of dimensions) await checkViewport(browser, size);
     await checkBrand(browser);
     const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });

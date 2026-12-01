@@ -1,6 +1,8 @@
 # Build outputs and local verification evidence
 /target/
 /artifacts/
+/website/dist/
+/website/.vercel/
 
 # Runtime edit journals
 **/.origin-edit.lock

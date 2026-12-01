@@ -12,7 +12,7 @@
   <meta property="og:title" content="ORIGIN · Clarity, by design">
   <meta property="og:description" content="An experimental typed language for people and AI tools, with readable code and compiler-checked edits.">
   <meta property="og:url" content="https://origin.rakibhq.xyz/">
-  <meta property="og:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=4">
+  <meta property="og:image" content="https://origin.rakibhq.xyz/assets/social-card.jpg?v=5">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,13 +20,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ORIGIN · Clarity, by design">
   <meta name="twitter:description" content="An experimental typed language for people and AI tools, with readable code and compiler-checked edits.">
-  <meta name="twitter:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=4">
+  <meta name="twitter:image" content="https://origin.rakibhq.xyz/assets/social-card.jpg?v=5">
   <meta name="twitter:image:alt" content="ORIGIN. Clarity, by design. A cream syntax dial with a coral indicator.">
   <link rel="icon" href="assets/origin-icon.svg?v=4" type="image/svg+xml">
   <link rel="icon" href="assets/origin-icon.png?v=4" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="site.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,11 +59,16 @@
             <a class="button button-outline" href="#examples">See the code <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="hero-stage">
+        <div class="hero-stage" id="examples" tabindex="-1" aria-label="Try the syntax" data-examples>
           <div class="dial-station">
             <div class="dial-caption">
               <span class="dial-caption-label">Syntax explorer</span>
-              <span class="dial-position" aria-live="polite">Function</span>
+              <div class="example-tabs" aria-label="ORIGIN code examples" data-tabs>
+                <button type="button" id="tab-hello" data-panel="example-hello">Function</button>
+                <button type="button" id="tab-records" data-panel="example-records">Records</button>
+                <button type="button" id="tab-modules" data-panel="example-modules">Modules</button>
+              </div>
+              <span class="visually-hidden dial-position" aria-live="polite"></span>
             </div>
             <div class="dial" data-dial data-position="0">
               <span class="dial-ring" aria-hidden="true"></span>
@@ -74,13 +79,8 @@
               </button>
             </div>
           </div>
-          <div class="code-window" id="examples" tabindex="-1" aria-label="Try the syntax" data-examples>
+          <div class="code-window">
             <div class="code-toolbar">
-              <div class="example-tabs" aria-label="ORIGIN code examples" data-tabs>
-                <button type="button" id="tab-hello" data-panel="example-hello">Function</button>
-                <button type="button" id="tab-records" data-panel="example-records">Records</button>
-                <button type="button" id="tab-modules" data-panel="example-modules">Modules</button>
-              </div>
               <button class="copy copy-icon" type="button" data-copy="code-hello" aria-label="Copy selected code" title="Copy selected code" hidden><span aria-hidden="true"></span></button>
             </div>
             <div id="example-hello" class="example-panel" aria-labelledby="tab-hello">
