@@ -3,43 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#161a16">
+  <meta name="theme-color" content="#f8f7fc">
   <meta name="description" content="ORIGIN is an experimental typed programming language for people and AI tools. Learn how to run, test, inspect, and safely refactor a local project.">
-  <title>ORIGIN — Code with intent</title>
+  <title>ORIGIN — Clarity is a feature</title>
   <link rel="canonical" href="https://origin.rakibhq.xyz/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ORIGIN">
-  <meta property="og:title" content="ORIGIN — Code with intent">
+  <meta property="og:title" content="ORIGIN — Clarity is a feature">
   <meta property="og:description" content="An experimental typed language for people and AI tools, with readable code and compiler-checked edits.">
   <meta property="og:url" content="https://origin.rakibhq.xyz/">
-  <meta property="og:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=2">
+  <meta property="og:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ORIGIN. Code with intent. An experimental programming language, illustrated with a green three-lobed ribbon.">
+  <meta property="og:image:alt" content="ORIGIN. Clarity is a feature. An experimental programming language for people and AI tools.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ORIGIN — Code with intent">
+  <meta name="twitter:title" content="ORIGIN — Clarity is a feature">
   <meta name="twitter:description" content="An experimental typed language for people and AI tools, with readable code and compiler-checked edits.">
-  <meta name="twitter:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=2">
-  <meta name="twitter:image:alt" content="ORIGIN. Code with intent. An experimental programming language, illustrated with a green three-lobed ribbon.">
-  <link rel="icon" href="assets/origin-icon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/origin-icon.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="twitter:image" content="https://0xmdrakib.github.io/ORIGIN/assets/social-card.jpg?v=3">
+  <meta name="twitter:image:alt" content="ORIGIN. Clarity is a feature. An experimental programming language for people and AI tools.">
+  <link rel="icon" href="assets/origin-icon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="assets/origin-icon.png?v=3" type="image/png" sizes="64x64">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=3">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="ORIGIN home"><img src="assets/origin-icon.svg" width="36" height="36" alt="">ORIGIN</a>
+      <a class="brand" href="#top" aria-label="ORIGIN home"><img src="assets/origin-icon.svg?v=3" width="37" height="37" alt="">ORIGIN</a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#language">Language</a>
         <a href="#workflow">Checked edits</a>
         <a href="#quickstart">Quickstart</a>
       </nav>
       <a class="source-link" href="https://github.com/0xmdrakib/ORIGIN">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-2-15-4 18"/></svg>
-        GitHub <span aria-hidden="true">↗</span>
+        GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
       </a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
         <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
@@ -52,15 +52,62 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="release"><span class="release-dot" aria-hidden="true"></span><span>Experimental</span><span class="release-divider" aria-hidden="true"></span><span>v0.32</span></p>
-          <h1 id="hero-title">Code with <em>intent.</em></h1>
-          <p class="hero-summary">An experimental typed language for people and AI tools. Write readable programs, inspect what the compiler sees, and review edits before applying them.</p>
+          <h1 id="hero-title"><span>Clarity is</span> <em>a feature.</em></h1>
+          <p class="hero-summary">ORIGIN is an experimental programming language for people and AI tools. Write typed code, inspect what the compiler sees, and review changes before they touch your project.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#quickstart">Get started <span aria-hidden="true">→</span></a>
-            <a class="button button-outline" href="#language">See the language <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="#examples">See the code <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <img src="assets/origin-ribbon.svg" alt="" width="780" height="680" fetchpriority="high">
+        <div class="hero-stage">
+          <picture class="hero-visual" aria-hidden="true">
+            <source media="(max-width: 700px)" srcset="assets/origin-form-small.webp">
+            <img src="assets/origin-form.webp" alt="" width="1040" height="780" fetchpriority="high">
+          </picture>
+          <svg class="stage-notation" viewBox="0 0 560 500" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M23 52V23h29m456 0h29v29M23 448v29h29m456 0h29v-29"/>
+            <path class="axis" d="M77 70h140m-140 0v124m365 25h76m-76 0v63"/>
+            <circle cx="77" cy="70" r="4"/><circle cx="442" cy="219" r="4"/>
+          </svg>
+          <div class="code-window" id="examples" tabindex="-1" aria-label="Try the syntax" data-examples>
+            <div class="code-toolbar">
+              <div class="example-tabs" aria-label="ORIGIN code examples" data-tabs>
+                <button type="button" id="tab-hello" data-panel="example-hello">Function</button>
+                <button type="button" id="tab-records" data-panel="example-records">Records</button>
+                <button type="button" id="tab-modules" data-panel="example-modules">Modules</button>
+              </div>
+              <button class="copy copy-icon" type="button" data-copy="code-hello" aria-label="Copy selected code" title="Copy selected code" hidden><span aria-hidden="true"></span></button>
+            </div>
+            <div id="example-hello" class="example-panel" aria-labelledby="tab-hello">
+              <div class="file-indicator"><span aria-hidden="true"></span> hello.origin</div>
+              <pre><code id="code-hello"><span class="keyword">fn</span> <span class="function">add</span>(left: <span class="type">Int</span>, right: <span class="type">Int</span>) -&gt; <span class="type">Int</span> {
+    <span class="keyword">return</span> left + right;
+}
+
+<span class="keyword">let</span> answer = <span class="function">add</span>(<span class="number">20</span>, <span class="number">22</span>);
+<span class="function">print</span>(answer);</code></pre>
+              <div class="example-output"><span>Output</span><code>42</code></div>
+            </div>
+            <div id="example-records" class="example-panel" aria-labelledby="tab-records" hidden>
+              <div class="file-indicator"><span aria-hidden="true"></span> item.origin</div>
+              <pre><code id="code-records"><span class="keyword">record</span> <span class="type">Item</span> {
+    cents: <span class="type">Int</span>,
+}
+
+<span class="keyword">let</span> item = <span class="type">Item</span>(cents: <span class="number">250</span>);
+<span class="function">print</span>(item.cents);</code></pre>
+              <div class="example-output"><span>Output</span><code>250</code></div>
+            </div>
+            <div id="example-modules" class="example-panel" aria-labelledby="tab-modules" hidden>
+              <div class="file-indicator"><span aria-hidden="true"></span> checkout/main.origin</div>
+              <pre><code id="code-modules"><span class="keyword">import</span> <span class="literal">"pricing.origin"</span> <span class="keyword">as</span> pricing;
+
+<span class="comment">// From the ORIGIN project starter.</span>
+<span class="keyword">let</span> total = pricing.<span class="function">total_cents</span>(<span class="number">4</span>);
+<span class="function">print</span>(total);</code></pre>
+              <div class="example-output"><span>Output</span><code>1000</code></div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="shell hero-facts" aria-label="Language at a glance">
@@ -74,68 +121,28 @@
       <div class="shell language-grid">
         <div class="section-copy">
           <p class="eyebrow"><span></span> THE LANGUAGE</p>
-          <h2 id="language-title">Meaning in the source.</h2>
-          <p>Start with a small script. Use typed functions, records and explicit imports as your code grows. The compiler can show the types, references and module relationships it resolved.</p>
+          <h2 id="language-title">Source you can inspect.</h2>
+          <p>Start with a script and grow into modules. The compiler can show the types, references and module relationships it resolved.</p>
           <a class="text-link" href="https://github.com/0xmdrakib/ORIGIN/blob/main/docs/LANGUAGE_SPEC.md">Language specification <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="code-window" data-examples>
-          <div class="code-toolbar">
-            <div class="example-tabs" aria-label="ORIGIN code examples" data-tabs>
-              <button type="button" id="tab-hello" data-panel="example-hello">First program</button>
-              <button type="button" id="tab-records" data-panel="example-records">Records</button>
-              <button type="button" id="tab-modules" data-panel="example-modules">Modules</button>
-            </div>
-            <button class="copy copy-icon quiet-on-dark" type="button" data-copy="code-hello" aria-label="Copy selected code" title="Copy selected code" hidden><span aria-hidden="true"></span></button>
-          </div>
-          <div id="example-hello" class="example-panel" aria-labelledby="tab-hello">
-            <div class="file-indicator"><span aria-hidden="true"></span> hello.origin</div>
-            <pre><code id="code-hello"><span class="keyword">fn</span> <span class="function">add</span>(left: <span class="type">Int</span>, right: <span class="type">Int</span>) -&gt; <span class="type">Int</span> {
-    <span class="keyword">return</span> left + right;
-}
-
-<span class="keyword">let</span> answer = <span class="function">add</span>(<span class="number">20</span>, <span class="number">22</span>);
-<span class="function">print</span>(answer);</code></pre>
-            <div class="example-output"><span>Output</span><code>42</code></div>
-          </div>
-          <div id="example-records" class="example-panel" aria-labelledby="tab-records" hidden>
-            <div class="file-indicator"><span aria-hidden="true"></span> item.origin</div>
-            <pre><code id="code-records"><span class="keyword">record</span> <span class="type">Item</span> {
-    cents: <span class="type">Int</span>,
-}
-
-<span class="keyword">let</span> item = <span class="type">Item</span>(cents: <span class="number">250</span>);
-<span class="function">print</span>(item.cents);</code></pre>
-            <div class="example-output"><span>Output</span><code>250</code></div>
-          </div>
-          <div id="example-modules" class="example-panel" aria-labelledby="tab-modules" hidden>
-            <div class="file-indicator"><span aria-hidden="true"></span> checkout/main.origin</div>
-            <pre><code id="code-modules"><span class="keyword">import</span> <span class="literal">"pricing.origin"</span> <span class="keyword">as</span> pricing;
-
-<span class="comment">// From the ORIGIN project starter.</span>
-<span class="keyword">let</span> total = pricing.<span class="function">total_cents</span>(<span class="number">4</span>);
-<span class="function">print</span>(total);</code></pre>
-            <div class="example-output"><span>Output</span><code>1000</code></div>
-          </div>
+        <div class="principles" aria-label="Language features">
+          <article>
+            <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="m15 13-7 7 7 7m10-14 7 7-7 7m-3-16-4 18"/></svg>
+            <h3>Types you can read</h3>
+            <p>Functions, records, enums and pattern matching make intent visible in the source.</p>
+          </article>
+          <article>
+            <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c4 3 7 4 11 5v6c0 7-5 11-11 14-6-3-11-7-11-14v-6c4-1 7-2 11-5Z"/><path d="m15 20 3 3 7-7"/></svg>
+            <h3>Explicit file access</h3>
+            <p>Programs start without file access. Pass a read or create grant when they need it.</p>
+          </article>
+          <article>
+            <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 24v-3h16v3m-8-3v-7"/><rect x="16" y="7" width="8" height="7" rx="1.5"/><rect x="8" y="24" width="8" height="7" rx="1.5"/><rect x="24" y="24" width="8" height="7" rx="1.5"/></svg>
+            <h3>Structured tooling</h3>
+            <p>Use the formatter and language server, or inspect the checked project graph as JSON.</p>
+          </article>
         </div>
-      </div>
-
-      <div class="shell principles" aria-label="Language features">
-        <article>
-          <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="m15 13-7 7 7 7m10-14 7 7-7 7m-3-16-4 18"/></svg>
-          <h3>Types you can read</h3>
-          <p>Functions, records, enums and pattern matching make intent visible in the source.</p>
-        </article>
-        <article>
-          <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c4 3 7 4 11 5v6c0 7-5 11-11 14-6-3-11-7-11-14v-6c4-1 7-2 11-5Z"/><path d="m15 20 3 3 7-7"/></svg>
-          <h3>Explicit file access</h3>
-          <p>Programs start without file access. Pass a read or create grant when they need it.</p>
-        </article>
-        <article>
-          <svg class="feature-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 24v-3h16v3m-8-3v-7"/><rect x="16" y="7" width="8" height="7" rx="1.5"/><rect x="8" y="24" width="8" height="7" rx="1.5"/><rect x="24" y="24" width="8" height="7" rx="1.5"/></svg>
-          <h3>Structured tooling</h3>
-          <p>Use the formatter and language server, or inspect the checked project graph as JSON.</p>
-        </article>
       </div>
     </section>
 
@@ -143,7 +150,7 @@
       <div class="shell workflow-grid">
         <div class="section-copy">
           <p class="eyebrow"><span></span> CHECKED REFACTORING</p>
-          <h2 id="workflow-title">Change the right symbol.</h2>
+          <h2 id="workflow-title">Refactor with a plan.</h2>
           <p>Pick a source location and ORIGIN prepares a rename plan from the compiler’s resolved references. People and agents can review the same plan before applying it.</p>
           <ol class="workflow-steps">
             <li><span class="step-dot" aria-hidden="true"></span><b>Plan</b><span>Resolve the selected declaration and its references.</span></li>
@@ -155,6 +162,7 @@
 
         <div class="workflow-art">
           <img class="vector-map" src="assets/semantic-map.svg" alt="" width="600" height="152" loading="lazy">
+          <div class="map-labels" aria-hidden="true"><code>Declaration</code><code>Resolved symbol</code><code>Call site</code></div>
           <figure class="diff-window" aria-labelledby="diff-title">
           <div class="diff-title" id="diff-title"><span class="diff-icon" aria-hidden="true">±</span> Checked rename <span class="diff-count">2 files</span></div>
           <div class="diff-file"><code>pricing.origin</code></div>
@@ -168,59 +176,61 @@
     </section>
 
     <section class="paper quickstart section-space" id="quickstart" aria-labelledby="quickstart-title">
-      <div class="shell">
+      <div class="shell quickstart-grid">
         <div class="section-copy quickstart-heading">
           <p class="eyebrow"><span></span> QUICKSTART</p>
-          <h2 id="quickstart-title">Run your first project.</h2>
+          <h2 id="quickstart-title">From source to running.</h2>
           <p><a href="https://github.com/0xmdrakib/ORIGIN">Get the source</a>, then install <a href="https://rustup.rs/">Rustup</a> and a platform linker. Run the first block at the repository root.</p>
         </div>
 
-        <ol class="quick-steps">
-          <li>
-            <div class="quick-step-label"><h3>Install the CLI</h3><p>Build the binaries with the pinned Rust toolchain.</p></div>
-            <div class="command-box">
-              <pre><code id="install-command">rustup toolchain install 1.94.1 --profile minimal
+        <div class="quickstart-body">
+          <ol class="quick-steps">
+            <li>
+              <div class="quick-step-label"><h3>Install the CLI</h3><p>Build the binaries with the pinned Rust toolchain.</p></div>
+              <div class="command-box">
+                <pre><code id="install-command">rustup toolchain install 1.94.1 --profile minimal
 cargo +1.94.1 install --locked --path .</code></pre>
-              <button class="copy copy-icon" type="button" data-copy="install-command" aria-label="Copy install commands" title="Copy install commands" hidden><span aria-hidden="true"></span></button>
-            </div>
-          </li>
-          <li>
-            <div class="quick-step-label"><h3>Create a project</h3><p>The starter includes <code>origin.json</code>, a program and tests.</p></div>
-            <div class="command-box">
-              <pre><code id="init-command">origin init checkout
+                <button class="copy copy-icon" type="button" data-copy="install-command" aria-label="Copy install commands" title="Copy install commands" hidden><span aria-hidden="true"></span></button>
+              </div>
+            </li>
+            <li>
+              <div class="quick-step-label"><h3>Create a project</h3><p>The starter includes <code>origin.json</code>, a program and tests.</p></div>
+              <div class="command-box">
+                <pre><code id="init-command">origin init checkout
 cd checkout</code></pre>
-              <button class="copy copy-icon" type="button" data-copy="init-command" aria-label="Copy project commands" title="Copy project commands" hidden><span aria-hidden="true"></span></button>
-            </div>
-          </li>
-          <li>
-            <div class="quick-step-label"><h3>Check, run and test</h3><p>The starter prints a total of <code>1000</code> cents for four items.</p></div>
-            <div class="command-box">
-              <pre><code id="run-command">origin check
+                <button class="copy copy-icon" type="button" data-copy="init-command" aria-label="Copy project commands" title="Copy project commands" hidden><span aria-hidden="true"></span></button>
+              </div>
+            </li>
+            <li>
+              <div class="quick-step-label"><h3>Check, run and test</h3><p>The starter prints a total of <code>1000</code> cents for four items.</p></div>
+              <div class="command-box">
+                <pre><code id="run-command">origin check
 origin run
 origin test</code></pre>
-              <button class="copy copy-icon" type="button" data-copy="run-command" aria-label="Copy check, run and test commands" title="Copy check, run and test commands" hidden><span aria-hidden="true"></span></button>
-            </div>
-          </li>
-        </ol>
+                <button class="copy copy-icon" type="button" data-copy="run-command" aria-label="Copy check, run and test commands" title="Copy check, run and test commands" hidden><span aria-hidden="true"></span></button>
+              </div>
+            </li>
+          </ol>
 
-        <details class="rename-guide" id="rename-commands">
-          <summary>Try the two-file rename <span aria-hidden="true"></span></summary>
-          <div class="rename-guide-body">
-            <p>Inside <code>checkout</code>, create a plan with Bash or PowerShell 7.4 or newer so redirection keeps the JSON in UTF-8.</p>
-            <div class="command-box">
-              <pre><code id="plan-command">origin rename-plan main.origin 4 15 item_price_cents --json &gt; rename.json</code></pre>
-              <button class="copy copy-icon" type="button" data-copy="plan-command" aria-label="Copy rename planning command" title="Copy rename planning command" hidden><span aria-hidden="true"></span></button>
-            </div>
-            <p>Review <code>expected_sources</code> and <code>reviewed_sources</code> in <code>rename.json</code>. Keep it private like your source. After review, apply the plan and run the checks again.</p>
-            <div class="command-box">
-              <pre><code id="apply-command">origin project-apply . rename.json --json
+          <details class="rename-guide" id="rename-commands">
+            <summary>Try the two-file rename <span aria-hidden="true"></span></summary>
+            <div class="rename-guide-body">
+              <p>Inside <code>checkout</code>, create a plan with Bash or PowerShell 7.4 or newer so redirection keeps the JSON in UTF-8.</p>
+              <div class="command-box">
+                <pre><code id="plan-command">origin rename-plan main.origin 4 15 item_price_cents --json &gt; rename.json</code></pre>
+                <button class="copy copy-icon" type="button" data-copy="plan-command" aria-label="Copy rename planning command" title="Copy rename planning command" hidden><span aria-hidden="true"></span></button>
+              </div>
+              <p>Review <code>expected_sources</code> and <code>reviewed_sources</code> in <code>rename.json</code>. Keep it private like your source. After review, apply the plan and run the checks again.</p>
+              <div class="command-box">
+                <pre><code id="apply-command">origin project-apply . rename.json --json
 origin run
 origin test</code></pre>
-              <button class="copy copy-icon" type="button" data-copy="apply-command" aria-label="Copy reviewed apply commands" title="Copy reviewed apply commands" hidden><span aria-hidden="true"></span></button>
+                <button class="copy copy-icon" type="button" data-copy="apply-command" aria-label="Copy reviewed apply commands" title="Copy reviewed apply commands" hidden><span aria-hidden="true"></span></button>
+              </div>
+              <p>A plan covers one entry’s reachable modules. Check separate entry points and tests when changing shared APIs.</p>
             </div>
-            <p>A plan covers one entry’s reachable modules. Check separate entry points and tests when changing shared APIs.</p>
-          </div>
-        </details>
+          </details>
+        </div>
         <aside class="experimental-note" aria-label="Project status">
           <span class="release-dot" aria-hidden="true"></span>
           <p><strong>Experimental software.</strong> Use ORIGIN to explore the language and tools. Syntax, project formats and interfaces may change.</p>
@@ -232,7 +242,7 @@ origin test</code></pre>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="brand" href="#top" aria-label="ORIGIN, back to top"><img src="assets/origin-icon.svg" width="36" height="36" alt="">ORIGIN</a>
+      <a class="brand" href="#top" aria-label="ORIGIN, back to top"><img src="assets/origin-icon.svg?v=3" width="37" height="37" alt="">ORIGIN</a>
       <p class="copyright">© 2026 Md. Rakib • made with love and passion.</p>
       <a href="https://github.com/0xmdrakib/ORIGIN/blob/main/LICENSE">MIT License <span aria-hidden="true">↗</span></a>
     </div>

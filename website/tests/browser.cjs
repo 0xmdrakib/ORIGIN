@@ -18,7 +18,7 @@ const dimensions = [
 async function checkLayout(page) {
   const overflow = await page.evaluate(() => {
     const visible = (element) => element.getClientRects().length > 0;
-    return [...document.querySelectorAll('html, h1, h2, pre, .site-nav, .hero-actions, .hero-facts, .copyright')]
+    return [...document.querySelectorAll('html, h1, h2, pre, .site-nav, .hero-actions, .hero-facts, .hero-stage, .code-window, .command-box, .copyright')]
       .filter(visible)
       .filter((element) => element.scrollWidth > element.clientWidth + 1)
       .map((element) => `${element.localName}.${element.className}: ${element.scrollWidth}/${element.clientWidth}`);
@@ -38,16 +38,19 @@ async function checkViewport(browser, [name, width, height]) {
   });
   const response = await page.goto(base.href, { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200);
-  assert.equal(await page.title(), 'ORIGIN — Code with intent');
+  assert.equal(await page.title(), 'ORIGIN — Clarity is a feature');
   assert.equal(await page.locator('h1').count(), 1);
-  const headlineLines = await page.locator('#hero-title').evaluate((heading) => {
+  const headlineLines = await page.locator('#hero-title span').evaluate((heading) => {
     const firstLine = document.createRange();
     firstLine.selectNodeContents(heading.firstChild);
     return [...firstLine.getClientRects()].filter((line) => line.width > 0).length;
   });
   assert.equal(headlineLines, 1, 'The opening phrase should stay together above the emphasis');
   await page.locator('.vector-map').scrollIntoViewIfNeeded();
-  await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
+  await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((img) => img.decode())]));
+  const heroImage = await page.locator('.hero-visual img').evaluate((node) => new URL(node.currentSrc).pathname);
+  assert.ok(heroImage.endsWith(width <= 700 ? '/origin-form-small.webp' : '/origin-form.webp'));
+  assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '42');
   const footer = page.locator('.copyright');
   assert.equal(await footer.textContent(), '© 2026 Md. Rakib • made with love and passion.');
   const [viewport, copyrightBounds] = [page.viewportSize(), await footer.boundingBox()];
@@ -69,6 +72,10 @@ async function checkViewport(browser, [name, width, height]) {
     if (name === 'phone') await page.screenshot({ path: path.join(screenshots, 'phone-menu.png') });
     await page.keyboard.press('Escape');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert.equal(await menu.evaluate((node) => node === document.activeElement), true);
+    await menu.tap();
+    await page.locator('.hero-summary').tap();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     await menu.tap();
     await nav.getByRole('link', { name: 'Language' }).tap();
     assert.equal(new URL(page.url()).hash, '#language');
@@ -80,6 +87,8 @@ async function checkViewport(browser, [name, width, height]) {
     assert.equal(new URL(page.url()).hash, '#workflow');
   }
 
+  await page.getByRole('link', { name: 'See the code' }).click();
+  assert.equal(new URL(page.url()).hash, '#examples');
   const records = page.getByRole('tab', { name: 'Records' });
   if (touch) await records.tap();
   else await records.click();
@@ -163,7 +172,7 @@ async function main() {
       const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
       const response = await card.goto(new URL('design/social-card.html', base).href, { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200);
-      await card.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
+      await card.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((img) => img.decode())]));
       await card.screenshot({ path: path.join(__dirname, '../assets/social-card.jpg'), type: 'jpeg', quality: 93 });
       await card.close();
       console.log('Rendered 1200×630 social card');

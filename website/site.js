@@ -18,6 +18,11 @@ navigation.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && navigation.hasAttribute("data-open")) setMenu(false, true);
 });
+document.addEventListener("click", (event) => {
+  if (navigation.hasAttribute("data-open") && !navigation.contains(event.target) && !menu.contains(event.target)) {
+    setMenu(false);
+  }
+});
 matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
 
 const examples = document.querySelector("[data-examples]");
