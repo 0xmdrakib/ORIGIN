@@ -14,6 +14,8 @@ pub mod ir;
 pub mod native;
 pub mod virtual_io;
 pub mod wasm;
+#[cfg(feature = "native-host")]
+pub mod workspace;
 /// Provisional Rust native runtime ABI. Generated checked programs only; not a
 /// stable FFI or a serialized executable-document loader.
 pub mod native_runtime {

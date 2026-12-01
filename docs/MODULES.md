@@ -27,6 +27,8 @@ The reserved exact import `"std:io"` resolves to immutable bundled ORIGIN source
 
 `project::load(entry_file)` reads the same graph from disk. The canonical entry file's parent is the root, so place a project entry in its root directory. Each normalized target is canonicalized and must remain under that root, including symlink/junction targets. Actual reads stop after 1 MiB plus one byte. Canonicalization/read checks are ordinary development-tool checks, not race-free OS isolation or a sandbox. Disk reads are not a universal atomic filesystem snapshot; analysis and previews are consistent with captured strings. The 0.26 experimental layer adds shared source locks, ancestor coordinator checks and pending-transaction refusal for cooperating readers; see [disk transactions](DISK_TRANSACTIONS.md) for its exact full-gate verification status and external-writer boundary.
 
+The [manifest-based CLI](PROJECT_WORKFLOW.md) sets the root to the directory containing `origin.json`. Its entry can be in a subdirectory without changing the project boundary.
+
 Bounds: 1 MiB per source, 4 MiB total reachable sources, 64 reachable modules and import-discovery recursion depth 32. Already discovered cycle/diamond targets do not increase discovery depth. These bounds do not guarantee total compiler memory or wall time. Invalid paths use E0501; absent/unreadable imported sources E0503; duplicate/reserved aliases E0504; imported script statements E0505; graph limits E0507. Parse/type/runtime errors retain their own code and the correct module path/local span. Single-file compilation rejects imports with E0500 and points to the project commands.
 
 ## CLI and examples

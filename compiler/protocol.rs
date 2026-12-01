@@ -8,6 +8,7 @@ pub const EXECUTION_SCHEMA: &str = "origin.execution/0.17";
 pub const RENAME_SCHEMA: &str = "origin.rename/0.18";
 pub const RENAME_PREVIEW_SCHEMA: &str = "origin.rename-preview/0.18";
 pub const PROJECT_SCHEMA: &str = "origin.project/0.16";
+pub const PROJECT_MANIFEST_SCHEMA: &str = "origin.project-manifest/0.1";
 pub const PROJECT_SEMANTIC_SCHEMA: &str = "origin.project-semantic/0.15";
 pub const PROJECT_RENAME_SCHEMA: &str = "origin.project-rename/0.15";
 pub const PROJECT_RENAME_PREVIEW_SCHEMA: &str = "origin.project-rename-preview/0.15";

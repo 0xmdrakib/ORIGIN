@@ -11,6 +11,8 @@ origin test examples/testing --ir-reference --fail-fast --json
 
 The command's root is the module root for every selected case. `nested/collections.test.origin` can import `../math.origin` inside that root. Existing module rules still apply, including explicit aliases, sealed standard modules, portable names and no top-level script statements in imported modules. Test files use the canonical `.origin` extension with a `.test` stem suffix. This workflow introduces no source test annotations or permanent package visibility/initialization rule.
 
+From a project directory, `origin test` selects the nearest [project manifest](PROJECT_WORKFLOW.md) and skips nested directories with their own `origin.json`. Supplying `origin test ROOT` keeps explicit-root discovery.
+
 ## Discovery and frozen inputs
 
 Discovery traverses an existing directory iteratively, then sorts test IDs by their normalized relative path. Hidden directories and directories named `target`, `artifacts` and `node_modules` are excluded. Symlink/reparse entries in the considered tree are rejected, including directory junctions; regular test files are required. Test IDs must satisfy the portable module path rules and cannot differ only in letter case. Traversal has finite path/component/entry/case limits.

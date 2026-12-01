@@ -7,11 +7,12 @@ use origin_lang::{
     parse, parse_recovering,
     project::{self, ProjectDiagnostic, ProjectRenameRequest},
     transaction,
+    workspace::Workspace,
 };
 use std::{
     env, fs,
     io::{self, Read, Write},
-    path::PathBuf,
+    path::{Path, PathBuf},
     process::ExitCode,
 };
 
@@ -22,7 +23,9 @@ const USAGE: &str = concat!(
     env!("CARGO_PKG_VERSION"),
     "\nvirtual IO: origin project-run ENTRY.origin --virtual-io CONFIG.json [--metrics] [--ir-reference|--ir-vm] --json",
     "\ncomponents: origin <project-component-wasm|project-component-native|project-component-manifest> ENTRY.origin [--json]\nComponent exports are ordinary checked init/update/view functions with typed data and deny-all host effects; manifests are descriptive JSON.",
-    "\nusage: origin init NEW_DIR\n       origin <run|check|ast|inspect|ir|native|wasm|effects|recover> FILE [--json]\n       origin run FILE [--metrics] [--ir-reference|--ir-vm] [--json]\n       origin fmt FILE [--check] [--json]\n       origin rename FILE REQUEST.json [--json]\n       origin <project-run|project-check|project-inspect|project-ir|project-native|project-wasm|project-effects> ENTRY.origin [--json]\n       origin project-run ENTRY.origin [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin test ROOT [--fail-fast] [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin project-rename ENTRY.origin REQUEST.json [--json]\n       origin project-rename-plan ENTRY.origin MODULE.origin LINE COLUMN NEW_NAME [--json]\n       origin project-apply ROOT REQUEST.json [--json]\n       origin project-edit-inspect ROOT [--json]\n       origin project-edit-recover ROOT REQUEST.json [--json]\n       origin --help | --version\nfmt writes formatted source to stdout; recover diagnoses syntax only. Project edit commands always write reviewable JSON on success. IO grants are denied by default. --explicit-io requires passed std:fs authority and disables ambient std:io operations. --metrics reports runtime execution measurements, including failed executions. --ir-reference reconstructs a runtime AST for lowering verification. --ir-vm directly evaluates typed IR operations and slots. native/project-native emit reviewable Rust source for the provisional compiled native target; use tools/build_native.py for an offline locked executable build. wasm/project-wasm emit checked Rust source for the provisional one-shot Wasm guest; use tools/build_wasm.py to build the module offline."
+    "\nusage: origin init NEW_DIR\n       origin <run|check|ast|inspect|ir|native|wasm|effects|recover> FILE [--json]\n       origin run FILE [--metrics] [--ir-reference|--ir-vm] [--json]\n       origin fmt FILE [--check] [--json]\n       origin rename FILE REQUEST.json [--json]\n       origin <project-run|project-check|project-inspect|project-ir|project-native|project-wasm|project-effects> ENTRY.origin [--json]\n       origin project-run ENTRY.origin [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin test ROOT [--fail-fast] [--metrics] [--ir-reference|--ir-vm] [--explicit-io] [--allow-read ROOT] [--allow-create ROOT] [--json]\n       origin project-rename ENTRY.origin REQUEST.json [--json]\n       origin project-rename-plan ENTRY.origin MODULE.origin LINE COLUMN NEW_NAME [--json]\n       origin project-apply ROOT REQUEST.json [--json]\n       origin project-edit-inspect ROOT [--json]\n       origin project-edit-recover ROOT REQUEST.json [--json]\n       origin --help | --version\nfmt writes formatted source to stdout; recover diagnoses syntax only. Project edit commands always write reviewable JSON on success. IO grants are denied by default. --explicit-io requires passed std:fs authority and disables ambient std:io operations. --metrics reports runtime execution measurements, including failed executions. --ir-reference reconstructs a runtime AST for lowering verification. --ir-vm directly evaluates typed IR operations and slots. native/project-native emit reviewable Rust source for the provisional compiled native target; use tools/build_native.py for an offline locked executable build. wasm/project-wasm emit checked Rust source for the provisional one-shot Wasm guest; use tools/build_wasm.py to build the module offline.",
+    "\nFrom an ORIGIN project directory: origin <check|run|inspect|test> [--json]\n",
+    "       origin rename-plan MODULE.origin LINE COLUMN NEW_NAME [--json]",
 );
 
 #[derive(Default)]
@@ -36,7 +39,11 @@ struct Grants {
     ir_vm: bool,
     fail_fast: bool,
 }
-fn main_tests(root: &str, machine: bool, grants: &Grants) -> ExitCode {
+fn main_tests(
+    prepared: Result<origin_lang::testing::PreparedSuite, ProjectDiagnostic>,
+    machine: bool,
+    grants: &Grants,
+) -> ExitCode {
     use origin_lang::testing::{self, Engine, Outcome, Status};
     let options = testing::Options {
         engine: if grants.ir_vm {
@@ -52,7 +59,7 @@ fn main_tests(root: &str, machine: bool, grants: &Grants) -> ExitCode {
         read_root: grants.read.clone(),
         create_root: grants.create.clone(),
     };
-    match testing::prepare(root).and_then(|suite| suite.run(options)) {
+    match prepared.and_then(|suite| suite.run(options)) {
         Ok(report) => {
             let code = if report.status == Status::Passed {
                 ExitCode::SUCCESS
@@ -127,14 +134,20 @@ fn read_text(path: &str, limit: u64) -> io::Result<String> {
     String::from_utf8(bytes).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
 }
 
+#[derive(Default)]
+struct ProjectObservations {
+    volume: Option<origin_lang::host_io::MemoryVolume>,
+    metrics: Option<origin_lang::execution::Metrics>,
+    vm: Option<origin_lang::ir::VmStats>,
+}
+
 fn project_dispatch(
     args: &[String],
     machine: bool,
     grants: &Grants,
+    workspace: Option<&Workspace>,
     host: &mut IoHost,
-    volume: &mut Option<origin_lang::host_io::MemoryVolume>,
-    metrics: &mut Option<origin_lang::execution::Metrics>,
-    vm: &mut Option<origin_lang::ir::VmStats>,
+    observations: &mut ProjectObservations,
 ) -> Result<String, ProjectDiagnostic> {
     if matches!(
         args[0].as_str(),
@@ -142,7 +155,15 @@ fn project_dispatch(
     ) {
         return transaction_dispatch(args);
     }
-    let compilation = project::load(&args[1])?;
+    let compilation = match workspace {
+        Some(workspace) => workspace.compile(),
+        None => project::load(&args[1]),
+    }?;
+    let ProjectObservations {
+        volume,
+        metrics,
+        vm,
+    } = observations;
     let wrap = |diagnostic| ProjectDiagnostic {
         path: compilation.entry().into(),
         source: compilation.sources()[compilation.entry()].clone(),
@@ -403,39 +424,40 @@ fn transaction_dispatch(args: &[String]) -> Result<String, ProjectDiagnostic> {
     }
 }
 
-fn main_project(args: &[String], machine: bool, grants: &Grants) -> ExitCode {
+fn main_project(
+    args: &[String],
+    machine: bool,
+    grants: &Grants,
+    workspace: Option<&Workspace>,
+) -> ExitCode {
     let mut host = IoHost::default();
-    let mut volume = None;
-    let mut metrics = None;
-    let mut vm = None;
+    let mut observations = ProjectObservations::default();
     let (text, stderr, code) = match project_dispatch(
         args,
         machine,
         grants,
+        workspace,
         &mut host,
-        &mut volume,
-        &mut metrics,
-        &mut vm,
+        &mut observations,
     ) {
         Ok(text) => (text, false, ExitCode::SUCCESS),
         Err(error) => {
             let diagnostic = &error.diagnostic;
-            let (line, column) = position(&error.source, diagnostic.span.start);
             let text = if machine {
-                let mut value = serde_json::json!({"schema_version":DIAGNOSTICS_SCHEMA,"path":error.path,"diagnostics":[{"severity":"error","code":diagnostic.code,"message":diagnostic.message,"span":diagnostic.span,"line":line,"column":column,"help":diagnostic.help}]});
+                let mut value = project_diagnostics(&error);
                 if args[0] == "project-run" {
                     value["io"] =
                         serde_json::to_value(host.report()).expect("IO report serialization");
                 }
-                if let Some(volume) = &volume {
+                if let Some(volume) = &observations.volume {
                     value["virtual_io"] =
                         serde_json::to_value(origin_lang::virtual_io::snapshot(volume))
                             .expect("virtual IO snapshot serialization");
                 }
-                if let Some(info) = &vm {
+                if let Some(info) = &observations.vm {
                     value["vm"] = serde_json::to_value(info).expect("VM stats serialization");
                 }
-                if let Some(metrics) = &metrics {
+                if let Some(metrics) = &observations.metrics {
                     value["metrics"] =
                         serde_json::to_value(metrics).expect("metrics serialization");
                 }
@@ -447,7 +469,7 @@ fn main_project(args: &[String], machine: bool, grants: &Grants) -> ExitCode {
         }
     };
     if !machine {
-        emit_metrics(metrics.as_ref());
+        emit_metrics(observations.metrics.as_ref());
         for event in host.report().events.iter().filter(|event| event.created) {
             let _ = write_output(
                 &format!(
@@ -459,6 +481,55 @@ fn main_project(args: &[String], machine: bool, grants: &Grants) -> ExitCode {
         }
     }
     emit(&text, stderr, code)
+}
+
+fn project_diagnostics(error: &ProjectDiagnostic) -> serde_json::Value {
+    let diagnostic = &error.diagnostic;
+    let (line, column) = position(&error.source, diagnostic.span.start);
+    serde_json::json!({
+        "schema_version": DIAGNOSTICS_SCHEMA,
+        "path": error.path,
+        "diagnostics": [{
+            "severity": "error", "code": diagnostic.code, "message": diagnostic.message,
+            "span": diagnostic.span, "line": line, "column": column, "help": diagnostic.help,
+        }],
+    })
+}
+
+fn main_workspace(mut args: Vec<String>, machine: bool, grants: &Grants) -> ExitCode {
+    let workspace = env::current_dir()
+        .map_err(|error| ProjectDiagnostic {
+            path: ".".into(),
+            source: String::new(),
+            diagnostic: Box::new(Diagnostic::new(
+                "E0900",
+                format!("cannot read the working directory: {error}"),
+                Span::new(0, 0),
+            )),
+        })
+        .and_then(|start| Workspace::discover(&start));
+    let workspace = match workspace {
+        Ok(workspace) => workspace,
+        Err(error) => {
+            let exit = if error.diagnostic.code == "E0510" {
+                2
+            } else {
+                1
+            };
+            let text = if machine {
+                project_diagnostics(&error).to_string()
+            } else {
+                render(&error.source, &error.path, &error.diagnostic)
+            };
+            return emit(&text, !machine, ExitCode::from(exit));
+        }
+    };
+    if args[0] == "test" {
+        return main_tests(workspace.prepare_tests(), machine, grants);
+    }
+    args[0] = format!("project-{}", args[0]);
+    args.insert(1, workspace.entry().into());
+    main_project(&args, machine, grants, Some(&workspace))
 }
 
 fn emit_metrics(metrics: Option<&origin_lang::execution::Metrics>) {
@@ -654,13 +725,21 @@ fn main() -> ExitCode {
     if machine {
         args.pop();
     }
+    let workspace_mode = match args.first().map(String::as_str) {
+        Some("rename-plan") => true,
+        Some("check" | "run" | "inspect" | "test") => {
+            args.get(1).is_none_or(|arg| arg.starts_with("--"))
+        }
+        _ => false,
+    };
+    let flags_start = if workspace_mode { 1 } else { 2 };
     let mut grants = Grants::default();
     if args
         .first()
         .is_some_and(|s| matches!(s.as_str(), "run" | "project-run" | "test"))
-        && args.len() > 2
+        && args.len() > flags_start
     {
-        let flags = args.split_off(2);
+        let flags = args.split_off(flags_start);
         let mut valid = true;
         let mut index = 0;
         while index < flags.len() {
@@ -700,11 +779,13 @@ fn main() -> ExitCode {
                 index += 1;
                 continue;
             }
-            if args[0] == "run" {
+            if args[0] == "run" && !workspace_mode {
                 valid = false;
                 break;
             }
-            if flags[index] == "--virtual-io" && args[0] == "project-run" {
+            if flags[index] == "--virtual-io"
+                && (args[0] == "project-run" || (workspace_mode && args[0] == "run"))
+            {
                 if grants.virtual_io.is_some()
                     || index + 1 >= flags.len()
                     || flags[index + 1].starts_with("--")
@@ -751,6 +832,8 @@ fn main() -> ExitCode {
         }
     }
     let valid = match args.first().map(String::as_str) {
+        Some("rename-plan") => args.len() == 5,
+        Some("check" | "run" | "inspect" | "test") if workspace_mode => args.len() == 1,
         Some(
             "run"
             | "test"
@@ -786,11 +869,14 @@ fn main() -> ExitCode {
         let _ = write_output(USAGE, true);
         return ExitCode::from(2);
     }
+    if workspace_mode {
+        return main_workspace(args, machine, &grants);
+    }
     if args[0] == "init" {
         return match project_workflow::init(PathBuf::from(&args[1]).as_path()) {
             Ok(()) => emit(
                 &format!(
-                    "Created {} with main.origin, pricing.origin and pricing.test.origin.\nRun origin project-run on main.origin and origin test on the new directory.",
+                    "Created {} with origin.json, a runnable example and tests.\nEnter that directory and run origin check, origin run or origin test.",
                     args[1],
                 ),
                 false,
@@ -804,10 +890,14 @@ fn main() -> ExitCode {
         };
     }
     if args[0].starts_with("project-") {
-        return main_project(&args, machine, &grants);
+        return main_project(&args, machine, &grants, None);
     }
     if args[0] == "test" {
-        return main_tests(&args[1], machine, &grants);
+        return main_tests(
+            origin_lang::testing::prepare(Path::new(&args[1])),
+            machine,
+            &grants,
+        );
     }
     let path = &args[1];
     let source = origin_lang::transaction::read_source(path);

@@ -206,6 +206,7 @@ if (ARTIFACT_ROOT / "value-representation-comparison/queries").is_dir():
         f"{case}-{engine}" for case in ["flat-copy", "record-loop", "enum-loop", "result-loop", "empty-record-loop", "empty-enum-loop"]
         for engine in ["baseline-ast", "baseline-vm", "baseline-native", "current-ast", "current-vm", "current-native"]]
 samples = list((ROOT / "tests/fixtures").glob("*.json"))
+samples.append(ROOT / "cli/templates/origin.json")
 wasm_contracts = ARTIFACT_ROOT / "wasm-demo/contracts"
 wasm_provenance = ARTIFACT_ROOT / "wasm-demo/provenance.json"
 if wasm_contracts.is_dir():

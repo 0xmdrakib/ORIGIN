@@ -13,6 +13,7 @@ fn link(metadata: &fs::Metadata) -> bool {
 pub(super) fn discover(
     requested: &Path,
     limits: Limits,
+    workspace_only: bool,
 ) -> Result<(PathBuf, Vec<String>, usize), ProjectDiagnostic> {
     let root = fs::canonicalize(requested)
         .map_err(|e| error("<tests>", "E0810", format!("cannot open test root: {e}")))?;
@@ -28,6 +29,23 @@ pub(super) fn discover(
     let mut folded = BTreeSet::new();
     let mut entries = 0;
     while let Some(directory) = pending.pop() {
+        if workspace_only && directory != root {
+            let manifest = directory.join(crate::workspace::MANIFEST_NAME);
+            match fs::symlink_metadata(&manifest) {
+                Ok(_) => continue,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                Err(e) => {
+                    return Err(error(
+                        "<tests>",
+                        "E0810",
+                        format!(
+                            "cannot inspect nested project boundary {}: {e}",
+                            manifest.display()
+                        ),
+                    ));
+                }
+            }
+        }
         let children = fs::read_dir(&directory)
             .map_err(|e| error("<tests>", "E0810", format!("cannot discover tests: {e}")))?;
         for child in children {

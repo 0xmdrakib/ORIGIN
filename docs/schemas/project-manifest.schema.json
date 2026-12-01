@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:origin:project-manifest:0.1",
+  "title": "ORIGIN local project manifest 0.1",
+  "description": "Local entry selection for an ORIGIN project. The manifest is a regular UTF-8 file of at most 16 KiB, and its directory is the project root.",
+  "type": "object",
+  "required": ["schema_version", "entry"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "origin.project-manifest/0.1" },
+    "entry": { "$ref": "urn:origin:project-apply:0.1#/properties/entry" }
+  }
+}

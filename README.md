@@ -23,7 +23,7 @@ The project explores a coherent foundation for scripting, applications and effic
 - File modules, typed error handling and source-level test discovery.
 - Explicit IO authority, scoped resources and bounded execution.
 - A formatter, language server and structured compiler inspection.
-- A project starter with an executable example and source-level tests.
+- Local projects with a runnable starter, source-level tests and a project manifest.
 - Compiler-checked rename plans with reviewable changes and recoverable disk apply.
 - Experimental typed UI components and browser composition.
 
@@ -52,8 +52,10 @@ With Rust 1.94.1 installed through Rustup, run these commands from the repositor
 ```sh
 cargo +1.94.1 install --locked --path .
 origin init checkout
-origin project-run checkout/main.origin
-origin test checkout
+cd checkout
+origin check
+origin run
+origin test
 ```
 
 The example calculates prices in integer cents. [Try a checked cross-file rename](docs/PROJECT_WORKFLOW.md) to see how ORIGIN prepares and validates a change for review.

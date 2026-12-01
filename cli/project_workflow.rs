@@ -6,6 +6,7 @@ use origin_lang::{
     },
     project::{ProjectCompilation, ProjectDiagnostic},
     transaction::{self, ApplyRequest},
+    workspace::MANIFEST_NAME,
 };
 use std::{
     fs::{self, OpenOptions},
@@ -13,7 +14,7 @@ use std::{
     path::Path,
 };
 
-const STARTER: [(&str, &str); 4] = [
+const STARTER: [(&str, &str); 5] = [
     ("main.origin", include_str!("templates/main.origin")),
     ("pricing.origin", include_str!("templates/pricing.origin")),
     (
@@ -21,6 +22,7 @@ const STARTER: [(&str, &str); 4] = [
         include_str!("templates/pricing.test.origin"),
     ),
     (".gitignore", "/.origin-edit.lock\n/.origin-edit/\n"),
+    (MANIFEST_NAME, include_str!("templates/origin.json")),
 ];
 
 /// Reserve a new directory, then write only new files with fixed relative names.

@@ -21,8 +21,12 @@ impl Workspace {
     }
 
     fn cli(&self, args: &[&str]) -> Output {
+        self.cli_at(".", args)
+    }
+
+    fn cli_at(&self, directory: &str, args: &[&str]) -> Output {
         Command::new(env!("CARGO_BIN_EXE_origin"))
-            .current_dir(&self.0)
+            .current_dir(self.0.join(directory))
             .args(args)
             .output()
             .unwrap()
@@ -46,7 +50,7 @@ fn starter_runs_and_tests_without_overwriting_an_existing_directory() {
     let workspace = Workspace::new();
     success(workspace.cli(&["init", "my checkout"]));
     let root = workspace.0.join("my checkout");
-    assert_eq!(fs::read_dir(&root).unwrap().count(), 4);
+    assert_eq!(fs::read_dir(&root).unwrap().count(), 5);
     let main = root.join("main.origin");
     let original = fs::read(&main).unwrap();
     assert_eq!(
@@ -146,4 +150,132 @@ fn rename_plan_resolves_the_selected_binding_and_checks_the_reviewed_disk_base()
         before
     );
     success(workspace.cli(&["test", "checkout"]));
+}
+
+#[test]
+fn manifest_workflow_agrees_on_the_root_for_execution_tests_and_edits() {
+    let workspace = Workspace::new();
+    let root = workspace.0.join("checkout");
+    success(workspace.cli(&["init", "checkout"]));
+    fs::create_dir(root.join("src")).unwrap();
+    fs::write(
+        root.join("origin.json"),
+        r#"{"schema_version":"origin.project-manifest/0.1","entry":"src/app.origin"}"#,
+    )
+    .unwrap();
+    fs::write(root.join("main.origin"), "print(7);").unwrap();
+    fs::write(
+        root.join("src/app.origin"),
+        "import \"../pricing.origin\" as pricing;\nprint(pricing.unit_price_cents());\n",
+    )
+    .unwrap();
+    success(workspace.cli_at("checkout", &["init", "nested"]));
+    fs::write(root.join("nested/main.origin"), "print(88);").unwrap();
+    fs::write(root.join("nested/pricing.test.origin"), "assert(false);").unwrap();
+
+    success(workspace.cli_at("checkout/src", &["check", "--json"]));
+    let run: Value = serde_json::from_slice(&success(
+        workspace.cli_at("checkout/src", &["run", "--ir-vm", "--metrics", "--json"]),
+    ))
+    .unwrap();
+    assert_eq!(run["output"], serde_json::json!(["250"]));
+    assert!(run["vm"].is_object());
+    assert!(run["metrics"].is_object());
+    let inspect: Value =
+        serde_json::from_slice(&success(workspace.cli_at("checkout", &["inspect"]))).unwrap();
+    assert_eq!(inspect["entry"], "src/app.origin");
+    let tests: Value = serde_json::from_slice(&success(workspace.cli_at(
+        "checkout/src",
+        &["test", "--fail-fast", "--ir-vm", "--json"],
+    )))
+    .unwrap();
+    assert_eq!(tests["summary"]["total"], 1);
+    assert_eq!(tests["summary"]["passed"], 1);
+    assert_eq!(
+        workspace
+            .cli_at("checkout", &["test", ".", "--json"])
+            .status
+            .code(),
+        Some(1),
+        "explicit-root mode continues to discover the nested failing test",
+    );
+    assert_eq!(
+        success(workspace.cli_at("checkout/nested", &["run"])),
+        b"88\n"
+    );
+    assert_eq!(
+        success(workspace.cli_at("checkout", &["run", "main.origin"])),
+        b"7\n"
+    );
+    let plan = success(workspace.cli_at(
+        "checkout/src",
+        &[
+            "rename-plan",
+            "src/app.origin",
+            "2",
+            "15",
+            "item_price_cents",
+            "--json",
+        ],
+    ));
+    let request: Value = serde_json::from_slice(&plan).unwrap();
+    assert_eq!(request["entry"], "src/app.origin");
+    fs::write(root.join("plan.json"), plan).unwrap();
+    success(workspace.cli_at("checkout", &["project-apply", ".", "plan.json"]));
+    assert_eq!(
+        success(workspace.cli_at("checkout/src", &["run"])),
+        b"250\n"
+    );
+    success(workspace.cli_at("checkout", &["test"]));
+}
+
+#[test]
+fn invalid_nearest_manifest_fails_without_using_the_parent_project() {
+    let workspace = Workspace::new();
+    let outside = workspace.cli(&["check", "--json"]);
+    assert_eq!(outside.status.code(), Some(2));
+    let error: Value = serde_json::from_slice(&outside.stdout).unwrap();
+    assert_eq!(error["diagnostics"][0]["code"], "E0510");
+    assert_eq!(workspace.cli(&["run", "--unknown"]).status.code(), Some(2));
+    success(workspace.cli(&["init", "checkout"]));
+    let nested = workspace.0.join("checkout/nested");
+    fs::create_dir(&nested).unwrap();
+    let manifest = nested.join("origin.json");
+    for source in [
+        r#"{"schema_version":"origin.project-manifest/0.1","entry":"../main.origin"}"#,
+        r#"{"schema_version":"origin.project-manifest/0.1","entry":"main.origin","entry":"other.origin"}"#,
+        r#"{"schema_version":"origin.project-manifest/9.9","entry":"main.origin"}"#,
+        r#"{"schema_version":"origin.project-manifest/0.1","entry":"main.origin","allow_read":"."}"#,
+    ] {
+        fs::write(&manifest, source).unwrap();
+        let output = workspace.cli_at("checkout/nested", &["run", "--json"]);
+        assert_eq!(output.status.code(), Some(1));
+        let error: Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(error["diagnostics"][0]["code"], "E0511");
+        assert!(error["path"].as_str().unwrap().ends_with("origin.json"));
+    }
+    fs::write(&manifest, vec![b' '; 16 * 1024 + 1]).unwrap();
+    let output = workspace.cli_at("checkout/nested", &["test", "--json"]);
+    assert_eq!(output.status.code(), Some(1));
+    let error: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert!(
+        error["diagnostics"][0]["message"]
+            .as_str()
+            .unwrap()
+            .contains("16 KiB")
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn linked_manifest_is_rejected_without_falling_back() {
+    let workspace = Workspace::new();
+    success(workspace.cli(&["init", "checkout"]));
+    let nested = workspace.0.join("checkout/nested");
+    fs::create_dir(&nested).unwrap();
+    std::os::unix::fs::symlink("../origin.json", nested.join("origin.json")).unwrap();
+    let output = workspace.cli_at("checkout/nested", &["inspect", "--json"]);
+    assert_eq!(output.status.code(), Some(1));
+    let error: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(error["diagnostics"][0]["code"], "E0511");
 }

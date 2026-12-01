@@ -215,6 +215,18 @@ pub fn prepare_with_limits(
     root: impl AsRef<Path>,
     limits: Limits,
 ) -> Result<PreparedSuite, ProjectDiagnostic> {
+    prepare_scoped(root.as_ref(), limits, false)
+}
+
+pub(crate) fn prepare_workspace(root: &Path) -> Result<PreparedSuite, ProjectDiagnostic> {
+    prepare_scoped(root, Limits::default(), true)
+}
+
+fn prepare_scoped(
+    root: &Path,
+    limits: Limits,
+    workspace_only: bool,
+) -> Result<PreparedSuite, ProjectDiagnostic> {
     let max = Limits::default();
     if limits.entries > max.entries
         || limits.tests > max.tests
@@ -228,7 +240,7 @@ pub fn prepare_with_limits(
             "test limits may only lower the default bounds",
         ));
     }
-    let (root, cases, discovery_entries) = discovery::discover(root.as_ref(), limits)?;
+    let (root, cases, discovery_entries) = discovery::discover(root, limits, workspace_only)?;
     let mut snapshot = snapshot::Snapshot::new(root, limits)?;
     for entry in &cases {
         let _ = project::compile_reader(entry, |path| snapshot.read(path));
