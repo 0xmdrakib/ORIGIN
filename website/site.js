@@ -29,8 +29,15 @@ const examples = document.querySelector("[data-examples]");
 const tablist = examples.querySelector("[data-tabs]");
 const tabs = [...tablist.querySelectorAll("button")];
 const exampleCopy = examples.querySelector("[data-copy]");
+const dial = document.querySelector("[data-dial]");
+const dialButton = dial.querySelector("button");
+const dialPosition = document.querySelector(".dial-position");
+let activeIndex = 0;
 
 function activateTab(active, focus = false) {
+  activeIndex = tabs.indexOf(active);
+  dial.dataset.position = String(activeIndex);
+  dialPosition.textContent = active.textContent;
   for (const tab of tabs) {
     const selected = tab === active;
     const panel = document.getElementById(tab.dataset.panel);
@@ -65,6 +72,8 @@ tablist.addEventListener("keydown", (event) => {
   activateTab(tabs[targets[event.key]], true);
 });
 activateTab(tabs[0]);
+dialButton.hidden = false;
+dialButton.addEventListener("click", () => activateTab(tabs[(activeIndex + 1) % tabs.length]));
 
 const toast = document.querySelector(".toast");
 const copyTimers = new WeakMap();

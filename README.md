@@ -64,10 +64,10 @@ The example calculates prices in integer cents. [Try a checked cross-file rename
 
 ## Tech stack
 
-- Rust 2024 — compiler, runtime, CLI and language server.
-- Serde and serde_json — structured compiler protocols.
-- cap-std — capability-based filesystem access.
-- Python and Node.js — verification, benchmarks and browser tooling.
+- Rust 2024 for the compiler, runtime, CLI and language server.
+- Serde and serde_json for structured compiler protocols.
+- cap-std for capability-based filesystem access.
+- Python and Node.js for verification, benchmarks and browser tooling.
 
 ## Documentation
 

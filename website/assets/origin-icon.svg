@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <title>ORIGIN</title>
   <defs>
-    <linearGradient id="upper" x1="13" y1="11" x2="47" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#775cff"/><stop offset="1" stop-color="#3220b5"/></linearGradient>
-    <linearGradient id="lower" x1="10" y1="38" x2="55" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#8e7cff"/><stop offset="1" stop-color="#5940eb"/></linearGradient>
+    <linearGradient id="clay" x1="8" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#ee825f"/><stop offset="1" stop-color="#ac3926"/></linearGradient>
   </defs>
-  <path d="M31 6 55 20a3 3 0 0 1 0 5L43 32l-7-4 9-5-14-8-14 8 19 11-8 4L8 26a3.5 3.5 0 0 1 0-6z" fill="url(#upper)"/>
-  <path d="M19 32l7 4-9 5 14 8 14-8-18-11 8-4 20 12a3.5 3.5 0 0 1 0 6L31 58 8 44a3.5 3.5 0 0 1 0-6z" fill="url(#lower)"/>
+  <path d="M32 5 57 20v8l-8 5-8-5 7-4-16-10-16 10 15 9-8 5L7 28v-8L32 5Z" fill="url(#clay)"/>
+  <path d="M15 32l8 5-7 4 16 10 16-10-15-9 8-5 16 10v8L32 60 7 45v-8l8-5Z" fill="#51433a"/>
 </svg>

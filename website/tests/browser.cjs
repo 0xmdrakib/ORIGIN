@@ -18,7 +18,7 @@ const dimensions = [
 async function checkLayout(page) {
   const overflow = await page.evaluate(() => {
     const visible = (element) => element.getClientRects().length > 0;
-    return [...document.querySelectorAll('html, h1, h2, pre, .site-nav, .hero-actions, .hero-facts, .hero-stage, .code-window, .command-box, .copyright')]
+    return [...document.querySelectorAll('html, h1, h2, pre, .site-nav, .hero-actions, .hero-facts, .hero-stage, .dial-station, .code-window, .command-box, .copyright')]
       .filter(visible)
       .filter((element) => element.scrollWidth > element.clientWidth + 1)
       .map((element) => `${element.localName}.${element.className}: ${element.scrollWidth}/${element.clientWidth}`);
@@ -38,7 +38,7 @@ async function checkViewport(browser, [name, width, height]) {
   });
   const response = await page.goto(base.href, { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200);
-  assert.equal(await page.title(), 'ORIGIN — Clarity is a feature');
+  assert.equal(await page.title(), 'ORIGIN · Clarity, by design');
   assert.equal(await page.locator('h1').count(), 1);
   const headlineLines = await page.locator('#hero-title span').evaluate((heading) => {
     const firstLine = document.createRange();
@@ -48,8 +48,6 @@ async function checkViewport(browser, [name, width, height]) {
   assert.equal(headlineLines, 1, 'The opening phrase should stay together above the emphasis');
   await page.locator('.vector-map').scrollIntoViewIfNeeded();
   await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((img) => img.decode())]));
-  const heroImage = await page.locator('.hero-visual img').evaluate((node) => new URL(node.currentSrc).pathname);
-  assert.ok(heroImage.endsWith(width <= 700 ? '/origin-form-small.webp' : '/origin-form.webp'));
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '42');
   const footer = page.locator('.copyright');
   assert.equal(await footer.textContent(), '© 2026 Md. Rakib • made with love and passion.');
@@ -89,12 +87,30 @@ async function checkViewport(browser, [name, width, height]) {
 
   await page.getByRole('link', { name: 'See the code' }).click();
   assert.equal(new URL(page.url()).hash, '#examples');
+  const nextExample = page.getByRole('button', { name: 'Next code example' });
+  const dial = page.locator('[data-dial]');
+  const position = page.locator('.dial-position');
+  if (touch) await nextExample.tap();
+  else await nextExample.click();
+  assert.equal(await dial.getAttribute('data-position'), '1');
+  assert.equal(await position.textContent(), 'Records');
+  assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '250');
+  await nextExample.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await dial.getAttribute('data-position'), '2');
+  assert.equal(await position.textContent(), 'Modules');
+  assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '1000');
+  await page.keyboard.press('Space');
+  assert.equal(await dial.getAttribute('data-position'), '0');
+  assert.equal(await position.textContent(), 'Function');
+  assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '42');
   const records = page.getByRole('tab', { name: 'Records' });
   if (touch) await records.tap();
   else await records.click();
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '250');
   await records.focus();
   await page.keyboard.press('ArrowRight');
+  assert.equal(await position.textContent(), 'Modules');
   assert.equal(await page.getByRole('tabpanel').locator('.example-output code').textContent(), '1000');
   const copy = page.getByRole('button', { name: 'Copy selected code' });
   if (touch) await copy.tap();
@@ -128,7 +144,7 @@ async function checkViewport(browser, [name, width, height]) {
   assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute('content'), '630');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log(`${name}: ${width}×${height} layout, centered footer, navigation, tabs, clipboard and rename guide passed`);
+  console.log(`${name}: ${width}×${height} layout, centered footer, navigation, dial, tabs, clipboard and rename guide passed`);
 }
 
 async function checkBrand(browser) {
