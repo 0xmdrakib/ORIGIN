@@ -9,6 +9,7 @@ const screenshots = path.join(__dirname, '../../artifacts/website-qa');
 const dimensions = [
   ['narrow', 320, 720],
   ['phone', 390, 844],
+  ['phone-landscape', 667, 375],
   ['tablet', 768, 1024],
   ['compact-desktop', 1024, 768],
   ['desktop', 1440, 1000],
@@ -18,7 +19,7 @@ const dimensions = [
 async function checkLayout(page) {
   const overflow = await page.evaluate(() => {
     const visible = (element) => element.getClientRects().length > 0;
-    return [...document.querySelectorAll('html, h1, h2, pre, .site-nav, .hero-actions, .hero-facts, .hero-stage, .dial-station, .code-window, .command-box, .copyright')]
+    return [...document.querySelectorAll('html, h1, h2, pre, .header-inner, .site-nav, .hero-actions, .hero-facts, .hero-stage, .dial-station, .code-window, .command-box, .copyright')]
       .filter(visible)
       .filter((element) => element.scrollWidth > element.clientWidth + 1)
       .map((element) => `${element.localName}.${element.className}: ${element.scrollWidth}/${element.clientWidth}`);
@@ -55,24 +56,40 @@ async function checkViewport(browser, [name, width, height]) {
   assert.ok(Math.abs(copyrightBounds.x + copyrightBounds.width / 2 - viewport.width / 2) < 1);
   assert.equal(await footer.evaluate((node) => getComputedStyle(node).textAlign), 'center');
   await page.evaluate(() => window.scrollTo(0, 0));
+  const header = page.locator('.site-header');
+  await page.waitForFunction(() => !document.querySelector('.site-header').hasAttribute('data-docked'));
   await checkLayout(page);
   await page.screenshot({ path: path.join(screenshots, `${name}.png`), fullPage: true });
   await page.screenshot({ path: path.join(screenshots, `${name}-top.png`) });
+  assert.ok(await page.locator('.hero-actions use').first().evaluate((icon) => icon.getBBox().width > 0));
+
+  const heroTop = await page.locator('.hero').evaluate((hero) => hero.getBoundingClientRect().top);
+  await page.evaluate(() => window.scrollTo(0, 240));
+  await header.locator('xpath=self::*[@data-docked]').waitFor();
+  assert.ok(Math.abs((await header.boundingBox()).y) < 1);
+  assert.ok(await page.locator('.hero').evaluate((hero) => hero.getBoundingClientRect().top) < heroTop - 200);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => !document.querySelector('.site-header').hasAttribute('data-docked'));
 
   const menu = page.locator('.menu-toggle');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   if (width <= 700) {
     assert.equal(await menu.isVisible(), true);
+    assert.ok((await menu.boundingBox()).height >= 44);
     assert.equal(await nav.isVisible(), false);
     await menu.tap();
     assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+    assert.equal(await menu.textContent().then((value) => value.trim()), 'Close menu');
+    assert.equal(await nav.getByRole('link', { name: 'GitHub' }).isVisible(), true);
+    await menu.focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await nav.getByRole('link', { name: 'Language' }).evaluate((link) => link === document.activeElement), true);
     await checkLayout(page);
-    if (name === 'phone') await page.screenshot({ path: path.join(screenshots, 'phone-menu.png') });
     await page.keyboard.press('Escape');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     assert.equal(await menu.evaluate((node) => node === document.activeElement), true);
     await menu.tap();
-    await page.locator('.hero-summary').tap();
+    await page.getByRole('link', { name: 'ORIGIN home' }).tap();
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     await menu.tap();
     await nav.getByRole('link', { name: 'Language' }).tap();
@@ -83,6 +100,24 @@ async function checkViewport(browser, [name, width, height]) {
     assert.equal(await nav.isVisible(), true);
     await nav.getByRole('link', { name: 'Checked edits' }).click();
     assert.equal(new URL(page.url()).hash, '#workflow');
+  }
+  const activeSection = width <= 700 ? '#language' : '#workflow';
+  await page.waitForFunction((section) =>
+    document.querySelector('.site-nav [aria-current="location"]')?.hash === section, activeSection);
+  const anchorTop = await page.locator(activeSection).evaluate((target) => target.getBoundingClientRect().top);
+  assert.ok(anchorTop >= (await header.boundingBox()).height);
+  await page.screenshot({ path: path.join(screenshots, `${name}-docked.png`) });
+  if (width <= 700) {
+    const scrollBeforeMenu = await page.evaluate(() => window.scrollY);
+    const bounds = await menu.boundingBox();
+    await page.touchscreen.tap(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    assert.equal(await nav.isVisible(), true);
+    assert.ok(Math.abs(await page.evaluate(() => window.scrollY) - scrollBeforeMenu) < 2);
+    assert.equal(await nav.getByRole('link', { name: 'Language' }).getAttribute('aria-current'), 'location');
+    if (name === 'phone' || name === 'phone-landscape') {
+      await page.screenshot({ path: path.join(screenshots, `${name}-menu.png`) });
+    }
+    await page.keyboard.press('Escape');
   }
 
   await page.getByRole('link', { name: 'See the code' }).click();
@@ -122,6 +157,7 @@ async function checkViewport(browser, [name, width, height]) {
   if (touch) await copy.tap();
   else await copy.click();
   await page.getByRole('status').filter({ hasText: 'Copied to clipboard.' }).waitFor();
+  assert.equal(await copy.locator('.copy-confirmation').isVisible(), true);
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
   assert.equal(clipboard.replace(/\r\n/g, '\n'), await page.locator('#code-modules').textContent());
   await checkLayout(page);
@@ -145,12 +181,14 @@ async function checkViewport(browser, [name, width, height]) {
   if (touch) await renameToggle.tap();
   else await renameToggle.click();
   assert.equal(await page.locator('#rename-commands').evaluate((detail) => detail.open), false);
+  await page.getByRole('link', { name: 'ORIGIN, back to top' }).click();
+  await page.waitForFunction(() => window.scrollY === 0 && !document.querySelector('.site-header').hasAttribute('data-docked'));
   await checkLayout(page);
   assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute('content'), '1200');
   assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute('content'), '630');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log(`${name}: ${width}×${height} layout, centered footer, navigation, dial, tabs, clipboard and rename guide passed`);
+  console.log(`${name}: ${width}×${height} layout, sticky navigation, dial, tabs, clipboard and rename guide passed`);
 }
 
 async function checkBrand(browser) {

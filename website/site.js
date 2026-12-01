@@ -1,13 +1,20 @@
 "use strict";
 
-const navigation = document.querySelector(".site-nav");
+const header = document.querySelector(".site-header");
+const navigation = header.querySelector(".site-nav");
 const menu = document.querySelector(".menu-toggle");
+const menuLabel = menu.querySelector(".menu-label");
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map((link) => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+}));
 document.documentElement.classList.add("js");
 menu.hidden = false;
 
 function setMenu(open, restoreFocus = false) {
   navigation.toggleAttribute("data-open", open);
   menu.setAttribute("aria-expanded", String(open));
+  menuLabel.textContent = open ? "Close menu" : "Menu";
   if (restoreFocus) menu.focus();
 }
 
@@ -24,6 +31,32 @@ document.addEventListener("click", (event) => {
   }
 });
 matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
+header.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+});
+
+let activeLink;
+let pendingScrollFrame = 0;
+
+function syncHeader() {
+  pendingScrollFrame = 0;
+  header.toggleAttribute("data-docked", window.scrollY > 8);
+  const readingLine = header.offsetHeight + 24;
+  const next = sectionLinks.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine)?.link;
+  if (next === activeLink) return;
+  activeLink?.removeAttribute("aria-current");
+  next?.setAttribute("aria-current", "location");
+  activeLink = next;
+}
+
+function scheduleHeaderSync() {
+  if (!pendingScrollFrame) pendingScrollFrame = requestAnimationFrame(syncHeader);
+}
+
+window.addEventListener("scroll", scheduleHeaderSync, { passive: true });
+window.addEventListener("resize", scheduleHeaderSync);
+window.addEventListener("pageshow", scheduleHeaderSync);
+syncHeader();
 
 const examples = document.querySelector("[data-examples]");
 const tablist = examples.querySelector("[data-tabs]");
